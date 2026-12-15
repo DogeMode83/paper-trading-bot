@@ -335,25 +335,69 @@ class LiveYahoo1mFeed:
         self.cache_path.write_text(json.dumps({"quotes": self.quotes}, indent=2), encoding="utf-8")
 
     def _fetch_json(self, sym: str) -> dict | None:
+        import subprocess
         hosts = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
+        last_err = ""
         for host in hosts:
             url = f"https://{host}/v8/finance/chart/{sym}?range=5d&interval=1m&includePrePost=false"
-            req = urllib.request.Request(
-                url,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-                    "Accept": "application/json",
-                },
-            )
+            # Minimal User-Agent avoids Yahoo Finance's Oct 2026 HTTP 429 desktop-UA filter
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             try:
                 with urllib.request.urlopen(req, timeout=8.0) as resp:
                     payload = json.loads(resp.read().decode("utf-8"))
                 results = payload.get("chart", {}).get("result")
                 if results:
                     return results[0]
-            except (urllib.error.URLError, TimeoutError, KeyError, ValueError, OSError):
-                continue
+            except (urllib.error.URLError, TimeoutError, KeyError, ValueError, OSError) as exc:
+                last_err = str(exc)
+            # Fallback to system curl (avoids macOS python.org missing SSL cert errors)
+            try:
+                out = subprocess.check_output(
+                    ["curl", "-fsSL", "--max-time", "8", "-A", "Mozilla/5.0", url],
+                    stderr=subprocess.DEVNULL,
+                    text=True,
+                )
+                payload = json.loads(out)
+                results = payload.get("chart", {}).get("result")
+                if results:
+                    return results[0]
+            except Exception as exc:
+                last_err = str(exc)
+        # Fallback to yfinance (handles Chrome TLS impersonation on GitHub Actions cloud IPs)
+        yf_res = self._fetch_yfinance(sym)
+        if yf_res:
+            return yf_res
+        if last_err:
+            print(f"  [warn] Could not fetch live quote for {sym}: {last_err}")
         return None
+
+    def _fetch_yfinance(self, sym: str) -> dict | None:
+        try:
+            import yfinance as yf  # type: ignore
+            t = yf.Ticker(sym)
+            hist = t.history(period="5d", interval="1m", prepost=False)
+            if hist is None or hist.empty:
+                return None
+            timestamps = [int(ts.timestamp()) for ts in hist.index]
+            opens = [float(x) for x in hist["Open"].tolist()]
+            highs = [float(x) for x in hist["High"].tolist()]
+            lows = [float(x) for x in hist["Low"].tolist()]
+            closes = [float(x) for x in hist["Close"].tolist()]
+            vols = [int(x) for x in hist["Volume"].tolist()]
+            fi = getattr(t, "fast_info", None)
+            live_px = float(fi["lastPrice"]) if fi and fi.get("lastPrice") else closes[-1]
+            prev_close = float(fi["previousClose"]) if fi and fi.get("previousClose") else opens[0]
+            return {
+                "meta": {
+                    "regularMarketPrice": live_px,
+                    "chartPreviousClose": prev_close,
+                    "regularMarketTime": timestamps[-1],
+                },
+                "timestamp": timestamps,
+                "indicators": {"quote": [{"open": opens, "high": highs, "low": lows, "close": closes, "volume": vols}]},
+            }
+        except Exception:
+            return None
 
     def refresh(self, symbols: list[str]) -> int:
         """Fetch live 1m bars and exact current prices. Returns count of live symbols fetched."""

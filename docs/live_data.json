@@ -1,11 +1,72 @@
 {
-  "updated_at": "2026-12-15T16:57:22.070057+00:00",
-  "updated_at_et": "2026-12-15 11:57:22 AM ET",
+  "updated_at": "2026-12-15T17:06:11.091443+00:00",
+  "updated_at_et": "2026-12-15 12:06:11 PM ET",
   "market_open": true,
   "timeframe": "1m",
   "price_source": "Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)",
   "broker_mode": "LIVE 1m US MARKET \u2022 PAPER (MCP-READY)",
-  "quotes": [],
+  "quotes": [
+    {
+      "symbol": "SPY",
+      "price": 694.44,
+      "prev_close": 724.36,
+      "change_pct": -4.13,
+      "quote_time_utc": "2026-12-15T17:06:07+00:00",
+      "quote_time_et": "2026-12-15 12:06:07 PM ET",
+      "bars_count": 240,
+      "source": "Yahoo Finance (Live 1m)"
+    },
+    {
+      "symbol": "AAPL",
+      "price": 329.79,
+      "prev_close": 354.05,
+      "change_pct": -6.85,
+      "quote_time_utc": "2026-12-15T17:06:07+00:00",
+      "quote_time_et": "2026-12-15 12:06:07 PM ET",
+      "bars_count": 240,
+      "source": "Yahoo Finance (Live 1m)"
+    },
+    {
+      "symbol": "NVDA",
+      "price": 121.86,
+      "prev_close": 129.86,
+      "change_pct": -6.16,
+      "quote_time_utc": "2026-12-15T17:06:08+00:00",
+      "quote_time_et": "2026-12-15 12:06:08 PM ET",
+      "bars_count": 240,
+      "source": "Yahoo Finance (Live 1m)"
+    },
+    {
+      "symbol": "AMD",
+      "price": 415.77,
+      "prev_close": 418.96,
+      "change_pct": -0.76,
+      "quote_time_utc": "2026-12-15T17:06:09+00:00",
+      "quote_time_et": "2026-12-15 12:06:09 PM ET",
+      "bars_count": 240,
+      "source": "Yahoo Finance (Live 1m)"
+    },
+    {
+      "symbol": "PLTR",
+      "price": 180.42,
+      "prev_close": 184.42,
+      "change_pct": -2.17,
+      "quote_time_utc": "2026-12-15T17:06:05+00:00",
+      "quote_time_et": "2026-12-15 12:06:05 PM ET",
+      "bars_count": 240,
+      "source": "Yahoo Finance (Live 1m)"
+    },
+    {
+      "symbol": "SOFI",
+      "price": 12.14,
+      "prev_close": 13.08,
+      "change_pct": -7.15,
+      "quote_time_utc": "2026-12-15T17:06:09+00:00",
+      "quote_time_et": "2026-12-15 12:06:09 PM ET",
+      "bars_count": 240,
+      "source": "Yahoo Finance (Live 1m)"
+    }
+  ],
   "fleet": {
     "starting_cash": 50000.0,
     "equity": 50000.0,

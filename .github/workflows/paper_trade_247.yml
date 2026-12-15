@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install yfinance fallback for reliable cloud market quotes
+        run: pip install -q yfinance || true
 
       - name: Run 5-Bot Fleet on Real Live 1-Minute US Stock Prices (5x 60s checks)
         env:
