@@ -1,8 +1,8 @@
 # Live 1-Minute US Market Paper Trading Scoreboard
 
-**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-15 04:51:29 PM ET`  
+**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-15 05:56:35 PM ET`  
 **Data Feed:** `Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)`  
-**Fleet Equity:** `$49,074.67` (`-1.85%`) | **1m Ticks:** `21` | **Open Positions:** `28`
+**Fleet Equity:** `$49,053.31` (`-1.89%`) | **1m Ticks:** `21` | **Open Positions:** `28`
 
 ## Live US Stock Prices (Yahoo Finance 1m)
 
@@ -24,7 +24,7 @@
 | **SOFI** | $12.04 | -3.26% | `2026-12-15 03:59:00 PM ET` |
 | **HOOD** | $63.93 | -4.46% | `2026-12-15 03:59:00 PM ET` |
 | **INTC** | $51.31 | -0.98% | `2026-12-15 03:59:00 PM ET` |
-| **F** | $11.37 | -3.56% | `2026-12-15 04:02:50 PM ET` |
+| **F** | $11.36 | -1.94% | `2026-12-15 03:59:00 PM ET` |
 | **BAC** | $44.21 | -0.10% | `2026-12-15 03:59:00 PM ET` |
 
 ## 1-Week MCP Graduation Leaderboard ($10,000 Start Each)
@@ -32,10 +32,10 @@
 | Rank | Bot | Equity | Return | Drawdown | Fills | Win Rate | Profit Factor |
 |---|---|---:|---:|---:|---:|---:|---:|
 | #1 | **Bearish Options Bot** | $10,437.83 | +4.38% | 0.00% | 21 | 57.1% | 0.59 |
-| #2 | **Day Momentum Bot** | $9,950.42 | -0.50% | -0.62% | 45 | 31.8% | 0.10 |
-| #3 | **All-Options Bot** | $9,712.99 | -2.87% | -3.72% | 18 | 0.0% | 0.00 |
-| #4 | **Omni All-Trades Bot** | $9,620.33 | -3.80% | -3.82% | 28 | 0.0% | 0.00 |
-| #5 | **Bullish Options Bot** | $9,353.10 | -6.47% | -8.35% | 16 | 0.0% | 0.00 |
+| #2 | **Day Momentum Bot** | $9,949.46 | -0.51% | -0.63% | 45 | 31.8% | 0.10 |
+| #3 | **All-Options Bot** | $9,712.39 | -2.88% | -3.73% | 18 | 0.0% | 0.00 |
+| #4 | **Omni All-Trades Bot** | $9,601.73 | -3.98% | -4.00% | 28 | 0.0% | 0.00 |
+| #5 | **Bullish Options Bot** | $9,351.90 | -6.48% | -8.36% | 16 | 0.0% | 0.00 |
 
 ## Latest 20 Live-Price Trades
 

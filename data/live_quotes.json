@@ -162,11 +162,11 @@
     },
     "F": {
       "symbol": "F",
-      "price": 11.37,
-      "prev_close": 11.79,
-      "change_pct": -3.56,
-      "quote_time_utc": "2026-12-15T21:02:50+00:00",
-      "quote_time_et": "2026-12-15 04:02:50 PM ET",
+      "price": 11.36,
+      "prev_close": 11.59,
+      "change_pct": -1.94,
+      "quote_time_utc": "2026-12-15T20:59:00+00:00",
+      "quote_time_et": "2026-12-15 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
