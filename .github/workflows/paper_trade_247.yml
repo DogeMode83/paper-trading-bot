@@ -1,28 +1,32 @@
-name: 24-7 Paper Trading Fleet
+name: Live 1m US Market Trading Fleet
 
 on:
   schedule:
-    # Runs every 5 minutes 24/7 (free & unlimited on a public repo!)
-    - cron: "*/5 * * * *"
+    # Wakes up every 5 min Mon-Fri during US market hours (13:00-21:59 UTC covers both EST & EDT)
+    # Inside each run, the bot checks REAL 1-minute live prices every 60 seconds automatically!
+    - cron: "*/5 13-21 * * 1-5"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: paper-fleet-247
+  group: live-1m-fleet
   cancel-in-progress: false
 
 jobs:
   trade:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Run 5-Bot Fleet (3 cycles/run, MCP-compatible long-only)
+      - name: Run 5-Bot Fleet on Real Live 1-Minute US Stock Prices (5x 60s checks)
         env:
           BROKER_MODE: ${{ secrets.BROKER_MODE }}
           LIVE_TRADING_ENABLED: ${{ secrets.LIVE_TRADING_ENABLED }}
@@ -30,14 +34,14 @@ jobs:
           ROBINHOOD_ACCOUNT_NUMBER: ${{ secrets.ROBINHOOD_ACCOUNT_NUMBER }}
           ACTIVE_LIVE_BOT: ${{ secrets.ACTIVE_LIVE_BOT }}
           MAX_LIVE_ORDER_USD: ${{ secrets.MAX_LIVE_ORDER_USD }}
-        run: python3 run_cloud_fleet.py --cycles 3 --cash 10000 --mcp-long-only
+        run: python3 run_cloud_fleet.py --loop-minutes 4 --interval-sec 60 --cash 10000 --mcp-long-only
 
-      - name: Publish updated balances, trades & live web dashboard
+      - name: Publish updated live prices, balances & trades
         run: |
           git config user.name "tradebot-fleet[bot]"
           git config user.email "tradebot-fleet@users.noreply.github.com"
           git add data/ docs/ LIVE_STATUS.md logs/ || true
           if ! git diff --cached --quiet; then
-            git commit -m "chore(fleet): 24/7 cycle update"
-            git push
+            git commit -m "chore(fleet): live 1m US market update"
+            git push || (git pull --rebase origin main && git push)
           fi
