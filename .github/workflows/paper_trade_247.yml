@@ -2,8 +2,8 @@ name: Live 1m US Market Trading Fleet
 
 on:
   schedule:
-    # Wakes up every 5 min Mon-Fri during US market hours (13:00-21:59 UTC covers both EST & EDT)
-    # Inside each run, the bot checks REAL 1-minute live prices every 60 seconds automatically!
+    # Wakes up frequently Mon-Fri during US market hours (13:00-21:59 UTC covers EST & EDT)
+    # Inside each run, loops every 60 seconds (10 live 1-minute checks per run!)
     - cron: "*/5 13-21 * * 1-5"
   workflow_dispatch:
 
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,10 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install yfinance fallback for reliable cloud market quotes
+      - name: Install yfinance for fast 18-stock batch quotes
         run: pip install -q yfinance || true
 
-      - name: Run 5-Bot Fleet on Real Live 1-Minute US Stock Prices (5x 60s checks)
+      - name: Run 5-Bot Fleet on 18 Live US Stocks (10x 1-minute checks)
         env:
           BROKER_MODE: ${{ secrets.BROKER_MODE }}
           LIVE_TRADING_ENABLED: ${{ secrets.LIVE_TRADING_ENABLED }}
@@ -36,13 +36,15 @@ jobs:
           ROBINHOOD_ACCOUNT_NUMBER: ${{ secrets.ROBINHOOD_ACCOUNT_NUMBER }}
           ACTIVE_LIVE_BOT: ${{ secrets.ACTIVE_LIVE_BOT }}
           MAX_LIVE_ORDER_USD: ${{ secrets.MAX_LIVE_ORDER_USD }}
-        run: python3 run_cloud_fleet.py --loop-minutes 4 --interval-sec 60 --cash 10000 --mcp-long-only
+        run: python3 run_cloud_fleet.py --loop-minutes 9 --interval-sec 60 --cash 10000 --mcp-long-only
 
       - name: Publish updated live prices, balances & trades
         run: |
           git config user.name "tradebot-fleet[bot]"
           git config user.email "tradebot-fleet@users.noreply.github.com"
-          git add data/ docs/ LIVE_STATUS.md logs/ || true
+          git add -A data/ docs/ LIVE_STATUS.md
+          if [ -d logs ]; then git add -A logs/; fi
+          git status --short
           if ! git diff --cached --quiet; then
             git commit -m "chore(fleet): live 1m US market update"
             git push || (git pull --rebase origin main && git push)

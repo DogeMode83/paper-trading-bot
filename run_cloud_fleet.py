@@ -42,8 +42,23 @@ try:
 except Exception:  # pragma: no cover
     NY_TZ = timezone(timedelta(hours=-5))
 
-WATCHLIST = ["SPY", "AAPL", "NVDA", "AMD", "PLTR", "SOFI"]
-DEFAULT_IV = {"SPY": 0.16, "AAPL": 0.24, "NVDA": 0.46, "AMD": 0.42, "PLTR": 0.54, "SOFI": 0.48}
+WATCHLIST = [
+    # Major Index ETFs (3)
+    "SPY", "QQQ", "IWM",
+    # Mega-Cap & High-Momentum Tech (7)
+    "AAPL", "NVDA", "AMD", "TSLA", "META", "MSFT", "AMZN",
+    # High-Beta Active Traders' Favorites (3)
+    "PLTR", "COIN", "MSTR",
+    # Affordable / Small-Account Friendly Options ($10-$60) (5)
+    "SOFI", "HOOD", "INTC", "F", "BAC",
+]
+DEFAULT_IV = {
+    "SPY": 0.16, "QQQ": 0.21, "IWM": 0.23,
+    "AAPL": 0.24, "NVDA": 0.46, "AMD": 0.42, "TSLA": 0.58,
+    "META": 0.34, "MSFT": 0.23, "AMZN": 0.30,
+    "PLTR": 0.54, "COIN": 0.68, "MSTR": 0.80,
+    "SOFI": 0.48, "HOOD": 0.56, "INTC": 0.44, "F": 0.32, "BAC": 0.26,
+}
 
 # Major NYSE market holidays (2025-2028)
 NYSE_HOLIDAYS = {
@@ -132,13 +147,17 @@ class RobinhoodMCPAdapter:
     """
 
     def __init__(self, audit_log: Path) -> None:
-        self.endpoint = os.environ.get("ROBINHOOD_MCP_URL", "https://agent.robinhood.com/mcp/trading").strip()
-        self.token = os.environ.get("ROBINHOOD_MCP_TOKEN", "").strip()
-        self.account_number = os.environ.get("ROBINHOOD_ACCOUNT_NUMBER", "").strip()
-        self.broker_mode = os.environ.get("BROKER_MODE", "paper").strip().lower()
-        self.live_enabled = os.environ.get("LIVE_TRADING_ENABLED", "false").strip().lower() == "true"
-        self.active_live_bot = os.environ.get("ACTIVE_LIVE_BOT", "").strip()
-        self.max_order_usd = float(os.environ.get("MAX_LIVE_ORDER_USD", "100.0"))
+        self.endpoint = (os.environ.get("ROBINHOOD_MCP_URL") or "https://agent.robinhood.com/mcp/trading").strip()
+        self.token = (os.environ.get("ROBINHOOD_MCP_TOKEN") or "").strip()
+        self.account_number = (os.environ.get("ROBINHOOD_ACCOUNT_NUMBER") or "").strip()
+        self.broker_mode = (os.environ.get("BROKER_MODE") or "paper").strip().lower()
+        self.live_enabled = (os.environ.get("LIVE_TRADING_ENABLED") or "false").strip().lower() == "true"
+        self.active_live_bot = (os.environ.get("ACTIVE_LIVE_BOT") or "").strip()
+        raw_cap = (os.environ.get("MAX_LIVE_ORDER_USD") or "100.0").strip()
+        try:
+            self.max_order_usd = float(raw_cap) if raw_cap else 100.0
+        except ValueError:
+            self.max_order_usd = 100.0
         self.audit_log = audit_log
 
     @property
@@ -334,9 +353,11 @@ class LiveYahoo1mFeed:
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         self.cache_path.write_text(json.dumps({"quotes": self.quotes}, indent=2), encoding="utf-8")
 
-    def _fetch_json(self, sym: str) -> dict | None:
+    def _fetch_json(self, sym: str, idx: int = 0) -> dict | None:
         import subprocess
         hosts = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
+        if idx % 2 == 1:
+            hosts = (hosts[1], hosts[0])
         last_err = ""
         for host in hosts:
             url = f"https://{host}/v8/finance/chart/{sym}?range=5d&interval=1m&includePrePost=false"
@@ -363,13 +384,61 @@ class LiveYahoo1mFeed:
                     return results[0]
             except Exception as exc:
                 last_err = str(exc)
-        # Fallback to yfinance (handles Chrome TLS impersonation on GitHub Actions cloud IPs)
         yf_res = self._fetch_yfinance(sym)
         if yf_res:
             return yf_res
         if last_err:
             print(f"  [warn] Could not fetch live quote for {sym}: {last_err}")
         return None
+
+    def _fetch_batch_yfinance(self, symbols: list[str]) -> dict[str, dict]:
+        """Batch-fetch all 18 tickers in one fast yfinance session (minimal rate-limit load)."""
+        out: dict[str, dict] = {}
+        try:
+            import yfinance as yf  # type: ignore
+            df = yf.download(
+                tickers=" ".join(symbols),
+                period="5d",
+                interval="1m",
+                group_by="ticker",
+                auto_adjust=False,
+                prepost=False,
+                progress=False,
+                threads=True,
+            )
+            if df is None or df.empty:
+                return out
+            for raw in symbols:
+                sym = raw.upper()
+                try:
+                    sub = df[sym] if len(symbols) > 1 else df
+                    sub = sub.dropna(subset=["Open", "High", "Low", "Close"])
+                    if sub.empty:
+                        continue
+                    timestamps = [int(ts.timestamp()) for ts in sub.index]
+                    opens = [float(x) for x in sub["Open"].tolist()]
+                    highs = [float(x) for x in sub["High"].tolist()]
+                    lows = [float(x) for x in sub["Low"].tolist()]
+                    closes = [float(x) for x in sub["Close"].tolist()]
+                    vols = [int(x) if x == x else 0 for x in sub["Volume"].tolist()]
+                    # Estimate previous day's close from last bar of prior NY trading date
+                    last_day = sub.index[-1].tz_convert(NY_TZ).date() if sub.index[-1].tzinfo else sub.index[-1].date()
+                    prev_bars = sub[[((ts.tz_convert(NY_TZ).date() if ts.tzinfo else ts.date()) < last_day) for ts in sub.index]]
+                    prev_close = float(prev_bars["Close"].iloc[-1]) if not prev_bars.empty else opens[0]
+                    out[sym] = {
+                        "meta": {
+                            "regularMarketPrice": closes[-1],
+                            "chartPreviousClose": prev_close,
+                            "regularMarketTime": timestamps[-1],
+                        },
+                        "timestamp": timestamps,
+                        "indicators": {"quote": [{"open": opens, "high": highs, "low": lows, "close": closes, "volume": vols}]},
+                    }
+                except Exception:
+                    continue
+        except Exception:
+            return {}
+        return out
 
     def _fetch_yfinance(self, sym: str) -> dict | None:
         try:
@@ -402,9 +471,14 @@ class LiveYahoo1mFeed:
     def refresh(self, symbols: list[str]) -> int:
         """Fetch live 1m bars and exact current prices. Returns count of live symbols fetched."""
         ok = 0
-        for raw in symbols:
+        batch = self._fetch_batch_yfinance(symbols)
+        for idx, raw in enumerate(symbols):
             sym = raw.upper()
-            res = self._fetch_json(sym)
+            res = batch.get(sym)
+            if not res:
+                if idx > 0 and not batch:
+                    time.sleep(0.12)  # Polite spacing to avoid rate limits
+                res = self._fetch_json(sym, idx=idx)
             if not res:
                 continue
             meta = res.get("meta", {})
@@ -661,10 +735,19 @@ def run_live_1m_tick(db: CloudPaperDB, feed: LiveYahoo1mFeed, mcp: RobinhoodMCPA
             if reason:
                 db.submit(bid, p["symbol"], p["asset_type"], "sell" if p["quantity"] > 0 else "buy", abs(p["quantity"]), p["current_price"], reason, mcp, p["underlying"], p["option_type"], p["strike"], p["expiration"])
 
-        # 2. Real 1-minute chart signals across each live ticker
-        for sym in WATCHLIST:
-            if sym not in bars_map or sym not in spots:
-                continue
+        # 2. Rank live tickers by strongest 1m EMA trend spread so best setups win slots first
+        def _mom_rank(s: str) -> float:
+            if s not in bars_map:
+                return -1.0
+            cs = [b[4] for b in bars_map[s]]
+            f_ema = calc_ema(cs, 5)[-1]
+            s_ema = calc_ema(cs, 13)[-1]
+            return abs(f_ema - s_ema) / max(0.01, s_ema)
+
+        ranked_syms = sorted([s for s in WATCHLIST if s in bars_map and s in spots], key=_mom_rank, reverse=True)
+
+        # 3. Real 1-minute chart signals across all 18 ranked live tickers
+        for sym in ranked_syms:
             acct = db.summary(bid)
             pos = acct["positions"]
             closes = [b[4] for b in bars_map[sym]]
@@ -677,11 +760,13 @@ def run_live_1m_tick(db: CloudPaperDB, feed: LiveYahoo1mFeed, mcp: RobinhoodMCPA
             opt_p = next((p for p in pos if p["underlying"] == sym and p["asset_type"] == "option"), None)
             cooling = db.in_cooldown(bid, sym)
             can_exit = not db.in_cooldown(bid, sym, cooldown_sec=180)
+            # Keep at least 15% cash reserve so bots never use everything up on the first few signals
+            spendable = max(0.0, acct["buying_power"] - acct["equity"] * 0.15)
 
             def buy_stock(why: str) -> None:
-                if cooling or len(pos) >= 6:
+                if cooling or len(pos) >= 8 or spendable < spot:
                     return
-                sh = int(min(acct["equity"] * 0.16, acct["buying_power"] * 0.9) // spot)
+                sh = int(min(acct["equity"] * 0.11, spendable) // spot)
                 if sh >= 1:
                     db.submit(bid, sym, "stock", "buy", sh, spot, f"{why} @ ${spot:.2f}", mcp)
 
@@ -690,14 +775,14 @@ def run_live_1m_tick(db: CloudPaperDB, feed: LiveYahoo1mFeed, mcp: RobinhoodMCPA
                     return
                 if side == "sell" and (long_only_mcp or mcp.is_live_armed):
                     return  # Enforce Robinhood MCP long-only rule
-                if len(pos) >= 6:
+                if len(pos) >= 8:
                     return
                 c = pick_option(build_option_chain(sym, spot, as_of, vol, dte), opt_type, delta)
                 if not c:
                     return
                 if side == "buy":
                     opt_mv = sum(max(0.0, p["quantity"] * p["current_price"] * 100) for p in pos if p["asset_type"] == "option")
-                    budget = min(acct["equity"] * 0.14, max(0.0, acct["equity"] * 0.45 - opt_mv), acct["buying_power"] * 0.9)
+                    budget = min(acct["equity"] * 0.10, max(0.0, acct["equity"] * 0.48 - opt_mv), spendable)
                     qty = int(budget // (c["ask"] * 100))
                     if qty >= 1:
                         db.submit(bid, c["symbol"], "option", "buy", qty, c["ask"], f"{why} ({sym}=${spot:.2f}, d={c['delta']:+.2f})", mcp, sym, opt_type, c["strike"], c["expiration"])
@@ -860,7 +945,7 @@ def _render_html(d: dict) -> str:
 *{{box-sizing:border-box;}}body{{margin:0;padding:18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);}}
 .wrap{{max-width:1220px;margin:0 auto;display:flex;flex-direction:column;gap:14px;}}.row{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}}
 .card{{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px;}}.g4{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}}
-.g5{{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;}}.g6{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;}}
+.g5{{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;}}.g6{{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px;}}
 .pill{{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,.14);color:var(--green);border:1px solid rgba(34,197,94,.38);}}
 .pill.closed{{background:rgba(245,158,11,.14);color:var(--amber);border-color:rgba(245,158,11,.42);}}
 .muted{{color:var(--muted);font-size:12px;}}.mono{{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;}}.kpi{{font-size:22px;font-weight:700;margin-top:4px;}}
@@ -868,7 +953,7 @@ def _render_html(d: dict) -> str:
 th,td{{padding:8px;border-bottom:1px solid rgba(35,48,71,.75);text-align:left;white-space:nowrap;}}th{{color:var(--muted);}}td.num,th.num{{text-align:right;}}td.wrap{{white-space:normal;min-width:210px;}}
 .pos{{color:var(--green);}}.neg{{color:var(--red);}}.warn{{color:var(--amber);}}canvas{{width:100%;height:260px;display:block;}}
 .btn{{background:#1b2538;color:var(--text);border:1px solid var(--border);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;}}
-.qcard{{background:#0f1522;border:1px solid var(--border);border-radius:10px;padding:10px 12px;}}
+.qcard{{background:#0f1522;border:1px solid var(--border);border-radius:10px;padding:8px 10px;}}
 </style></head><body><div class="wrap">
 <header class="row" style="border-bottom:1px solid var(--border);padding-bottom:12px;">
   <div><div class="row" style="justify-content:flex-start;gap:10px;"><h1 style="margin:0;font-size:20px;">Live 1-Minute US Market — 5-Bot Tracker</h1><span id="mode-pill" class="pill"></span></div>
