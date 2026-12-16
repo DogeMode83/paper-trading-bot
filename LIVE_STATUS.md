@@ -1,6 +1,6 @@
 # Live 1-Minute US Market Paper Trading Scoreboard
 
-**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-16 08:42:04 AM ET`  
+**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-16 09:29:08 AM ET`  
 **Data Feed:** `Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)`  
 **Fleet Equity:** `$48,720.69` (`-2.56%`) | **1m Ticks:** `21` | **Open Positions:** `28`
 
