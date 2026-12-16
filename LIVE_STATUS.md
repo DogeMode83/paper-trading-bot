@@ -1,63 +1,63 @@
 # Live 1-Minute US Market Paper Trading Scoreboard
 
-**Status:** `LIVE 1m US MARKET • PAPER (MCP-READY)` | **Updated:** `2026-12-16 02:53:35 PM ET`  
+**Status:** `LIVE 1m US MARKET • PAPER (MCP-READY)` | **Updated:** `2026-12-16 03:23:40 PM ET`  
 **Data Feed:** `Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)`  
-**Fleet Equity:** `$50,330.98` (`+0.66%`) | **1m Ticks:** `111` | **Open Positions:** `37`
+**Fleet Equity:** `$50,502.05` (`+1.00%`) | **1m Ticks:** `121` | **Open Positions:** `38`
 
 ## Live US Stock Prices (Yahoo Finance 1m)
 
 | Symbol | Live Price | Today % | Quote Time (ET) |
 |---|---:|---:|---|
-| **SPY** | $696.37 | +1.14% | `2026-12-16 02:53:00 PM ET` |
-| **QQQ** | $638.82 | +1.99% | `2026-12-16 02:53:00 PM ET` |
-| **IWM** | $258.66 | +0.82% | `2026-12-16 02:53:00 PM ET` |
-| **AAPL** | $327.06 | -0.17% | `2026-12-16 02:53:00 PM ET` |
-| **NVDA** | $122.78 | +3.07% | `2026-12-16 02:53:00 PM ET` |
-| **AMD** | $451.20 | +8.57% | `2026-12-16 02:53:00 PM ET` |
-| **TSLA** | $366.62 | +0.10% | `2026-12-16 02:53:00 PM ET` |
-| **META** | $676.24 | +2.80% | `2026-12-16 02:53:00 PM ET` |
-| **MSFT** | $424.53 | +0.53% | `2026-12-16 02:53:00 PM ET` |
-| **AMZN** | $249.39 | -0.59% | `2026-12-16 02:53:00 PM ET` |
-| **PLTR** | $182.67 | +2.65% | `2026-12-16 02:53:00 PM ET` |
-| **COIN** | $86.49 | -4.19% | `2026-12-16 02:53:00 PM ET` |
-| **MSTR** | $53.46 | -5.76% | `2026-12-16 02:53:00 PM ET` |
-| **SOFI** | $11.95 | -0.75% | `2026-12-16 02:53:00 PM ET` |
-| **HOOD** | $64.24 | +0.48% | `2026-12-16 02:53:00 PM ET` |
-| **INTC** | $53.69 | +4.63% | `2026-12-16 02:53:00 PM ET` |
-| **F** | $11.47 | +0.97% | `2026-12-16 02:53:00 PM ET` |
-| **BAC** | $44.78 | +1.29% | `2026-12-16 02:53:00 PM ET` |
+| **SPY** | $697.91 | +1.36% | `2026-12-16 03:23:00 PM ET` |
+| **QQQ** | $641.12 | +2.36% | `2026-12-16 03:23:00 PM ET` |
+| **IWM** | $259.20 | +1.03% | `2026-12-16 03:23:00 PM ET` |
+| **AAPL** | $327.13 | -0.15% | `2026-12-16 03:23:00 PM ET` |
+| **NVDA** | $123.32 | +3.52% | `2026-12-16 03:23:00 PM ET` |
+| **AMD** | $456.55 | +9.85% | `2026-12-16 03:23:00 PM ET` |
+| **TSLA** | $367.36 | +0.30% | `2026-12-16 03:23:00 PM ET` |
+| **META** | $678.20 | +3.10% | `2026-12-16 03:23:00 PM ET` |
+| **MSFT** | $425.00 | +0.64% | `2026-12-16 03:23:00 PM ET` |
+| **AMZN** | $249.85 | -0.40% | `2026-12-16 03:23:00 PM ET` |
+| **PLTR** | $183.22 | +2.96% | `2026-12-16 03:23:00 PM ET` |
+| **COIN** | $86.96 | -3.67% | `2026-12-16 03:23:00 PM ET` |
+| **MSTR** | $53.78 | -5.20% | `2026-12-16 03:23:00 PM ET` |
+| **SOFI** | $11.98 | -0.48% | `2026-12-16 03:23:00 PM ET` |
+| **HOOD** | $64.13 | +0.31% | `2026-12-16 03:23:00 PM ET` |
+| **INTC** | $54.23 | +5.68% | `2026-12-16 03:23:00 PM ET` |
+| **F** | $11.47 | +1.01% | `2026-12-16 03:23:00 PM ET` |
+| **BAC** | $44.88 | +1.53% | `2026-12-16 03:23:00 PM ET` |
 
 ## 1-Week MCP Graduation Leaderboard ($10,000 Start Each)
 
 | Rank | Bot | Equity | Return | Drawdown | Fills | Win Rate | Profit Factor |
 |---|---|---:|---:|---:|---:|---:|---:|
-| #1 | **Omni All-Trades Bot** | $11,866.71 | +18.67% | -9.50% | 74 | 24.2% | 2.07 |
-| #2 | **Day Momentum Bot** | $9,908.36 | -0.92% | -1.04% | 191 | 33.7% | 0.63 |
-| #3 | **All-Options Bot** | $9,745.00 | -2.55% | -26.67% | 90 | 29.3% | 1.01 |
-| #4 | **Bullish Options Bot** | $9,656.52 | -3.43% | -18.01% | 62 | 22.2% | 0.84 |
-| #5 | **Bearish Options Bot** | $9,154.39 | -8.46% | -30.98% | 92 | 25.6% | 0.86 |
+| #1 | **Omni All-Trades Bot** | $12,102.33 | +21.02% | -7.70% | 74 | 24.2% | 2.07 |
+| #2 | **Day Momentum Bot** | $9,941.00 | -0.59% | -0.72% | 208 | 39.0% | 0.71 |
+| #3 | **Bullish Options Bot** | $9,762.70 | -2.37% | -17.11% | 62 | 22.2% | 0.84 |
+| #4 | **All-Options Bot** | $9,716.23 | -2.84% | -26.89% | 90 | 29.3% | 1.01 |
+| #5 | **Bearish Options Bot** | $8,979.79 | -10.20% | -32.29% | 94 | 25.0% | 0.84 |
 
 ## Latest 20 Live-Price Trades
 
 | Time (UTC) | Bot | Side | Qty | Symbol | Fill | Realized | Reason |
 |---|---|---|---:|---|---:|---:|---|
+| `2026-12-16 20:23:40` | Day Momentum Bot | **BUY** | 1 | `META` | $678.40 | — | 1m breakout (EMA5>13, RSI7=61.7) @ $678.20 |
+| `2026-12-16 20:22:39` | Bearish Options Bot | **BUY** | 2 | `HOOD270108P00065000` | $3.11 | — | 1m bearish breakdown put (RSI=39.1) (HOOD=$64.32, d=-0.51) |
+| `2026-12-16 20:22:39` | Day Momentum Bot | **SELL** | 12 | `COIN` | $86.90 | $+3.45 | 1m momentum exit (RSI7=40.2, $86.93) |
+| `2026-12-16 20:21:38` | Day Momentum Bot | **BUY** | 95 | `F` | $11.48 | — | 1m breakout (EMA5>13, RSI7=52.5) @ $11.48 |
+| `2026-12-16 20:21:38` | Day Momentum Bot | **SELL** | 5 | `PLTR` | $183.31 | $+3.00 | 1m momentum exit (RSI7=44.8, $183.37) |
+| `2026-12-16 20:21:38` | Day Momentum Bot | **BUY** | 4 | `IWM` | $259.26 | — | 1m breakout (EMA5>13, RSI7=59.2) @ $259.18 |
+| `2026-12-16 20:21:38` | Day Momentum Bot | **BUY** | 3 | `AAPL` | $327.23 | — | 1m breakout (EMA5>13, RSI7=66.6) @ $327.13 |
+| `2026-12-16 20:21:38` | Day Momentum Bot | **SELL** | 8 | `NVDA` | $123.40 | $+2.53 | 1m momentum exit (RSI7=82.3, $123.44) |
+| `2026-12-16 20:21:38` | Day Momentum Bot | **SELL** | 2 | `AMD` | $457.50 | $+4.55 | 1m momentum exit (RSI7=82.0, $457.64) |
+| `2026-12-16 20:18:35` | Day Momentum Bot | **BUY** | 91 | `SOFI` | $11.97 | — | 1m breakout (EMA5>13, RSI7=56.1) @ $11.97 |
+| `2026-12-16 20:17:34` | Day Momentum Bot | **SELL** | 24 | `BAC` | $44.86 | $+0.31 | 1m momentum exit (RSI7=38.7, $44.87) |
+| `2026-12-16 20:15:32` | Day Momentum Bot | **BUY** | 8 | `NVDA` | $123.09 | — | 1m breakout (EMA5>13, RSI7=56.2) @ $123.05 |
+| `2026-12-16 20:15:32` | Day Momentum Bot | **SELL** | 16 | `HOOD` | $64.45 | $+4.50 | 1m momentum exit (RSI7=39.0, $64.47) |
+| `2026-12-16 20:15:32` | Day Momentum Bot | **BUY** | 1 | `QQQ` | $640.87 | — | 1m breakout (EMA5>13, RSI7=65.9) @ $640.68 |
+| `2026-12-16 20:14:30` | Bearish Options Bot | **SELL** | 1 | `IWM270108P00260000` | $4.28 | $-127.40 | 1m Option stop-loss (-22.6%) |
+| `2026-12-16 20:14:30` | Day Momentum Bot | **SELL** | 2 | `TSLA` | $367.29 | $+0.38 | 1m momentum exit (RSI7=46.4, $367.40) |
+| `2026-12-16 20:14:30` | Day Momentum Bot | **BUY** | 1 | `SPY` | $697.77 | — | 1m breakout (EMA5>13, RSI7=53.8) @ $697.56 |
+| `2026-12-16 20:14:30` | Day Momentum Bot | **SELL** | 4 | `IWM` | $258.87 | $+0.18 | 1m momentum exit (RSI7=37.5, $258.95) |
+| `2026-12-16 20:14:30` | Day Momentum Bot | **BUY** | 2 | `AMD` | $455.23 | — | 1m breakout (EMA5>13, RSI7=73.1) @ $455.09 |
 | `2026-12-16 19:53:35` | Day Momentum Bot | **SELL** | 3 | `AAPL` | $326.96 | $-1.28 | 1m momentum exit (RSI7=37.5, $327.06) |
-| `2026-12-16 19:52:34` | Bearish Options Bot | **BUY** | 28 | `F270108P00011500` | $0.32 | — | 1m bearish breakdown put (RSI=47.6) (F=$11.48, d=-0.48) |
-| `2026-12-16 19:52:34` | Bearish Options Bot | **SELL** | 6 | `SOFI270108P00012000` | $0.48 | $-41.58 | 1m close bearish put (RSI=57.5) |
-| `2026-12-16 19:52:34` | Bearish Options Bot | **SELL** | 1 | `MSTR270108P00054000` | $3.80 | $-40.51 | 1m close bearish put (RSI=65.3) |
-| `2026-12-16 19:52:34` | All-Options Bot | **BUY** | 3 | `SOFI270108C00012000` | $0.50 | — | 1m all-options call (RSI=57.5) (SOFI=$11.96, d=+0.52) |
-| `2026-12-16 19:51:32` | Bearish Options Bot | **SELL** | 1 | `HOOD270108P00064000` | $2.66 | $-36.09 | 1m close bearish put (RSI=65.8) |
-| `2026-12-16 19:51:32` | All-Options Bot | **BUY** | 1 | `COIN270108C00088000` | $4.58 | — | 1m all-options call (RSI=56.2) (COIN=$86.59, d=+0.49) |
-| `2026-12-16 19:51:32` | All-Options Bot | **SELL** | 2 | `HOOD270108P00064000` | $2.66 | $-68.18 | 1m trend reversed (RSI=65.8) |
-| `2026-12-16 19:51:32` | Day Momentum Bot | **BUY** | 24 | `BAC` | $44.84 | — | 1m breakout (EMA5>13, RSI7=67.6) @ $44.83 |
-| `2026-12-16 19:51:32` | Day Momentum Bot | **BUY** | 2 | `TSLA` | $367.10 | — | 1m breakout (EMA5>13, RSI7=61.8) @ $366.99 |
-| `2026-12-16 19:51:32` | Day Momentum Bot | **BUY** | 12 | `COIN` | $86.62 | — | 1m breakout (EMA5>13, RSI7=64.9) @ $86.59 |
-| `2026-12-16 19:51:32` | Day Momentum Bot | **SELL** | 8 | `NVDA` | $122.85 | $+4.05 | 1m momentum exit (RSI7=84.5, $122.89) |
-| `2026-12-16 19:51:32` | Day Momentum Bot | **SELL** | 91 | `SOFI` | $11.98 | $+3.89 | 1m momentum exit (RSI7=84.3, $11.98) |
-| `2026-12-16 19:51:32` | Day Momentum Bot | **SELL** | 20 | `MSTR` | $53.55 | $+6.36 | 1m momentum exit (RSI7=84.5, $53.57) |
-| `2026-12-16 19:50:31` | Omni All-Trades Bot | **BUY** | 2 | `NVDA270108C00125000` | $3.86 | — | 1m omni breakout call (RSI=71.6) (NVDA=$122.76, d=+0.45) |
-| `2026-12-16 19:50:31` | Bearish Options Bot | **BUY** | 1 | `AMZN270108P00250000` | $5.28 | — | 1m bearish breakdown put (RSI=34.4) (AMZN=$249.39, d=-0.49) |
-| `2026-12-16 19:50:31` | Bearish Options Bot | **SELL** | 1 | `NVDA270108P00122500` | $4.35 | $-111.35 | 1m Option stop-loss (-20.1%) |
-| `2026-12-16 19:49:30` | Omni All-Trades Bot | **SELL** | 2 | `IWM270108P00260000` | $4.72 | $-80.92 | 1m omni close option (RSI=60.1) |
-| `2026-12-16 19:49:30` | Omni All-Trades Bot | **BUY** | 7 | `INTC270108C00055000` | $1.72 | — | 1m omni breakout call (RSI=61.9) (INTC=$53.82, d=+0.44) |
-| `2026-12-16 19:49:30` | Omni All-Trades Bot | **SELL** | 1 | `PLTR270108P00182500` | $7.00 | $-69.81 | 1m omni close option (RSI=64.4) |
