@@ -1,8 +1,8 @@
 # Live 1-Minute US Market Paper Trading Scoreboard
 
-**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-15 05:56:35 PM ET`  
+**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-16 08:42:04 AM ET`  
 **Data Feed:** `Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)`  
-**Fleet Equity:** `$49,053.31` (`-1.89%`) | **1m Ticks:** `21` | **Open Positions:** `28`
+**Fleet Equity:** `$48,720.69` (`-2.56%`) | **1m Ticks:** `21` | **Open Positions:** `28`
 
 ## Live US Stock Prices (Yahoo Finance 1m)
 
@@ -19,7 +19,7 @@
 | **MSFT** | $422.31 | -1.38% | `2026-12-15 03:59:00 PM ET` |
 | **AMZN** | $250.86 | -0.95% | `2026-12-15 03:59:00 PM ET` |
 | **PLTR** | $177.95 | +1.17% | `2026-12-15 03:59:00 PM ET` |
-| **COIN** | $90.25 | -4.66% | `2026-12-15 03:59:00 PM ET` |
+| **COIN** | $90.27 | -4.64% | `2026-12-15 03:59:00 PM ET` |
 | **MSTR** | $56.73 | -3.96% | `2026-12-15 03:59:00 PM ET` |
 | **SOFI** | $12.04 | -3.26% | `2026-12-15 03:59:00 PM ET` |
 | **HOOD** | $63.93 | -4.46% | `2026-12-15 03:59:00 PM ET` |
@@ -31,11 +31,11 @@
 
 | Rank | Bot | Equity | Return | Drawdown | Fills | Win Rate | Profit Factor |
 |---|---|---:|---:|---:|---:|---:|---:|
-| #1 | **Bearish Options Bot** | $10,437.83 | +4.38% | 0.00% | 21 | 57.1% | 0.59 |
+| #1 | **Bearish Options Bot** | $10,349.22 | +3.49% | -0.85% | 21 | 57.1% | 0.59 |
 | #2 | **Day Momentum Bot** | $9,949.46 | -0.51% | -0.63% | 45 | 31.8% | 0.10 |
-| #3 | **All-Options Bot** | $9,712.39 | -2.88% | -3.73% | 18 | 0.0% | 0.00 |
-| #4 | **Omni All-Trades Bot** | $9,601.73 | -3.98% | -4.00% | 28 | 0.0% | 0.00 |
-| #5 | **Bullish Options Bot** | $9,351.90 | -6.48% | -8.36% | 16 | 0.0% | 0.00 |
+| #3 | **All-Options Bot** | $9,614.75 | -3.85% | -4.69% | 18 | 0.0% | 0.00 |
+| #4 | **Omni All-Trades Bot** | $9,508.08 | -4.92% | -4.94% | 28 | 0.0% | 0.00 |
+| #5 | **Bullish Options Bot** | $9,299.18 | -7.01% | -8.88% | 16 | 0.0% | 0.00 |
 
 ## Latest 20 Live-Price Trades
 
