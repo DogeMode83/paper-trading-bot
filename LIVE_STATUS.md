@@ -1,8 +1,8 @@
 # Live 1-Minute US Market Paper Trading Scoreboard
 
-**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-17 08:45:00 AM ET`  
+**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-17 09:29:11 AM ET`  
 **Data Feed:** `Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)`  
-**Fleet Equity:** `$51,775.89` (`+3.55%`) | **1m Ticks:** `130` | **Open Positions:** `35`
+**Fleet Equity:** `$51,774.17` (`+3.55%`) | **1m Ticks:** `130` | **Open Positions:** `35`
 
 ## Live US Stock Prices (Yahoo Finance 1m)
 
@@ -19,7 +19,7 @@
 | **MSFT** | $421.87 | -0.10% | `2026-12-16 03:59:00 PM ET` |
 | **AMZN** | $250.09 | -0.31% | `2026-12-16 03:59:00 PM ET` |
 | **PLTR** | $182.88 | +2.77% | `2026-12-16 03:59:00 PM ET` |
-| **COIN** | $86.60 | -4.04% | `2026-12-16 03:59:00 PM ET` |
+| **COIN** | $86.60 | -4.07% | `2026-12-16 03:59:00 PM ET` |
 | **MSTR** | $53.67 | -5.39% | `2026-12-16 03:59:00 PM ET` |
 | **SOFI** | $11.98 | -0.42% | `2026-12-16 03:59:00 PM ET` |
 | **HOOD** | $64.59 | +1.03% | `2026-12-16 03:59:00 PM ET` |
@@ -31,11 +31,11 @@
 
 | Rank | Bot | Equity | Return | Drawdown | Fills | Win Rate | Profit Factor |
 |---|---|---:|---:|---:|---:|---:|---:|
-| #1 | **Omni All-Trades Bot** | $12,273.63 | +22.74% | -6.39% | 76 | 26.5% | 2.15 |
-| #2 | **All-Options Bot** | $9,990.51 | -0.09% | -24.82% | 96 | 29.5% | 0.96 |
+| #1 | **Omni All-Trades Bot** | $12,273.07 | +22.73% | -6.40% | 76 | 26.5% | 2.15 |
+| #2 | **All-Options Bot** | $9,989.25 | -0.11% | -24.83% | 96 | 29.5% | 0.96 |
 | #3 | **Day Momentum Bot** | $9,915.14 | -0.85% | -0.98% | 226 | 38.2% | 0.68 |
-| #4 | **Bearish Options Bot** | $9,821.25 | -1.79% | -25.95% | 100 | 25.5% | 0.85 |
-| #5 | **Bullish Options Bot** | $9,775.36 | -2.25% | -17.00% | 67 | 26.7% | 0.83 |
+| #4 | **Bearish Options Bot** | $9,821.53 | -1.78% | -25.95% | 100 | 25.5% | 0.85 |
+| #5 | **Bullish Options Bot** | $9,775.18 | -2.25% | -17.01% | 67 | 26.7% | 0.83 |
 
 ## Latest 20 Live-Price Trades
 
