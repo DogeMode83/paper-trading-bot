@@ -123,8 +123,8 @@
     "COIN": {
       "symbol": "COIN",
       "price": 86.6,
-      "prev_close": 90.27,
-      "change_pct": -4.07,
+      "prev_close": 90.25,
+      "change_pct": -4.04,
       "quote_time_utc": "2026-12-16T20:59:00+00:00",
       "quote_time_et": "2026-12-16 03:59:00 PM ET",
       "bars_count": 240,
