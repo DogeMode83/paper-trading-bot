@@ -1,118 +1,118 @@
 {
-  "updated_at": "2026-12-18T20:59:21.995002+00:00",
-  "updated_at_et": "2026-12-18 03:59:21 PM ET",
-  "market_open": true,
+  "updated_at": "2026-12-18T21:18:54.667618+00:00",
+  "updated_at_et": "2026-12-18 04:18:54 PM ET",
+  "market_open": false,
   "timeframe": "1m",
   "price_source": "Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)",
-  "broker_mode": "LIVE 1m US MARKET \u2022 PAPER (MCP-READY)",
+  "broker_mode": "US MARKET CLOSED \u2022 PAUSED UNTIL 9:30 AM ET",
   "quotes": [
     {
       "symbol": "SPY",
-      "price": 726.5,
+      "price": 727.31,
       "prev_close": 719.09,
-      "change_pct": 1.03,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 1.14,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "QQQ",
-      "price": 677.43,
+      "price": 677.8,
       "prev_close": 667.55,
-      "change_pct": 1.48,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 1.53,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "IWM",
-      "price": 266.6,
+      "price": 266.79,
       "prev_close": 264.89,
-      "change_pct": 0.65,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 0.72,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "AAPL",
-      "price": 337.22,
+      "price": 338.03,
       "prev_close": 328.7,
-      "change_pct": 2.59,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 2.84,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "NVDA",
-      "price": 141.04,
+      "price": 141.23,
       "prev_close": 137.95,
-      "change_pct": 2.24,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 2.38,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "AMD",
-      "price": 512.45,
+      "price": 513.02,
       "prev_close": 507.27,
-      "change_pct": 1.02,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 1.13,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "TSLA",
-      "price": 392.85,
+      "price": 393.43,
       "prev_close": 376.1,
-      "change_pct": 4.45,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 4.61,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "META",
-      "price": 712.37,
+      "price": 712.54,
       "prev_close": 703.84,
-      "change_pct": 1.21,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 1.24,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "MSFT",
-      "price": 452.4,
+      "price": 452.74,
       "prev_close": 439.51,
-      "change_pct": 2.93,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 3.01,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "AMZN",
-      "price": 264.28,
+      "price": 264.67,
       "prev_close": 259.6,
-      "change_pct": 1.8,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 1.95,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "PLTR",
-      "price": 204.46,
+      "price": 204.29,
       "prev_close": 194.74,
-      "change_pct": 4.99,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 4.9,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
@@ -121,79 +121,79 @@
       "price": 93.68,
       "prev_close": 92.9,
       "change_pct": 0.84,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "MSTR",
-      "price": 59.15,
+      "price": 59.12,
       "prev_close": 58.78,
-      "change_pct": 0.63,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 0.58,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "SOFI",
-      "price": 13.13,
+      "price": 13.12,
       "prev_close": 12.62,
-      "change_pct": 4.04,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 4.0,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "HOOD",
-      "price": 73.19,
+      "price": 73.16,
       "prev_close": 72.49,
-      "change_pct": 0.97,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 0.92,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "INTC",
-      "price": 58.84,
+      "price": 58.87,
       "prev_close": 58.6,
-      "change_pct": 0.4,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 0.46,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "F",
-      "price": 11.87,
+      "price": 11.86,
       "prev_close": 11.62,
-      "change_pct": 2.15,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 2.06,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "BAC",
-      "price": 46.53,
+      "price": 46.56,
       "prev_close": 46.15,
-      "change_pct": 0.83,
-      "quote_time_utc": "2026-12-18T20:58:00+00:00",
-      "quote_time_et": "2026-12-18 03:58:00 PM ET",
+      "change_pct": 0.91,
+      "quote_time_utc": "2026-12-18T20:59:00+00:00",
+      "quote_time_et": "2026-12-18 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     }
   ],
   "fleet": {
     "starting_cash": 50000.0,
-    "equity": 59516.09,
+    "equity": 59644.32,
     "cash": 29985.18,
-    "return_pct": 19.03,
+    "return_pct": 19.29,
     "realized_pnl": 8362.17,
-    "unrealized_pnl": 1153.92,
+    "unrealized_pnl": 1282.15,
     "open_positions": 34,
     "total_cycles": 342
   },
@@ -206,11 +206,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 8955.23,
-      "equity": 16697.16,
-      "return_pct": 66.97,
-      "drawdown_pct": -11.84,
+      "equity": 16845.05,
+      "return_pct": 68.45,
+      "drawdown_pct": -11.06,
       "realized_pnl": 5908.95,
-      "unrealized_pnl": 788.21,
+      "unrealized_pnl": 936.1,
       "open_positions": 8,
       "total_fills": 184,
       "closed_trades": 88,
@@ -225,11 +225,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 4361.69,
-      "equity": 13109.2,
+      "equity": 13109.0,
       "return_pct": 31.09,
       "drawdown_pct": -28.36,
       "realized_pnl": 3101.58,
-      "unrealized_pnl": 7.62,
+      "unrealized_pnl": 7.42,
       "open_positions": 8,
       "total_fills": 220,
       "closed_trades": 106,
@@ -244,11 +244,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 5894.08,
-      "equity": 11127.27,
-      "return_pct": 11.27,
-      "drawdown_pct": -38.0,
+      "equity": 11119.95,
+      "return_pct": 11.2,
+      "drawdown_pct": -38.04,
       "realized_pnl": 828.7,
-      "unrealized_pnl": 298.57,
+      "unrealized_pnl": 291.25,
       "open_positions": 8,
       "total_fills": 240,
       "closed_trades": 116,
@@ -263,11 +263,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 5902.06,
-      "equity": 10183.27,
+      "equity": 10183.28,
       "return_pct": 1.83,
       "drawdown_pct": -0.73,
       "realized_pnl": 171.86,
-      "unrealized_pnl": 11.41,
+      "unrealized_pnl": 11.42,
       "open_positions": 4,
       "total_fills": 554,
       "closed_trades": 275,
@@ -282,11 +282,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 4872.12,
-      "equity": 8399.19,
-      "return_pct": -16.01,
-      "drawdown_pct": -36.67,
+      "equity": 8387.04,
+      "return_pct": -16.13,
+      "drawdown_pct": -36.76,
       "realized_pnl": -1648.92,
-      "unrealized_pnl": 48.11,
+      "unrealized_pnl": 35.96,
       "open_positions": 6,
       "total_fills": 218,
       "closed_trades": 106,
@@ -302,9 +302,9 @@
       "asset_type": "stock",
       "quantity": 2.0,
       "avg": 513.24,
-      "mark": 512.45,
-      "pnl": -1.59,
-      "pnl_pct": -0.2
+      "mark": 513.02,
+      "pnl": -0.45,
+      "pnl_pct": -0.0
     },
     {
       "bot_id": "bot-day-momentum",
@@ -313,8 +313,8 @@
       "asset_type": "stock",
       "quantity": 19.0,
       "avg": 58.38,
-      "mark": 58.84,
-      "pnl": 8.79,
+      "mark": 58.87,
+      "pnl": 9.36,
       "pnl_pct": 0.8
     },
     {
@@ -324,9 +324,9 @@
       "asset_type": "stock",
       "quantity": 5.0,
       "avg": 204.4,
-      "mark": 204.46,
-      "pnl": 0.29,
-      "pnl_pct": 0.0
+      "mark": 204.29,
+      "pnl": -0.56,
+      "pnl_pct": -0.1
     },
     {
       "bot_id": "bot-day-momentum",
@@ -335,9 +335,9 @@
       "asset_type": "stock",
       "quantity": 85.0,
       "avg": 13.08,
-      "mark": 13.13,
-      "pnl": 3.92,
-      "pnl_pct": 0.4
+      "mark": 13.12,
+      "pnl": 3.07,
+      "pnl_pct": 0.3
     },
     {
       "bot_id": "bot-any-options",
@@ -346,9 +346,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 6.02,
-      "mark": 6.43,
-      "pnl": 40.89,
-      "pnl_pct": 6.8
+      "mark": 6.36,
+      "pnl": 33.47,
+      "pnl_pct": 5.6
     },
     {
       "bot_id": "bot-any-options",
@@ -358,8 +358,8 @@
       "quantity": 10.0,
       "avg": 0.91,
       "mark": 1.08,
-      "pnl": 166.8,
-      "pnl_pct": 18.3
+      "pnl": 164.4,
+      "pnl_pct": 18.0
     },
     {
       "bot_id": "bot-any-options",
@@ -369,8 +369,8 @@
       "quantity": 2.0,
       "avg": 4.42,
       "mark": 4.25,
-      "pnl": -32.66,
-      "pnl_pct": -3.7
+      "pnl": -33.7,
+      "pnl_pct": -3.8
     },
     {
       "bot_id": "bot-any-options",
@@ -379,9 +379,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 0.34,
-      "mark": 0.38,
-      "pnl": 3.8,
-      "pnl_pct": 11.1
+      "mark": 0.39,
+      "pnl": 4.78,
+      "pnl_pct": 14.0
     },
     {
       "bot_id": "bot-any-options",
@@ -391,7 +391,7 @@
       "quantity": 2.0,
       "avg": 2.67,
       "mark": 3.2,
-      "pnl": 106.08,
+      "pnl": 106.44,
       "pnl_pct": 19.9
     },
     {
@@ -401,9 +401,9 @@
       "asset_type": "option",
       "quantity": 3.0,
       "avg": 2.96,
-      "mark": 2.92,
-      "pnl": -12.15,
-      "pnl_pct": -1.4
+      "mark": 2.93,
+      "pnl": -9.0,
+      "pnl_pct": -1.0
     },
     {
       "bot_id": "bot-any-options",
@@ -412,9 +412,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 3.16,
-      "mark": 3.16,
-      "pnl": 0.0,
-      "pnl_pct": 0.0
+      "mark": 3.09,
+      "pnl": -7.6,
+      "pnl_pct": -2.4
     },
     {
       "bot_id": "bot-any-options",
@@ -423,9 +423,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.62,
-      "mark": 7.88,
-      "pnl": 25.81,
-      "pnl_pct": 3.4
+      "mark": 7.95,
+      "pnl": 32.46,
+      "pnl_pct": 4.3
     },
     {
       "bot_id": "bot-bullish-options",
@@ -434,9 +434,9 @@
       "asset_type": "option",
       "quantity": 2.0,
       "avg": 5.05,
-      "mark": 6.78,
-      "pnl": 346.42,
-      "pnl_pct": 34.3
+      "mark": 7.47,
+      "pnl": 483.9,
+      "pnl_pct": 47.9
     },
     {
       "bot_id": "bot-bullish-options",
@@ -446,8 +446,8 @@
       "quantity": 3.0,
       "avg": 4.42,
       "mark": 4.25,
-      "pnl": -48.99,
-      "pnl_pct": -3.7
+      "pnl": -50.55,
+      "pnl_pct": -3.8
     },
     {
       "bot_id": "bot-bullish-options",
@@ -457,8 +457,8 @@
       "quantity": 5.0,
       "avg": 1.76,
       "mark": 2.36,
-      "pnl": 301.1,
-      "pnl_pct": 34.3
+      "pnl": 302.05,
+      "pnl_pct": 34.4
     },
     {
       "bot_id": "bot-bullish-options",
@@ -467,9 +467,9 @@
       "asset_type": "option",
       "quantity": 2.0,
       "avg": 2.78,
-      "mark": 2.75,
-      "pnl": -5.56,
-      "pnl_pct": -1.0
+      "mark": 2.92,
+      "pnl": 27.1,
+      "pnl_pct": 4.9
     },
     {
       "bot_id": "bot-bullish-options",
@@ -478,9 +478,9 @@
       "asset_type": "option",
       "quantity": 2.0,
       "avg": 2.97,
-      "mark": 3.12,
-      "pnl": 28.92,
-      "pnl_pct": 4.9
+      "mark": 3.09,
+      "pnl": 22.96,
+      "pnl_pct": 3.9
     },
     {
       "bot_id": "bot-bullish-options",
@@ -489,9 +489,9 @@
       "asset_type": "option",
       "quantity": 2.0,
       "avg": 7.05,
-      "mark": 7.83,
-      "pnl": 157.04,
-      "pnl_pct": 11.1
+      "mark": 7.73,
+      "pnl": 136.34,
+      "pnl_pct": 9.7
     },
     {
       "bot_id": "bot-bullish-options",
@@ -500,9 +500,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 8.84,
-      "mark": 9.05,
-      "pnl": 21.88,
-      "pnl_pct": 2.5
+      "mark": 9.15,
+      "pnl": 31.55,
+      "pnl_pct": 3.6
     },
     {
       "bot_id": "bot-bullish-options",
@@ -511,9 +511,9 @@
       "asset_type": "option",
       "quantity": 5.0,
       "avg": 0.59,
-      "mark": 0.57,
-      "pnl": -12.6,
-      "pnl_pct": -4.3
+      "mark": 0.56,
+      "pnl": -17.25,
+      "pnl_pct": -5.8
     },
     {
       "bot_id": "bot-bearish-options",
@@ -522,9 +522,9 @@
       "asset_type": "option",
       "quantity": 25.0,
       "avg": 0.34,
-      "mark": 0.38,
-      "pnl": 95.0,
-      "pnl_pct": 11.1
+      "mark": 0.39,
+      "pnl": 119.5,
+      "pnl_pct": 14.0
     },
     {
       "bot_id": "bot-bearish-options",
@@ -534,8 +534,8 @@
       "quantity": 1.0,
       "avg": 3.22,
       "mark": 3.73,
-      "pnl": 50.63,
-      "pnl_pct": 15.7
+      "pnl": 50.94,
+      "pnl_pct": 15.8
     },
     {
       "bot_id": "bot-bearish-options",
@@ -544,9 +544,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 3.07,
-      "mark": 2.92,
-      "pnl": -15.09,
-      "pnl_pct": -4.9
+      "mark": 2.93,
+      "pnl": -14.04,
+      "pnl_pct": -4.6
     },
     {
       "bot_id": "bot-bearish-options",
@@ -555,9 +555,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 4.41,
-      "mark": 4.32,
-      "pnl": -8.89,
-      "pnl_pct": -2.0
+      "mark": 4.23,
+      "pnl": -17.57,
+      "pnl_pct": -4.0
     },
     {
       "bot_id": "bot-bearish-options",
@@ -566,9 +566,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.22,
-      "mark": 6.64,
-      "pnl": -57.43,
-      "pnl_pct": -8.0
+      "mark": 6.7,
+      "pnl": -51.62,
+      "pnl_pct": -7.2
     },
     {
       "bot_id": "bot-bearish-options",
@@ -577,9 +577,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 8.33,
-      "mark": 8.17,
-      "pnl": -16.11,
-      "pnl_pct": -1.9
+      "mark": 7.82,
+      "pnl": -51.25,
+      "pnl_pct": -6.2
     },
     {
       "bot_id": "bot-omni",
@@ -588,9 +588,9 @@
       "asset_type": "option",
       "quantity": 33.0,
       "avg": 0.39,
-      "mark": 0.38,
-      "pnl": -40.26,
-      "pnl_pct": -3.1
+      "mark": 0.39,
+      "pnl": -7.92,
+      "pnl_pct": -0.6
     },
     {
       "bot_id": "bot-omni",
@@ -599,9 +599,9 @@
       "asset_type": "stock",
       "quantity": 5.0,
       "avg": 267.02,
-      "mark": 266.6,
-      "pnl": -2.1,
-      "pnl_pct": -0.2
+      "mark": 266.79,
+      "pnl": -1.15,
+      "pnl_pct": -0.1
     },
     {
       "bot_id": "bot-omni",
@@ -610,8 +610,8 @@
       "asset_type": "stock",
       "quantity": 1.0,
       "avg": 714.38,
-      "mark": 712.37,
-      "pnl": -2.01,
+      "mark": 712.54,
+      "pnl": -1.84,
       "pnl_pct": -0.3
     },
     {
@@ -621,9 +621,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.5,
-      "mark": 7.26,
-      "pnl": -24.18,
-      "pnl_pct": -3.2
+      "mark": 7.11,
+      "pnl": -38.79,
+      "pnl_pct": -5.2
     },
     {
       "bot_id": "bot-omni",
@@ -632,9 +632,9 @@
       "asset_type": "option",
       "quantity": 4.0,
       "avg": 2.99,
-      "mark": 3.12,
-      "pnl": 49.8,
-      "pnl_pct": 4.2
+      "mark": 3.09,
+      "pnl": 37.88,
+      "pnl_pct": 3.2
     },
     {
       "bot_id": "bot-omni",
@@ -643,9 +643,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 6.9,
-      "mark": 6.7,
-      "pnl": -19.86,
-      "pnl_pct": -2.9
+      "mark": 6.6,
+      "pnl": -29.35,
+      "pnl_pct": -4.3
     },
     {
       "bot_id": "bot-omni",
@@ -654,8 +654,8 @@
       "asset_type": "stock",
       "quantity": 2.0,
       "avg": 663.79,
-      "mark": 677.43,
-      "pnl": 27.28,
+      "mark": 677.8,
+      "pnl": 28.02,
       "pnl_pct": 2.1
     },
     {
@@ -665,9 +665,9 @@
       "asset_type": "stock",
       "quantity": 2.0,
       "avg": 717.02,
-      "mark": 726.5,
-      "pnl": 18.95,
-      "pnl_pct": 1.3
+      "mark": 727.31,
+      "pnl": 20.57,
+      "pnl_pct": 1.4
     }
   ],
   "orders": [
