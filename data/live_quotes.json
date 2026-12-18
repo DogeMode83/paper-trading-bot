@@ -22,9 +22,9 @@
     },
     "NVDA": {
       "symbol": "NVDA",
-      "price": 137.97,
+      "price": 137.95,
       "prev_close": 123.06,
-      "change_pct": 12.12,
+      "change_pct": 12.1,
       "quote_time_utc": "2026-12-17T20:59:00+00:00",
       "quote_time_et": "2026-12-17 03:59:00 PM ET",
       "bars_count": 240,
@@ -62,7 +62,7 @@
     },
     "QQQ": {
       "symbol": "QQQ",
-      "price": 667.54,
+      "price": 667.55,
       "prev_close": 638.85,
       "change_pct": 4.49,
       "quote_time_utc": "2026-12-17T20:59:00+00:00",
@@ -152,9 +152,9 @@
     },
     "INTC": {
       "symbol": "INTC",
-      "price": 58.59,
+      "price": 58.6,
       "prev_close": 53.53,
-      "change_pct": 9.46,
+      "change_pct": 9.48,
       "quote_time_utc": "2026-12-17T20:59:00+00:00",
       "quote_time_et": "2026-12-17 03:59:00 PM ET",
       "bars_count": 240,
