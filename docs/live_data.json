@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T19:33:50.543295+00:00",
-  "updated_at_et": "2026-12-21 02:33:50 PM ET",
+  "updated_at": "2026-12-21T20:08:36.723788+00:00",
+  "updated_at_et": "2026-12-21 03:08:36 PM ET",
   "market_open": true,
   "timeframe": "1m",
   "price_source": "Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)",
@@ -8,194 +8,194 @@
   "quotes": [
     {
       "symbol": "SPY",
-      "price": 730.44,
+      "price": 731.0,
       "prev_close": 727.31,
-      "change_pct": 0.43,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 0.51,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "QQQ",
-      "price": 676.18,
+      "price": 676.76,
       "prev_close": 677.8,
-      "change_pct": -0.24,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": -0.15,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "IWM",
-      "price": 267.52,
+      "price": 267.4,
       "prev_close": 266.79,
-      "change_pct": 0.27,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 0.23,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "AAPL",
-      "price": 340.94,
+      "price": 341.64,
       "prev_close": 338.03,
-      "change_pct": 0.86,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 1.07,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "NVDA",
-      "price": 140.87,
+      "price": 140.95,
       "prev_close": 141.23,
-      "change_pct": -0.25,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": -0.2,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "AMD",
-      "price": 500.23,
+      "price": 498.07,
       "prev_close": 513.02,
-      "change_pct": -2.49,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": -2.91,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "TSLA",
-      "price": 393.36,
+      "price": 394.63,
       "prev_close": 393.42,
-      "change_pct": -0.02,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 0.31,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "META",
-      "price": 722.53,
+      "price": 723.55,
       "prev_close": 712.54,
-      "change_pct": 1.4,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 1.55,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "MSFT",
-      "price": 458.96,
+      "price": 459.71,
       "prev_close": 452.74,
-      "change_pct": 1.37,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 1.54,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "AMZN",
-      "price": 268.88,
+      "price": 269.46,
       "prev_close": 264.67,
-      "change_pct": 1.59,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 1.81,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "PLTR",
-      "price": 208.27,
+      "price": 208.0,
       "prev_close": 204.29,
-      "change_pct": 1.95,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 1.82,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "COIN",
-      "price": 97.41,
+      "price": 97.7,
       "prev_close": 93.68,
-      "change_pct": 3.98,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 4.29,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "MSTR",
-      "price": 58.63,
+      "price": 58.41,
       "prev_close": 59.12,
-      "change_pct": -0.83,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": -1.21,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "SOFI",
-      "price": 13.17,
+      "price": 13.15,
       "prev_close": 13.12,
-      "change_pct": 0.34,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 0.19,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "HOOD",
-      "price": 75.24,
+      "price": 75.27,
       "prev_close": 73.16,
-      "change_pct": 2.84,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 2.88,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "INTC",
-      "price": 58.23,
+      "price": 58.03,
       "prev_close": 58.87,
-      "change_pct": -1.1,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": -1.42,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "F",
-      "price": 12.38,
+      "price": 12.43,
       "prev_close": 11.86,
-      "change_pct": 4.38,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 4.76,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
     {
       "symbol": "BAC",
-      "price": 47.08,
+      "price": 46.99,
       "prev_close": 46.56,
-      "change_pct": 1.1,
-      "quote_time_utc": "2026-12-21T19:33:00+00:00",
-      "quote_time_et": "2026-12-21 02:33:00 PM ET",
+      "change_pct": 0.92,
+      "quote_time_utc": "2026-12-21T20:08:00+00:00",
+      "quote_time_et": "2026-12-21 03:08:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     }
   ],
   "fleet": {
     "starting_cash": 50000.0,
-    "equity": 55800.24,
-    "cash": 24300.55,
-    "return_pct": 11.6,
-    "realized_pnl": 6962.45,
-    "unrealized_pnl": -1162.21,
-    "open_positions": 36,
-    "total_cycles": 422
+    "equity": 56081.68,
+    "cash": 21738.4,
+    "return_pct": 12.16,
+    "realized_pnl": 6799.34,
+    "unrealized_pnl": -717.65,
+    "open_positions": 40,
+    "total_cycles": 432
   },
   "bots": [
     {
@@ -205,17 +205,17 @@
       "desc": "Strictly bullish 1m long calls on upward breakouts (-20% / +40%)",
       "mcp_ready": true,
       "starting_cash": 10000.0,
-      "cash": 7696.7,
-      "equity": 14641.13,
-      "return_pct": 46.41,
-      "drawdown_pct": -29.02,
-      "realized_pnl": 5020.89,
-      "unrealized_pnl": -379.76,
-      "open_positions": 7,
-      "total_fills": 243,
-      "closed_trades": 118,
-      "win_rate_pct": 33.1,
-      "profit_factor": 1.31
+      "cash": 7609.06,
+      "equity": 14589.2,
+      "return_pct": 45.89,
+      "drawdown_pct": -29.27,
+      "realized_pnl": 4841.89,
+      "unrealized_pnl": -252.69,
+      "open_positions": 8,
+      "total_fills": 248,
+      "closed_trades": 120,
+      "win_rate_pct": 33.3,
+      "profit_factor": 1.29
     },
     {
       "bot_id": "bot-omni",
@@ -224,17 +224,17 @@
       "desc": "Adaptive 1m everything bot (stocks, long calls, long puts; MCP long-only)",
       "mcp_ready": true,
       "starting_cash": 10000.0,
-      "cash": 3078.81,
-      "equity": 14377.91,
-      "return_pct": 43.78,
-      "drawdown_pct": -21.43,
-      "realized_pnl": 4421.29,
-      "unrealized_pnl": -43.38,
+      "cash": 3086.35,
+      "equity": 14586.92,
+      "return_pct": 45.87,
+      "drawdown_pct": -20.29,
+      "realized_pnl": 4547.29,
+      "unrealized_pnl": 39.63,
       "open_positions": 8,
-      "total_fills": 248,
-      "closed_trades": 120,
-      "win_rate_pct": 29.2,
-      "profit_factor": 1.45
+      "total_fills": 250,
+      "closed_trades": 121,
+      "win_rate_pct": 29.8,
+      "profit_factor": 1.46
     },
     {
       "bot_id": "bot-day-momentum",
@@ -243,17 +243,17 @@
       "desc": "Fast 1m US stock momentum trader (EMA 5/13 breakout, -1.2% / +2.2% exits)",
       "mcp_ready": true,
       "starting_cash": 10000.0,
-      "cash": 4435.1,
-      "equity": 10169.36,
-      "return_pct": 1.69,
-      "drawdown_pct": -0.87,
-      "realized_pnl": 170.44,
-      "unrealized_pnl": -1.08,
-      "open_positions": 6,
-      "total_fills": 692,
-      "closed_trades": 343,
-      "win_rate_pct": 38.8,
-      "profit_factor": 1.25
+      "cash": 2224.11,
+      "equity": 10166.77,
+      "return_pct": 1.67,
+      "drawdown_pct": -0.89,
+      "realized_pnl": 156.69,
+      "unrealized_pnl": 10.09,
+      "open_positions": 8,
+      "total_fills": 706,
+      "closed_trades": 349,
+      "win_rate_pct": 38.4,
+      "profit_factor": 1.22
     },
     {
       "bot_id": "bot-any-options",
@@ -262,16 +262,16 @@
       "desc": "Trades any single-leg options on 1m chart (long calls & long puts, -20% / +35%)",
       "mcp_ready": true,
       "starting_cash": 10000.0,
-      "cash": 4829.17,
-      "equity": 8779.2,
-      "return_pct": -12.21,
-      "drawdown_pct": -51.09,
-      "realized_pnl": -864.6,
-      "unrealized_pnl": -356.2,
+      "cash": 4733.81,
+      "equity": 8900.96,
+      "return_pct": -10.99,
+      "drawdown_pct": -50.41,
+      "realized_pnl": -960.96,
+      "unrealized_pnl": -138.08,
       "open_positions": 8,
-      "total_fills": 290,
-      "closed_trades": 141,
-      "win_rate_pct": 28.4,
+      "total_fills": 292,
+      "closed_trades": 142,
+      "win_rate_pct": 28.2,
       "profit_factor": 0.95
     },
     {
@@ -281,14 +281,14 @@
       "desc": "Strictly bearish 1m long puts on breakdowns & overbought fades (-20% / +40%)",
       "mcp_ready": true,
       "starting_cash": 10000.0,
-      "cash": 4260.77,
-      "equity": 7832.64,
-      "return_pct": -21.67,
-      "drawdown_pct": -40.94,
+      "cash": 4085.07,
+      "equity": 7837.83,
+      "return_pct": -21.62,
+      "drawdown_pct": -40.9,
       "realized_pnl": -1785.57,
-      "unrealized_pnl": -381.79,
-      "open_positions": 7,
-      "total_fills": 255,
+      "unrealized_pnl": -376.6,
+      "open_positions": 8,
+      "total_fills": 256,
       "closed_trades": 124,
       "win_rate_pct": 28.2,
       "profit_factor": 0.86
@@ -298,13 +298,24 @@
     {
       "bot_id": "bot-day-momentum",
       "bot_name": "Day Momentum Bot",
-      "symbol": "AMD",
+      "symbol": "AAPL",
       "asset_type": "stock",
-      "quantity": 2.0,
-      "avg": 500.48,
-      "mark": 500.23,
-      "pnl": -0.5,
-      "pnl_pct": -0.0
+      "quantity": 3.0,
+      "avg": 341.5,
+      "mark": 341.64,
+      "pnl": 0.41,
+      "pnl_pct": 0.0
+    },
+    {
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot",
+      "symbol": "COIN",
+      "asset_type": "stock",
+      "quantity": 11.0,
+      "avg": 97.53,
+      "mark": 97.7,
+      "pnl": 1.88,
+      "pnl_pct": 0.2
     },
     {
       "bot_id": "bot-day-momentum",
@@ -313,53 +324,64 @@
       "asset_type": "stock",
       "quantity": 90.0,
       "avg": 12.36,
-      "mark": 12.38,
-      "pnl": 1.47,
+      "mark": 12.43,
+      "pnl": 5.97,
+      "pnl_pct": 0.5
+    },
+    {
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot",
+      "symbol": "HOOD",
+      "asset_type": "stock",
+      "quantity": 14.0,
+      "avg": 75.22,
+      "mark": 75.27,
+      "pnl": 0.66,
       "pnl_pct": 0.1
     },
     {
       "bot_id": "bot-day-momentum",
       "bot_name": "Day Momentum Bot",
-      "symbol": "INTC",
+      "symbol": "META",
       "asset_type": "stock",
-      "quantity": 19.0,
-      "avg": 58.32,
-      "mark": 58.23,
-      "pnl": -1.66,
-      "pnl_pct": -0.2
+      "quantity": 1.0,
+      "avg": 722.54,
+      "mark": 723.55,
+      "pnl": 1.01,
+      "pnl_pct": 0.1
     },
     {
       "bot_id": "bot-day-momentum",
       "bot_name": "Day Momentum Bot",
-      "symbol": "QQQ",
+      "symbol": "PLTR",
       "asset_type": "stock",
-      "quantity": 1.0,
-      "avg": 676.36,
-      "mark": 676.18,
-      "pnl": -0.18,
-      "pnl_pct": -0.0
+      "quantity": 5.0,
+      "avg": 207.93,
+      "mark": 208.0,
+      "pnl": 0.34,
+      "pnl_pct": 0.0
     },
     {
       "bot_id": "bot-day-momentum",
       "bot_name": "Day Momentum Bot",
       "symbol": "SOFI",
       "asset_type": "stock",
-      "quantity": 84.0,
-      "avg": 13.17,
-      "mark": 13.17,
-      "pnl": 0.0,
-      "pnl_pct": 0.0
+      "quantity": 85.0,
+      "avg": 13.15,
+      "mark": 13.15,
+      "pnl": -0.33,
+      "pnl_pct": -0.0
     },
     {
       "bot_id": "bot-day-momentum",
       "bot_name": "Day Momentum Bot",
-      "symbol": "SPY",
+      "symbol": "TSLA",
       "asset_type": "stock",
-      "quantity": 1.0,
-      "avg": 730.64,
-      "mark": 730.44,
-      "pnl": -0.2,
-      "pnl_pct": -0.0
+      "quantity": 2.0,
+      "avg": 394.56,
+      "mark": 394.63,
+      "pnl": 0.14,
+      "pnl_pct": 0.0
     },
     {
       "bot_id": "bot-any-options",
@@ -368,20 +390,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 6.71,
-      "mark": 6.41,
-      "pnl": -29.2,
-      "pnl_pct": -4.4
-    },
-    {
-      "bot_id": "bot-any-options",
-      "bot_name": "All-Options Bot",
-      "symbol": "COIN270115P00098000",
-      "asset_type": "option",
-      "quantity": 1.0,
-      "avg": 5.43,
-      "mark": 5.03,
-      "pnl": -39.95,
-      "pnl_pct": -7.4
+      "mark": 6.78,
+      "pnl": 7.73,
+      "pnl_pct": 1.2
     },
     {
       "bot_id": "bot-any-options",
@@ -390,9 +401,20 @@
       "asset_type": "option",
       "quantity": 16.0,
       "avg": 0.29,
-      "mark": 0.28,
-      "pnl": -24.16,
-      "pnl_pct": -5.2
+      "mark": 0.34,
+      "pnl": 73.92,
+      "pnl_pct": 15.9
+    },
+    {
+      "bot_id": "bot-any-options",
+      "bot_name": "All-Options Bot",
+      "symbol": "HOOD270115C00076000",
+      "asset_type": "option",
+      "quantity": 2.0,
+      "avg": 2.71,
+      "mark": 2.71,
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     },
     {
       "bot_id": "bot-any-options",
@@ -401,9 +423,9 @@
       "asset_type": "option",
       "quantity": 5.0,
       "avg": 1.7,
-      "mark": 1.5,
-      "pnl": -97.55,
-      "pnl_pct": -11.5
+      "mark": 1.53,
+      "pnl": -82.1,
+      "pnl_pct": -9.7
     },
     {
       "bot_id": "bot-any-options",
@@ -412,9 +434,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 6.05,
-      "mark": 4.92,
-      "pnl": -113.73,
-      "pnl_pct": -18.8
+      "mark": 5.06,
+      "pnl": -99.4,
+      "pnl_pct": -16.4
     },
     {
       "bot_id": "bot-any-options",
@@ -423,9 +445,9 @@
       "asset_type": "option",
       "quantity": 2.0,
       "avg": 3.63,
-      "mark": 3.39,
-      "pnl": -49.86,
-      "pnl_pct": -6.9
+      "mark": 3.3,
+      "pnl": -66.02,
+      "pnl_pct": -9.1
     },
     {
       "bot_id": "bot-any-options",
@@ -434,9 +456,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 4.05,
-      "mark": 4.1,
-      "pnl": 5.21,
-      "pnl_pct": 1.3
+      "mark": 4.37,
+      "pnl": 32.77,
+      "pnl_pct": 8.1
     },
     {
       "bot_id": "bot-any-options",
@@ -445,9 +467,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 0.41,
-      "mark": 0.34,
-      "pnl": -6.96,
-      "pnl_pct": -16.9
+      "mark": 0.36,
+      "pnl": -4.98,
+      "pnl_pct": -12.1
     },
     {
       "bot_id": "bot-bullish-options",
@@ -456,31 +478,42 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 6.83,
-      "mark": 6.41,
-      "pnl": -41.25,
-      "pnl_pct": -6.0
+      "mark": 6.78,
+      "pnl": -4.32,
+      "pnl_pct": -0.6
     },
     {
       "bot_id": "bot-bullish-options",
       "bot_name": "Bullish Options Bot",
-      "symbol": "AMD270115C00505000",
+      "symbol": "COIN270115C00099000",
       "asset_type": "option",
-      "quantity": 1.0,
-      "avg": 13.98,
-      "mark": 13.59,
-      "pnl": -38.66,
-      "pnl_pct": -2.8
+      "quantity": 3.0,
+      "avg": 4.05,
+      "mark": 4.01,
+      "pnl": -10.86,
+      "pnl_pct": -0.9
     },
     {
       "bot_id": "bot-bullish-options",
       "bot_name": "Bullish Options Bot",
-      "symbol": "AMZN270115C00270000",
+      "symbol": "F270115C00012500",
       "asset_type": "option",
-      "quantity": 2.0,
-      "avg": 5.54,
-      "mark": 5.31,
-      "pnl": -46.96,
-      "pnl_pct": -4.2
+      "quantity": 4.0,
+      "avg": 0.32,
+      "mark": 0.34,
+      "pnl": 6.44,
+      "pnl_pct": 5.0
+    },
+    {
+      "bot_id": "bot-bullish-options",
+      "bot_name": "Bullish Options Bot",
+      "symbol": "HOOD270115C00076000",
+      "asset_type": "option",
+      "quantity": 4.0,
+      "avg": 2.68,
+      "mark": 2.66,
+      "pnl": -6.4,
+      "pnl_pct": -0.6
     },
     {
       "bot_id": "bot-bullish-options",
@@ -489,9 +522,9 @@
       "asset_type": "option",
       "quantity": 7.0,
       "avg": 2.16,
-      "mark": 1.98,
-      "pnl": -127.75,
-      "pnl_pct": -8.5
+      "mark": 1.99,
+      "pnl": -118.09,
+      "pnl_pct": -7.8
     },
     {
       "bot_id": "bot-bullish-options",
@@ -500,9 +533,9 @@
       "asset_type": "option",
       "quantity": 2.0,
       "avg": 3.18,
-      "mark": 3.21,
-      "pnl": 5.94,
-      "pnl_pct": 0.9
+      "mark": 3.24,
+      "pnl": 10.6,
+      "pnl_pct": 1.7
     },
     {
       "bot_id": "bot-bullish-options",
@@ -511,9 +544,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.97,
-      "mark": 7.07,
-      "pnl": -90.17,
-      "pnl_pct": -11.3
+      "mark": 6.75,
+      "pnl": -121.75,
+      "pnl_pct": -15.3
     },
     {
       "bot_id": "bot-bullish-options",
@@ -522,9 +555,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 11.91,
-      "mark": 11.5,
-      "pnl": -40.91,
-      "pnl_pct": -3.4
+      "mark": 11.82,
+      "pnl": -8.31,
+      "pnl_pct": -0.7
     },
     {
       "bot_id": "bot-bearish-options",
@@ -533,9 +566,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 4.56,
-      "mark": 4.5,
-      "pnl": -6.02,
-      "pnl_pct": -1.3
+      "mark": 4.17,
+      "pnl": -39.09,
+      "pnl_pct": -8.6
     },
     {
       "bot_id": "bot-bearish-options",
@@ -544,9 +577,9 @@
       "asset_type": "option",
       "quantity": 6.0,
       "avg": 0.81,
-      "mark": 0.71,
-      "pnl": -62.88,
-      "pnl_pct": -12.9
+      "mark": 0.76,
+      "pnl": -32.28,
+      "pnl_pct": -6.6
     },
     {
       "bot_id": "bot-bearish-options",
@@ -555,9 +588,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 5.19,
-      "mark": 5.03,
-      "pnl": -15.86,
-      "pnl_pct": -3.1
+      "mark": 4.49,
+      "pnl": -70.48,
+      "pnl_pct": -13.6
     },
     {
       "bot_id": "bot-bearish-options",
@@ -566,9 +599,20 @@
       "asset_type": "option",
       "quantity": 2.0,
       "avg": 3.08,
-      "mark": 3.12,
-      "pnl": 7.18,
-      "pnl_pct": 1.2
+      "mark": 3.18,
+      "pnl": 18.82,
+      "pnl_pct": 3.1
+    },
+    {
+      "bot_id": "bot-bearish-options",
+      "bot_name": "Bearish Options Bot",
+      "symbol": "INTC270115P00058000",
+      "asset_type": "option",
+      "quantity": 1.0,
+      "avg": 1.76,
+      "mark": 1.79,
+      "pnl": 3.63,
+      "pnl_pct": 2.1
     },
     {
       "bot_id": "bot-bearish-options",
@@ -577,9 +621,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 6.05,
-      "mark": 4.92,
-      "pnl": -113.73,
-      "pnl_pct": -18.8
+      "mark": 5.06,
+      "pnl": -99.4,
+      "pnl_pct": -16.4
     },
     {
       "bot_id": "bot-bearish-options",
@@ -588,9 +632,9 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 4.46,
-      "mark": 3.94,
-      "pnl": -51.28,
-      "pnl_pct": -11.5
+      "mark": 3.88,
+      "pnl": -58.2,
+      "pnl_pct": -13.1
     },
     {
       "bot_id": "bot-bearish-options",
@@ -599,9 +643,9 @@
       "asset_type": "option",
       "quantity": 20.0,
       "avg": 0.41,
-      "mark": 0.34,
-      "pnl": -139.2,
-      "pnl_pct": -16.9
+      "mark": 0.36,
+      "pnl": -99.6,
+      "pnl_pct": -12.1
     },
     {
       "bot_id": "bot-omni",
@@ -610,9 +654,20 @@
       "asset_type": "stock",
       "quantity": 4.0,
       "avg": 339.58,
-      "mark": 340.94,
-      "pnl": 5.43,
-      "pnl_pct": 0.4
+      "mark": 341.64,
+      "pnl": 8.23,
+      "pnl_pct": 0.6
+    },
+    {
+      "bot_id": "bot-omni",
+      "bot_name": "Omni All-Trades Bot",
+      "symbol": "AMZN",
+      "asset_type": "stock",
+      "quantity": 5.0,
+      "avg": 268.87,
+      "mark": 269.46,
+      "pnl": 2.95,
+      "pnl_pct": 0.2
     },
     {
       "bot_id": "bot-omni",
@@ -621,9 +676,9 @@
       "asset_type": "stock",
       "quantity": 35.0,
       "avg": 46.77,
-      "mark": 47.08,
-      "pnl": 10.71,
-      "pnl_pct": 0.7
+      "mark": 46.99,
+      "pnl": 7.56,
+      "pnl_pct": 0.5
     },
     {
       "bot_id": "bot-omni",
@@ -632,20 +687,9 @@
       "asset_type": "stock",
       "quantity": 5.0,
       "avg": 267.02,
-      "mark": 267.52,
-      "pnl": 2.5,
-      "pnl_pct": 0.2
-    },
-    {
-      "bot_id": "bot-omni",
-      "bot_name": "Omni All-Trades Bot",
-      "symbol": "NVDA270115P00140000",
-      "asset_type": "option",
-      "quantity": 3.0,
-      "avg": 4.09,
-      "mark": 4.1,
-      "pnl": 3.57,
-      "pnl_pct": 0.3
+      "mark": 267.4,
+      "pnl": 1.9,
+      "pnl_pct": 0.1
     },
     {
       "bot_id": "bot-omni",
@@ -654,9 +698,9 @@
       "asset_type": "stock",
       "quantity": 2.0,
       "avg": 663.79,
-      "mark": 676.18,
-      "pnl": 24.78,
-      "pnl_pct": 1.9
+      "mark": 676.76,
+      "pnl": 25.94,
+      "pnl_pct": 2.0
     },
     {
       "bot_id": "bot-omni",
@@ -665,9 +709,9 @@
       "asset_type": "option",
       "quantity": 39.0,
       "avg": 0.37,
-      "mark": 0.34,
-      "pnl": -115.05,
-      "pnl_pct": -7.9
+      "mark": 0.36,
+      "pnl": -37.83,
+      "pnl_pct": -2.6
     },
     {
       "bot_id": "bot-omni",
@@ -676,8 +720,8 @@
       "asset_type": "stock",
       "quantity": 2.0,
       "avg": 717.02,
-      "mark": 730.44,
-      "pnl": 26.83,
+      "mark": 731.0,
+      "pnl": 27.95,
       "pnl_pct": 1.9
     },
     {
@@ -687,12 +731,372 @@
       "asset_type": "stock",
       "quantity": 4.0,
       "avg": 393.9,
-      "mark": 393.36,
-      "pnl": -2.15,
-      "pnl_pct": -0.1
+      "mark": 394.63,
+      "pnl": 2.93,
+      "pnl_pct": 0.2
     }
   ],
   "orders": [
+    {
+      "order_id": "ord-33bc6d13",
+      "account_id": "bot-any-options",
+      "timestamp": "2026-12-21T20:08:36.647951+00:00",
+      "symbol": "HOOD270115C00076000",
+      "asset_type": "option",
+      "side": "buy",
+      "quantity": 2.0,
+      "filled_price": 2.7108,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m all-options call (RSI=60.5) (HOOD=$75.27, d=+0.49)",
+      "bot_id": "bot-any-options",
+      "bot_name": "All-Options Bot"
+    },
+    {
+      "order_id": "ord-d5dd4222",
+      "account_id": "bot-any-options",
+      "timestamp": "2026-12-21T20:08:36.645527+00:00",
+      "symbol": "COIN270115P00098000",
+      "asset_type": "option",
+      "side": "sell",
+      "quantity": 1.0,
+      "filled_price": 4.468,
+      "realized_pnl": -96.36,
+      "status": "filled",
+      "reason": "1m trend reversed (RSI=69.5)",
+      "bot_id": "bot-any-options",
+      "bot_name": "All-Options Bot"
+    },
+    {
+      "order_id": "ord-6ef96911",
+      "account_id": "bot-bullish-options",
+      "timestamp": "2026-12-21T20:07:35.209566+00:00",
+      "symbol": "HOOD270115C00076000",
+      "asset_type": "option",
+      "side": "buy",
+      "quantity": 4.0,
+      "filled_price": 2.6807,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m bullish breakout call (RSI=57.5) (HOOD=$75.23, d=+0.49)",
+      "bot_id": "bot-bullish-options",
+      "bot_name": "Bullish Options Bot"
+    },
+    {
+      "order_id": "ord-590a5a46",
+      "account_id": "bot-bullish-options",
+      "timestamp": "2026-12-21T20:07:35.207515+00:00",
+      "symbol": "AMZN270115C00270000",
+      "asset_type": "option",
+      "side": "sell",
+      "quantity": 2.0,
+      "filled_price": 5.5527,
+      "realized_pnl": 2.12,
+      "status": "filled",
+      "reason": "1m close bullish call (RSI=78.6)",
+      "bot_id": "bot-bullish-options",
+      "bot_name": "Bullish Options Bot"
+    },
+    {
+      "order_id": "ord-3a955622",
+      "account_id": "bot-bullish-options",
+      "timestamp": "2026-12-21T20:06:33.707316+00:00",
+      "symbol": "COIN270115C00099000",
+      "asset_type": "option",
+      "side": "buy",
+      "quantity": 3.0,
+      "filled_price": 4.0461,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m bullish breakout call (RSI=67.9) (COIN=$97.65, d=+0.48)",
+      "bot_id": "bot-bullish-options",
+      "bot_name": "Bullish Options Bot"
+    },
+    {
+      "order_id": "ord-e1879a46",
+      "account_id": "bot-bullish-options",
+      "timestamp": "2026-12-21T20:06:33.705556+00:00",
+      "symbol": "AMD270115C00505000",
+      "asset_type": "option",
+      "side": "sell",
+      "quantity": 1.0,
+      "filled_price": 12.1645,
+      "realized_pnl": -181.12,
+      "status": "filled",
+      "reason": "1m close bullish call (RSI=27.2)",
+      "bot_id": "bot-bullish-options",
+      "bot_name": "Bullish Options Bot"
+    },
+    {
+      "order_id": "ord-d0d46ce2",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T20:06:33.678131+00:00",
+      "symbol": "SOFI",
+      "asset_type": "stock",
+      "side": "buy",
+      "quantity": 85.0,
+      "filled_price": 13.1539,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m breakout (EMA5>13, RSI7=60.1) @ $13.15",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-08374cca",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T20:06:33.671824+00:00",
+      "symbol": "AMZN",
+      "asset_type": "stock",
+      "side": "sell",
+      "quantity": 4.0,
+      "filled_price": 269.0693,
+      "realized_pnl": 0.79,
+      "status": "filled",
+      "reason": "1m momentum exit (RSI7=86.9, $269.15)",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-f6e5bf47",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T20:05:32.236072+00:00",
+      "symbol": "HOOD",
+      "asset_type": "stock",
+      "side": "buy",
+      "quantity": 14.0,
+      "filled_price": 75.2226,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m breakout (EMA5>13, RSI7=64.7) @ $75.20",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-b0bf9bbc",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T20:04:30.791397+00:00",
+      "symbol": "META",
+      "asset_type": "stock",
+      "side": "buy",
+      "quantity": 1.0,
+      "filled_price": 722.5367,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m breakout (EMA5>13, RSI7=59.3) @ $722.32",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-2dc9956f",
+      "account_id": "bot-bearish-options",
+      "timestamp": "2026-12-21T20:03:29.450257+00:00",
+      "symbol": "INTC270115P00058000",
+      "asset_type": "option",
+      "side": "buy",
+      "quantity": 1.0,
+      "filled_price": 1.757,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m bearish breakdown put (RSI=41.5) (INTC=$58.06, d=-0.46)",
+      "bot_id": "bot-bearish-options",
+      "bot_name": "Bearish Options Bot"
+    },
+    {
+      "order_id": "ord-8ba41e14",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T20:03:29.398846+00:00",
+      "symbol": "INTC",
+      "asset_type": "stock",
+      "side": "sell",
+      "quantity": 19.0,
+      "filled_price": 58.0426,
+      "realized_pnl": -5.22,
+      "status": "filled",
+      "reason": "1m momentum exit (RSI7=32.5, $58.06)",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-bcd7d920",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T20:02:27.997269+00:00",
+      "symbol": "AAPL",
+      "asset_type": "stock",
+      "side": "buy",
+      "quantity": 3.0,
+      "filled_price": 341.5024,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m breakout (EMA5>13, RSI7=68.0) @ $341.40",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-dae31fbf",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T20:01:26.615097+00:00",
+      "symbol": "SPY",
+      "asset_type": "stock",
+      "side": "sell",
+      "quantity": 1.0,
+      "filled_price": 730.1409,
+      "realized_pnl": -0.5,
+      "status": "filled",
+      "reason": "1m momentum exit (RSI7=35.5, $730.36)",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-e795b423",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T20:01:26.613374+00:00",
+      "symbol": "QQQ",
+      "asset_type": "stock",
+      "side": "sell",
+      "quantity": 1.0,
+      "filled_price": 675.6372,
+      "realized_pnl": -0.73,
+      "status": "filled",
+      "reason": "1m momentum exit (RSI7=35.8, $675.84)",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-f9b728c4",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T20:01:26.602149+00:00",
+      "symbol": "COIN",
+      "asset_type": "stock",
+      "side": "buy",
+      "quantity": 11.0,
+      "filled_price": 97.5292,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m breakout (EMA5>13, RSI7=63.0) @ $97.50",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-647286c5",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T20:00:25.177199+00:00",
+      "symbol": "SOFI",
+      "asset_type": "stock",
+      "side": "sell",
+      "quantity": 84.0,
+      "filled_price": 13.1361,
+      "realized_pnl": -3.18,
+      "status": "filled",
+      "reason": "1m momentum exit (RSI7=40.4, $13.14)",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-414d5c08",
+      "account_id": "bot-omni",
+      "timestamp": "2026-12-21T19:59:23.799977+00:00",
+      "symbol": "AMZN",
+      "asset_type": "stock",
+      "side": "buy",
+      "quantity": 5.0,
+      "filled_price": 268.8706,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m omni stock entry (RSI=53.1) @ $268.79",
+      "bot_id": "bot-omni",
+      "bot_name": "Omni All-Trades Bot"
+    },
+    {
+      "order_id": "ord-27c2a929",
+      "account_id": "bot-omni",
+      "timestamp": "2026-12-21T19:59:23.797884+00:00",
+      "symbol": "NVDA270115P00140000",
+      "asset_type": "option",
+      "side": "sell",
+      "quantity": 3.0,
+      "filled_price": 4.5063,
+      "realized_pnl": 126.0,
+      "status": "filled",
+      "reason": "1m omni close option (RSI=47.2)",
+      "bot_id": "bot-omni",
+      "bot_name": "Omni All-Trades Bot"
+    },
+    {
+      "order_id": "ord-7a5e9a2c",
+      "account_id": "bot-bullish-options",
+      "timestamp": "2026-12-21T19:59:23.761026+00:00",
+      "symbol": "F270115C00012500",
+      "asset_type": "option",
+      "side": "buy",
+      "quantity": 4.0,
+      "filled_price": 0.3213,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m bullish breakout call (RSI=67.5) (F=$12.41, d=+0.49)",
+      "bot_id": "bot-bullish-options",
+      "bot_name": "Bullish Options Bot"
+    },
+    {
+      "order_id": "ord-44a22f32",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T19:59:23.730847+00:00",
+      "symbol": "AMZN",
+      "asset_type": "stock",
+      "side": "buy",
+      "quantity": 4.0,
+      "filled_price": 268.8706,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m breakout (EMA5>13, RSI7=63.8) @ $268.79",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-df429c1a",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T19:59:23.729286+00:00",
+      "symbol": "PLTR",
+      "asset_type": "stock",
+      "side": "buy",
+      "quantity": 5.0,
+      "filled_price": 207.9324,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m breakout (EMA5>13, RSI7=67.6) @ $207.87",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-b342a1a2",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T19:59:23.726404+00:00",
+      "symbol": "TSLA",
+      "asset_type": "stock",
+      "side": "buy",
+      "quantity": 2.0,
+      "filled_price": 394.5583,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "1m breakout (EMA5>13, RSI7=67.3) @ $394.44",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
+    {
+      "order_id": "ord-8099342e",
+      "account_id": "bot-day-momentum",
+      "timestamp": "2026-12-21T19:59:23.724719+00:00",
+      "symbol": "AMD",
+      "asset_type": "stock",
+      "side": "sell",
+      "quantity": 2.0,
+      "filled_price": 498.0205,
+      "realized_pnl": -4.92,
+      "status": "filled",
+      "reason": "1m momentum exit (RSI7=26.9, $498.17)",
+      "bot_id": "bot-day-momentum",
+      "bot_name": "Day Momentum Bot"
+    },
     {
       "order_id": "ord-9d1e7043",
       "account_id": "bot-day-momentum",
@@ -2132,479 +2536,9 @@
       "reason": "1m Option stop-loss (-26.0%)",
       "bot_id": "bot-bearish-options",
       "bot_name": "Bearish Options Bot"
-    },
-    {
-      "order_id": "ord-d90a4444",
-      "account_id": "bot-any-options",
-      "timestamp": "2026-12-21T17:59:59.486533+00:00",
-      "symbol": "MSTR270115P00059000",
-      "asset_type": "option",
-      "side": "buy",
-      "quantity": 2.0,
-      "filled_price": 3.6345,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m all-options put (RSI=36.6) (MSTR=$58.75, d=-0.47)",
-      "bot_id": "bot-any-options",
-      "bot_name": "All-Options Bot"
-    },
-    {
-      "order_id": "ord-94ce9313",
-      "account_id": "bot-any-options",
-      "timestamp": "2026-12-21T17:59:59.484861+00:00",
-      "symbol": "F270115P00012000",
-      "asset_type": "option",
-      "side": "sell",
-      "quantity": 26.0,
-      "filled_price": 0.2145,
-      "realized_pnl": -173.16,
-      "status": "filled",
-      "reason": "1m Option stop-loss (-23.4%)",
-      "bot_id": "bot-any-options",
-      "bot_name": "All-Options Bot"
-    },
-    {
-      "order_id": "ord-6d67d874",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:59:59.480136+00:00",
-      "symbol": "IWM",
-      "asset_type": "stock",
-      "side": "buy",
-      "quantity": 4.0,
-      "filled_price": 267.4102,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m breakout (EMA5>13, RSI7=54.3) @ $267.33",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-376cce90",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:59:59.477705+00:00",
-      "symbol": "INTC",
-      "asset_type": "stock",
-      "side": "sell",
-      "quantity": 19.0,
-      "filled_price": 58.2025,
-      "realized_pnl": 11.12,
-      "status": "filled",
-      "reason": "1m momentum exit (RSI7=45.0, $58.22)",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-86cc5b83",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:59:59.475936+00:00",
-      "symbol": "TSLA",
-      "asset_type": "stock",
-      "side": "sell",
-      "quantity": 2.0,
-      "filled_price": 394.6316,
-      "realized_pnl": 1.79,
-      "status": "filled",
-      "reason": "1m momentum exit (RSI7=31.4, $394.75)",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-4b66bd3f",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:59:59.474083+00:00",
-      "symbol": "SOFI",
-      "asset_type": "stock",
-      "side": "sell",
-      "quantity": 84.0,
-      "filled_price": 13.206,
-      "realized_pnl": 1.01,
-      "status": "filled",
-      "reason": "1m momentum exit (RSI7=39.4, $13.21)",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-2227c2e6",
-      "account_id": "bot-bullish-options",
-      "timestamp": "2026-12-21T17:32:40.798296+00:00",
-      "symbol": "NVDA270115C00142500",
-      "asset_type": "option",
-      "side": "buy",
-      "quantity": 1.0,
-      "filled_price": 4.9196,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m bullish breakout call (RSI=54.2) (NVDA=$141.53, d=+0.50)",
-      "bot_id": "bot-bullish-options",
-      "bot_name": "Bullish Options Bot"
-    },
-    {
-      "order_id": "ord-4b700656",
-      "account_id": "bot-bullish-options",
-      "timestamp": "2026-12-21T17:32:40.791635+00:00",
-      "symbol": "PLTR270115C00207500",
-      "asset_type": "option",
-      "side": "sell",
-      "quantity": 1.0,
-      "filled_price": 9.3422,
-      "realized_pnl": 119.98,
-      "status": "filled",
-      "reason": "1m close bullish call (RSI=80.3)",
-      "bot_id": "bot-bullish-options",
-      "bot_name": "Bullish Options Bot"
-    },
-    {
-      "order_id": "ord-7f11b02f",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:30:38.246416+00:00",
-      "symbol": "SOFI",
-      "asset_type": "stock",
-      "side": "buy",
-      "quantity": 84.0,
-      "filled_price": 13.194,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m breakout (EMA5>13, RSI7=72.0) @ $13.19",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-9186ece9",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:30:38.243443+00:00",
-      "symbol": "HOOD",
-      "asset_type": "stock",
-      "side": "buy",
-      "quantity": 14.0,
-      "filled_price": 75.4826,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m breakout (EMA5>13, RSI7=59.0) @ $75.46",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-65e9d6be",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:30:38.240361+00:00",
-      "symbol": "QQQ",
-      "asset_type": "stock",
-      "side": "sell",
-      "quantity": 1.0,
-      "filled_price": 674.8075,
-      "realized_pnl": 0.17,
-      "status": "filled",
-      "reason": "1m momentum exit (RSI7=83.7, $675.01)",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-bb705e0a",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:30:38.236650+00:00",
-      "symbol": "AMD",
-      "asset_type": "stock",
-      "side": "sell",
-      "quantity": 2.0,
-      "filled_price": 498.1605,
-      "realized_pnl": 3.12,
-      "status": "filled",
-      "reason": "1m momentum exit (RSI7=85.5, $498.31)",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-ecdd2b00",
-      "account_id": "bot-any-options",
-      "timestamp": "2026-12-21T17:29:36.933989+00:00",
-      "symbol": "F270115P00012000",
-      "asset_type": "option",
-      "side": "buy",
-      "quantity": 26.0,
-      "filled_price": 0.2811,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m all-options put (RSI=41.3) (F=$12.21, d=-0.38)",
-      "bot_id": "bot-any-options",
-      "bot_name": "All-Options Bot"
-    },
-    {
-      "order_id": "ord-be3bdae9",
-      "account_id": "bot-any-options",
-      "timestamp": "2026-12-21T17:29:36.926312+00:00",
-      "symbol": "BAC270108P00047000",
-      "asset_type": "option",
-      "side": "sell",
-      "quantity": 10.0,
-      "filled_price": 0.7261,
-      "realized_pnl": -187.5,
-      "status": "filled",
-      "reason": "1m Option stop-loss (-20.2%)",
-      "bot_id": "bot-any-options",
-      "bot_name": "All-Options Bot"
-    },
-    {
-      "order_id": "ord-d5c305fb",
-      "account_id": "bot-omni",
-      "timestamp": "2026-12-21T17:28:35.756743+00:00",
-      "symbol": "AAPL",
-      "asset_type": "stock",
-      "side": "buy",
-      "quantity": 4.0,
-      "filled_price": 339.5818,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m omni stock entry (RSI=57.8) @ $339.48",
-      "bot_id": "bot-omni",
-      "bot_name": "Omni All-Trades Bot"
-    },
-    {
-      "order_id": "ord-62b4aa9f",
-      "account_id": "bot-omni",
-      "timestamp": "2026-12-21T17:28:35.754954+00:00",
-      "symbol": "NVDA270115P00142500",
-      "asset_type": "option",
-      "side": "sell",
-      "quantity": 2.0,
-      "filled_price": 5.4629,
-      "realized_pnl": -246.76,
-      "status": "filled",
-      "reason": "1m omni close option (RSI=54.6)",
-      "bot_id": "bot-omni",
-      "bot_name": "Omni All-Trades Bot"
-    },
-    {
-      "order_id": "ord-54ea49ad",
-      "account_id": "bot-bullish-options",
-      "timestamp": "2026-12-21T17:28:35.722400+00:00",
-      "symbol": "BAC270115C00047000",
-      "asset_type": "option",
-      "side": "buy",
-      "quantity": 1.0,
-      "filled_price": 0.8835,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m bullish breakout call (RSI=59.7) (BAC=$46.88, d=+0.51)",
-      "bot_id": "bot-bullish-options",
-      "bot_name": "Bullish Options Bot"
-    },
-    {
-      "order_id": "ord-82e10dbb",
-      "account_id": "bot-omni",
-      "timestamp": "2026-12-21T17:27:34.506419+00:00",
-      "symbol": "TSLA",
-      "asset_type": "stock",
-      "side": "buy",
-      "quantity": 4.0,
-      "filled_price": 393.8981,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m omni stock entry (RSI=56.3) @ $393.78",
-      "bot_id": "bot-omni",
-      "bot_name": "Omni All-Trades Bot"
-    },
-    {
-      "order_id": "ord-9846ff22",
-      "account_id": "bot-omni",
-      "timestamp": "2026-12-21T17:27:34.501471+00:00",
-      "symbol": "COIN270115C00101000",
-      "asset_type": "option",
-      "side": "sell",
-      "quantity": 3.0,
-      "filled_price": 4.5476,
-      "realized_pnl": -81.48,
-      "status": "filled",
-      "reason": "1m omni close option (RSI=45.2)",
-      "bot_id": "bot-omni",
-      "bot_name": "Omni All-Trades Bot"
-    },
-    {
-      "order_id": "ord-4693e1bb",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:27:34.437231+00:00",
-      "symbol": "SPY",
-      "asset_type": "stock",
-      "side": "buy",
-      "quantity": 1.0,
-      "filled_price": 729.3087,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m breakout (EMA5>13, RSI7=65.2) @ $729.09",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-7b0bd7e3",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:27:34.430546+00:00",
-      "symbol": "COIN",
-      "asset_type": "stock",
-      "side": "sell",
-      "quantity": 11.0,
-      "filled_price": 97.8406,
-      "realized_pnl": 1.11,
-      "status": "filled",
-      "reason": "1m momentum exit (RSI7=38.5, $97.87)",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-d45beca3",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:26:33.188773+00:00",
-      "symbol": "BAC",
-      "asset_type": "stock",
-      "side": "buy",
-      "quantity": 23.0,
-      "filled_price": 46.8641,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m breakout (EMA5>13, RSI7=52.3) @ $46.85",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-875029ce",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:26:33.185282+00:00",
-      "symbol": "TSLA",
-      "asset_type": "stock",
-      "side": "buy",
-      "quantity": 2.0,
-      "filled_price": 393.7381,
-      "realized_pnl": 0.0,
-      "status": "filled",
-      "reason": "1m breakout (EMA5>13, RSI7=55.9) @ $393.62",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
-    },
-    {
-      "order_id": "ord-bbb2c794",
-      "account_id": "bot-day-momentum",
-      "timestamp": "2026-12-21T17:26:33.182967+00:00",
-      "symbol": "AMZN",
-      "asset_type": "stock",
-      "side": "sell",
-      "quantity": 4.0,
-      "filled_price": 267.5997,
-      "realized_pnl": -1.28,
-      "status": "filled",
-      "reason": "1m momentum exit (RSI7=38.5, $267.68)",
-      "bot_id": "bot-day-momentum",
-      "bot_name": "Day Momentum Bot"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-17T18:02:39.057317+00:00",
-      "cycle": 183,
-      "equities": {
-        "bot-day-momentum": 10245.63,
-        "bot-any-options": 12318.71,
-        "bot-bullish-options": 13783.38,
-        "bot-bearish-options": 9412.33,
-        "bot-omni": 15739.39
-      }
-    },
-    {
-      "timestamp": "2026-12-17T18:03:40.019296+00:00",
-      "cycle": 184,
-      "equities": {
-        "bot-day-momentum": 10244.47,
-        "bot-any-options": 12351.45,
-        "bot-bullish-options": 13806.56,
-        "bot-bearish-options": 9392.33,
-        "bot-omni": 15702.62
-      }
-    },
-    {
-      "timestamp": "2026-12-17T18:04:41.041026+00:00",
-      "cycle": 185,
-      "equities": {
-        "bot-day-momentum": 10244.75,
-        "bot-any-options": 12348.1,
-        "bot-bullish-options": 13775.06,
-        "bot-bearish-options": 9354.03,
-        "bot-omni": 15700.49
-      }
-    },
-    {
-      "timestamp": "2026-12-17T18:05:42.049682+00:00",
-      "cycle": 186,
-      "equities": {
-        "bot-day-momentum": 10241.64,
-        "bot-any-options": 12273.6,
-        "bot-bullish-options": 13666.44,
-        "bot-bearish-options": 9334.15,
-        "bot-omni": 15721.38
-      }
-    },
-    {
-      "timestamp": "2026-12-17T18:06:43.057332+00:00",
-      "cycle": 187,
-      "equities": {
-        "bot-day-momentum": 10239.83,
-        "bot-any-options": 12260.69,
-        "bot-bullish-options": 13663.86,
-        "bot-bearish-options": 9322.66,
-        "bot-omni": 15715.98
-      }
-    },
-    {
-      "timestamp": "2026-12-17T18:07:44.232079+00:00",
-      "cycle": 188,
-      "equities": {
-        "bot-day-momentum": 10239.9,
-        "bot-any-options": 12306.06,
-        "bot-bullish-options": 13715.84,
-        "bot-bearish-options": 9305.64,
-        "bot-omni": 15714.55
-      }
-    },
-    {
-      "timestamp": "2026-12-17T18:08:45.251131+00:00",
-      "cycle": 189,
-      "equities": {
-        "bot-day-momentum": 10236.71,
-        "bot-any-options": 12263.78,
-        "bot-bullish-options": 13661.49,
-        "bot-bearish-options": 9318.87,
-        "bot-omni": 15725.21
-      }
-    },
-    {
-      "timestamp": "2026-12-17T18:09:46.282371+00:00",
-      "cycle": 190,
-      "equities": {
-        "bot-day-momentum": 10234.91,
-        "bot-any-options": 12255.7,
-        "bot-bullish-options": 13646.38,
-        "bot-bearish-options": 9326.75,
-        "bot-omni": 15768.66
-      }
-    },
-    {
-      "timestamp": "2026-12-17T18:33:59.040988+00:00",
-      "cycle": 191,
-      "equities": {
-        "bot-day-momentum": 10246.88,
-        "bot-any-options": 12361.05,
-        "bot-bullish-options": 13779.24,
-        "bot-bearish-options": 9062.2,
-        "bot-omni": 15761.02
-      }
-    },
-    {
-      "timestamp": "2026-12-17T18:35:00.556060+00:00",
-      "cycle": 192,
-      "equities": {
-        "bot-day-momentum": 10243.9,
-        "bot-any-options": 12312.13,
-        "bot-bullish-options": 13749.31,
-        "bot-bearish-options": 9095.85,
-        "bot-omni": 15755.52
-      }
-    },
     {
       "timestamp": "2026-12-17T18:36:02.147000+00:00",
       "cycle": 193,
@@ -5133,6 +5067,116 @@
         "bot-bullish-options": 14641.13,
         "bot-bearish-options": 7832.64,
         "bot-omni": 14377.91
+      }
+    },
+    {
+      "timestamp": "2026-12-21T19:59:23.806343+00:00",
+      "cycle": 423,
+      "equities": {
+        "bot-day-momentum": 10163.5,
+        "bot-any-options": 8818.33,
+        "bot-bullish-options": 14511.99,
+        "bot-bearish-options": 7788.45,
+        "bot-omni": 14575.28
+      }
+    },
+    {
+      "timestamp": "2026-12-21T20:00:25.249186+00:00",
+      "cycle": 424,
+      "equities": {
+        "bot-day-momentum": 10160.06,
+        "bot-any-options": 8806.97,
+        "bot-bullish-options": 14465.41,
+        "bot-bearish-options": 7810.8,
+        "bot-omni": 14616.55
+      }
+    },
+    {
+      "timestamp": "2026-12-21T20:01:26.681735+00:00",
+      "cycle": 425,
+      "equities": {
+        "bot-day-momentum": 10157.93,
+        "bot-any-options": 8832.92,
+        "bot-bullish-options": 14427.46,
+        "bot-bearish-options": 7890.11,
+        "bot-omni": 14628.82
+      }
+    },
+    {
+      "timestamp": "2026-12-21T20:02:28.072703+00:00",
+      "cycle": 426,
+      "equities": {
+        "bot-day-momentum": 10160.44,
+        "bot-any-options": 8828.99,
+        "bot-bullish-options": 14510.63,
+        "bot-bearish-options": 7860.82,
+        "bot-omni": 14606.87
+      }
+    },
+    {
+      "timestamp": "2026-12-21T20:03:29.471847+00:00",
+      "cycle": 427,
+      "equities": {
+        "bot-day-momentum": 10158.47,
+        "bot-any-options": 8820.79,
+        "bot-bullish-options": 14485.66,
+        "bot-bearish-options": 7851.9,
+        "bot-omni": 14588.95
+      }
+    },
+    {
+      "timestamp": "2026-12-21T20:04:30.866884+00:00",
+      "cycle": 428,
+      "equities": {
+        "bot-day-momentum": 10158.06,
+        "bot-any-options": 8825.08,
+        "bot-bullish-options": 14491.84,
+        "bot-bearish-options": 7850.44,
+        "bot-omni": 14590.23
+      }
+    },
+    {
+      "timestamp": "2026-12-21T20:05:32.307865+00:00",
+      "cycle": 429,
+      "equities": {
+        "bot-day-momentum": 10162.53,
+        "bot-any-options": 8838.81,
+        "bot-bullish-options": 14507.69,
+        "bot-bearish-options": 7834.79,
+        "bot-omni": 14585.21
+      }
+    },
+    {
+      "timestamp": "2026-12-21T20:06:33.748665+00:00",
+      "cycle": 430,
+      "equities": {
+        "bot-day-momentum": 10166.73,
+        "bot-any-options": 8882.46,
+        "bot-bullish-options": 14518.27,
+        "bot-bearish-options": 7829.41,
+        "bot-omni": 14585.38
+      }
+    },
+    {
+      "timestamp": "2026-12-21T20:07:35.253968+00:00",
+      "cycle": 431,
+      "equities": {
+        "bot-day-momentum": 10163.37,
+        "bot-any-options": 8883.6,
+        "bot-bullish-options": 14520.27,
+        "bot-bearish-options": 7864.63,
+        "bot-omni": 14604.26
+      }
+    },
+    {
+      "timestamp": "2026-12-21T20:08:36.716208+00:00",
+      "cycle": 432,
+      "equities": {
+        "bot-day-momentum": 10166.77,
+        "bot-any-options": 8900.96,
+        "bot-bullish-options": 14589.2,
+        "bot-bearish-options": 7837.83,
+        "bot-omni": 14586.92
       }
     }
   ]
