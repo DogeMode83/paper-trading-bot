@@ -1,8 +1,8 @@
 # Live 1-Minute US Market Paper Trading Scoreboard
 
-**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-18 05:15:48 PM ET`  
+**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-21 08:48:12 AM ET`  
 **Data Feed:** `Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)`  
-**Fleet Equity:** `$59,647.21` (`+19.29%`) | **1m Ticks:** `342` | **Open Positions:** `34`
+**Fleet Equity:** `$58,045.25` (`+16.09%`) | **1m Ticks:** `342` | **Open Positions:** `34`
 
 ## Live US Stock Prices (Yahoo Finance 1m)
 
@@ -31,11 +31,11 @@
 
 | Rank | Bot | Equity | Return | Drawdown | Fills | Win Rate | Profit Factor |
 |---|---|---:|---:|---:|---:|---:|---:|
-| #1 | **Bullish Options Bot** | $16,847.04 | +68.47% | -11.05% | 184 | 33.0% | 1.52 |
-| #2 | **Omni All-Trades Bot** | $13,108.84 | +31.09% | -28.36% | 220 | 25.5% | 1.35 |
-| #3 | **All-Options Bot** | $11,121.07 | +11.21% | -38.04% | 240 | 27.6% | 1.06 |
+| #1 | **Bullish Options Bot** | $16,174.02 | +61.74% | -14.60% | 184 | 33.0% | 1.52 |
+| #2 | **Omni All-Trades Bot** | $12,812.35 | +28.12% | -29.98% | 220 | 25.5% | 1.35 |
+| #3 | **All-Options Bot** | $10,740.74 | +7.41% | -40.16% | 240 | 27.6% | 1.06 |
 | #4 | **Day Momentum Bot** | $10,183.28 | +1.83% | -0.73% | 554 | 37.5% | 1.31 |
-| #5 | **Bearish Options Bot** | $8,386.98 | -16.13% | -36.76% | 218 | 25.5% | 0.85 |
+| #5 | **Bearish Options Bot** | $8,134.86 | -18.65% | -38.66% | 218 | 25.5% | 0.85 |
 
 ## Latest 20 Live-Price Trades
 
