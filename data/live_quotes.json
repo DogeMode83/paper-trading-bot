@@ -73,10 +73,10 @@
     "IWM": {
       "symbol": "IWM",
       "price": 267.59,
-      "prev_close": 260.92,
-      "change_pct": 2.56,
-      "quote_time_utc": "2026-12-21T21:00:00+00:00",
-      "quote_time_et": "2026-12-21 04:00:00 PM ET",
+      "prev_close": 266.79,
+      "change_pct": 0.3,
+      "quote_time_utc": "2026-12-21T20:59:00+00:00",
+      "quote_time_et": "2026-12-21 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
