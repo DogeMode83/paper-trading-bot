@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23T21:21:49.056550+00:00",
-  "updated_at_et": "2026-12-23 04:21:49 PM ET",
+  "updated_at": "2026-12-23T21:57:05.862663+00:00",
+  "updated_at_et": "2026-12-23 04:57:05 PM ET",
   "market_open": false,
   "timeframe": "1m",
   "price_source": "Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)",
@@ -39,8 +39,8 @@
     {
       "symbol": "AAPL",
       "price": 342.34,
-      "prev_close": 341.6,
-      "change_pct": 0.22,
+      "prev_close": 341.55,
+      "change_pct": 0.23,
       "quote_time_utc": "2026-12-23T20:59:00+00:00",
       "quote_time_et": "2026-12-23 03:59:00 PM ET",
       "bars_count": 240,
@@ -78,7 +78,7 @@
     },
     {
       "symbol": "META",
-      "price": 730.23,
+      "price": 730.2,
       "prev_close": 732.19,
       "change_pct": -0.27,
       "quote_time_utc": "2026-12-23T20:59:00+00:00",
@@ -99,8 +99,8 @@
     {
       "symbol": "AMZN",
       "price": 273.2,
-      "prev_close": 272.81,
-      "change_pct": 0.14,
+      "prev_close": 272.85,
+      "change_pct": 0.13,
       "quote_time_utc": "2026-12-23T20:59:00+00:00",
       "quote_time_et": "2026-12-23 03:59:00 PM ET",
       "bars_count": 240,
@@ -189,11 +189,11 @@
   ],
   "fleet": {
     "starting_cash": 50000.0,
-    "equity": 58018.14,
+    "equity": 58018.69,
     "cash": 24106.18,
     "return_pct": 16.04,
     "realized_pnl": 7353.03,
-    "unrealized_pnl": 665.12,
+    "unrealized_pnl": 665.67,
     "open_positions": 38,
     "total_cycles": 639
   },
@@ -206,11 +206,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 9215.91,
-      "equity": 17453.5,
+      "equity": 17453.87,
       "return_pct": 74.54,
       "drawdown_pct": -15.39,
       "realized_pnl": 7115.38,
-      "unrealized_pnl": 338.12,
+      "unrealized_pnl": 338.49,
       "open_positions": 8,
       "total_fills": 354,
       "closed_trades": 173,
@@ -225,11 +225,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 3121.72,
-      "equity": 11716.7,
+      "equity": 11716.88,
       "return_pct": 17.17,
       "drawdown_pct": -35.97,
       "realized_pnl": 1376.52,
-      "unrealized_pnl": 340.18,
+      "unrealized_pnl": 340.36,
       "open_positions": 8,
       "total_fills": 370,
       "closed_trades": 181,
@@ -545,7 +545,7 @@
       "quantity": 1.0,
       "avg": 7.41,
       "mark": 8.8,
-      "pnl": 139.24,
+      "pnl": 139.46,
       "pnl_pct": 18.8
     },
     {
@@ -556,7 +556,7 @@
       "quantity": 1.0,
       "avg": 14.99,
       "mark": 14.49,
-      "pnl": -50.15,
+      "pnl": -50.0,
       "pnl_pct": -3.3
     },
     {
@@ -677,8 +677,8 @@
       "quantity": 1.0,
       "avg": 7.56,
       "mark": 8.8,
-      "pnl": 124.18,
-      "pnl_pct": 16.4
+      "pnl": 124.4,
+      "pnl_pct": 16.5
     },
     {
       "bot_id": "bot-omni",
@@ -688,7 +688,7 @@
       "quantity": 2.0,
       "avg": 3.87,
       "mark": 4.56,
-      "pnl": 139.68,
+      "pnl": 139.64,
       "pnl_pct": 18.1
     },
     {

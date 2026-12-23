@@ -1,8 +1,8 @@
 # Live 1-Minute US Market Paper Trading Scoreboard
 
-**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-23 04:21:49 PM ET`  
+**Status:** `US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET` | **Updated:** `2026-12-23 04:57:05 PM ET`  
 **Data Feed:** `Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)`  
-**Fleet Equity:** `$58,018.14` (`+16.04%`) | **1m Ticks:** `639` | **Open Positions:** `38`
+**Fleet Equity:** `$58,018.69` (`+16.04%`) | **1m Ticks:** `639` | **Open Positions:** `38`
 
 ## Live US Stock Prices (Yahoo Finance 1m)
 
@@ -11,13 +11,13 @@
 | **SPY** | $734.46 | +0.79% | `2026-12-23 03:59:00 PM ET` |
 | **QQQ** | $677.23 | +1.20% | `2026-12-23 03:59:00 PM ET` |
 | **IWM** | $266.78 | +0.44% | `2026-12-23 03:59:00 PM ET` |
-| **AAPL** | $342.34 | +0.22% | `2026-12-23 03:59:00 PM ET` |
+| **AAPL** | $342.34 | +0.23% | `2026-12-23 03:59:00 PM ET` |
 | **NVDA** | $140.72 | +4.31% | `2026-12-23 03:59:00 PM ET` |
 | **AMD** | $487.37 | +2.49% | `2026-12-23 03:59:00 PM ET` |
 | **TSLA** | $393.96 | +0.41% | `2026-12-23 03:59:00 PM ET` |
-| **META** | $730.23 | -0.27% | `2026-12-23 03:59:00 PM ET` |
+| **META** | $730.20 | -0.27% | `2026-12-23 03:59:00 PM ET` |
 | **MSFT** | $460.10 | +0.26% | `2026-12-23 03:59:00 PM ET` |
-| **AMZN** | $273.20 | +0.14% | `2026-12-23 03:59:00 PM ET` |
+| **AMZN** | $273.20 | +0.13% | `2026-12-23 03:59:00 PM ET` |
 | **PLTR** | $207.82 | +1.01% | `2026-12-23 03:59:00 PM ET` |
 | **COIN** | $98.22 | +1.17% | `2026-12-23 03:59:00 PM ET` |
 | **MSTR** | $61.38 | -0.21% | `2026-12-23 03:59:00 PM ET` |
@@ -31,8 +31,8 @@
 
 | Rank | Bot | Equity | Return | Drawdown | Fills | Win Rate | Profit Factor |
 |---|---|---:|---:|---:|---:|---:|---:|
-| #1 | **Bullish Options Bot** | $17,453.50 | +74.54% | -15.39% | 354 | 37.6% | 1.31 |
-| #2 | **Omni All-Trades Bot** | $11,716.70 | +17.17% | -35.97% | 370 | 31.5% | 1.08 |
+| #1 | **Bullish Options Bot** | $17,453.87 | +74.54% | -15.39% | 354 | 37.6% | 1.31 |
+| #2 | **Omni All-Trades Bot** | $11,716.88 | +17.17% | -35.97% | 370 | 31.5% | 1.08 |
 | #3 | **All-Options Bot** | $10,858.22 | +8.58% | -39.50% | 406 | 31.7% | 1.03 |
 | #4 | **Day Momentum Bot** | $10,042.53 | +0.43% | -2.10% | 1016 | 39.3% | 1.04 |
 | #5 | **Bearish Options Bot** | $7,947.19 | -20.53% | -40.08% | 360 | 30.5% | 0.89 |
