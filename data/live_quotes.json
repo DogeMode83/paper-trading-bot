@@ -92,11 +92,11 @@
     },
     "META": {
       "symbol": "META",
-      "price": 732.04,
-      "prev_close": 657.72,
-      "change_pct": 11.3,
-      "quote_time_utc": "2026-12-22T21:00:01+00:00",
-      "quote_time_et": "2026-12-22 04:00:01 PM ET",
+      "price": 732.19,
+      "prev_close": 722.3,
+      "change_pct": 1.37,
+      "quote_time_utc": "2026-12-22T20:59:00+00:00",
+      "quote_time_et": "2026-12-22 03:59:00 PM ET",
       "bars_count": 240,
       "source": "Yahoo Finance (Live 1m)"
     },
