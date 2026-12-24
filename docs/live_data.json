@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24T19:22:51.010160+00:00",
-  "updated_at_et": "2026-12-24 02:22:51 PM ET",
+  "updated_at": "2026-12-24T20:00:01.482066+00:00",
+  "updated_at_et": "2026-12-24 03:00:01 PM ET",
   "market_open": true,
   "timeframe": "15m (V2 Trailing Stops + SPY Regime Filter)",
   "regime": {
@@ -195,13 +195,13 @@
   ],
   "fleet": {
     "starting_cash": 50000.0,
-    "equity": 49828.19,
-    "cash": 34094.93,
+    "equity": 49827.78,
+    "cash": 32722.97,
     "return_pct": -0.34,
     "realized_pnl": 0.0,
-    "unrealized_pnl": -171.81,
-    "open_positions": 14,
-    "total_cycles": 10
+    "unrealized_pnl": -172.22,
+    "open_positions": 15,
+    "total_cycles": 15
   },
   "bots": [
     {
@@ -249,14 +249,14 @@
       "desc": "V2 15m adaptive stocks + calls + puts (SPY regime aligned, trailing stops, MCP long-only)",
       "mcp_ready": true,
       "starting_cash": 10000.0,
-      "cash": 4846.15,
-      "equity": 9975.6,
-      "return_pct": -0.24,
-      "drawdown_pct": -0.24,
+      "cash": 3474.19,
+      "equity": 9975.19,
+      "return_pct": -0.25,
+      "drawdown_pct": -0.25,
       "realized_pnl": 0.0,
-      "unrealized_pnl": -24.4,
-      "open_positions": 4,
-      "total_fills": 4,
+      "unrealized_pnl": -24.81,
+      "open_positions": 5,
+      "total_fills": 5,
       "closed_trades": 0,
       "win_rate_pct": 0.0,
       "profit_factor": 0.0
@@ -424,6 +424,18 @@
     {
       "bot_id": "bot-omni",
       "bot_name": "Omni All-Trades Bot",
+      "symbol": "AMZN",
+      "asset_type": "stock",
+      "quantity": 5.0,
+      "avg": 274.39,
+      "mark": 274.31,
+      "peak_pct": 0.0,
+      "pnl": -0.41,
+      "pnl_pct": -0.0
+    },
+    {
+      "bot_id": "bot-omni",
+      "bot_name": "Omni All-Trades Bot",
       "symbol": "AMZN270129C00275000",
       "asset_type": "option",
       "quantity": 1.0,
@@ -471,6 +483,21 @@
     }
   ],
   "orders": [
+    {
+      "order_id": "ord-41d50c99",
+      "account_id": "bot-omni",
+      "timestamp": "2026-12-24T19:51:58.763258+00:00",
+      "symbol": "AMZN",
+      "asset_type": "stock",
+      "side": "buy",
+      "quantity": 5.0,
+      "filled_price": 274.3923,
+      "realized_pnl": 0.0,
+      "status": "filled",
+      "reason": "V2 15m omni trend stock (EMA8>21>50, RSI=62.3) @ $274.31",
+      "bot_id": "bot-omni",
+      "bot_name": "Omni All-Trades Bot"
+    },
     {
       "order_id": "ord-00ac90ba",
       "account_id": "bot-omni",
@@ -791,6 +818,61 @@
         "bot-bullish-options": 9927.16,
         "bot-bearish-options": 10000.0,
         "bot-omni": 9975.6
+      }
+    },
+    {
+      "timestamp": "2026-12-24T19:51:58.777148+00:00",
+      "cycle": 11,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.6
+      }
+    },
+    {
+      "timestamp": "2026-12-24T19:53:59.403050+00:00",
+      "cycle": 12,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.19
+      }
+    },
+    {
+      "timestamp": "2026-12-24T19:56:00.089221+00:00",
+      "cycle": 13,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.19
+      }
+    },
+    {
+      "timestamp": "2026-12-24T19:58:00.821223+00:00",
+      "cycle": 14,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.19
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:00:01.480432+00:00",
+      "cycle": 15,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.19
       }
     }
   ]
