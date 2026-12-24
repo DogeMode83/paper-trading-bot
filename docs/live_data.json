@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24T18:33:55.586258+00:00",
-  "updated_at_et": "2026-12-24 01:33:55 PM ET",
+  "updated_at": "2026-12-24T19:22:51.010160+00:00",
+  "updated_at_et": "2026-12-24 02:22:51 PM ET",
   "market_open": true,
   "timeframe": "15m (V2 Trailing Stops + SPY Regime Filter)",
   "regime": {
@@ -85,7 +85,7 @@
     {
       "symbol": "META",
       "price": 737.74,
-      "prev_close": 730.23,
+      "prev_close": 730.2,
       "change_pct": 1.03,
       "quote_time_utc": "2026-12-24T17:45:00+00:00",
       "quote_time_et": "2026-12-24 12:45:00 PM ET",
@@ -195,13 +195,13 @@
   ],
   "fleet": {
     "starting_cash": 50000.0,
-    "equity": 49826.87,
+    "equity": 49828.19,
     "cash": 34094.93,
-    "return_pct": -0.35,
+    "return_pct": -0.34,
     "realized_pnl": 0.0,
-    "unrealized_pnl": -173.13,
+    "unrealized_pnl": -171.81,
     "open_positions": 14,
-    "total_cycles": 5
+    "total_cycles": 10
   },
   "bots": [
     {
@@ -250,11 +250,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 4846.15,
-      "equity": 9975.16,
-      "return_pct": -0.25,
-      "drawdown_pct": -0.25,
+      "equity": 9975.6,
+      "return_pct": -0.24,
+      "drawdown_pct": -0.24,
       "realized_pnl": 0.0,
-      "unrealized_pnl": -24.84,
+      "unrealized_pnl": -24.4,
       "open_positions": 4,
       "total_fills": 4,
       "closed_trades": 0,
@@ -269,11 +269,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 7505.15,
-      "equity": 9926.72,
+      "equity": 9927.16,
       "return_pct": -0.73,
       "drawdown_pct": -0.73,
       "realized_pnl": 0.0,
-      "unrealized_pnl": -73.28,
+      "unrealized_pnl": -72.84,
       "open_positions": 3,
       "total_fills": 3,
       "closed_trades": 0,
@@ -288,11 +288,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 7505.15,
-      "equity": 9926.72,
+      "equity": 9927.16,
       "return_pct": -0.73,
       "drawdown_pct": -0.73,
       "realized_pnl": 0.0,
-      "unrealized_pnl": -73.28,
+      "unrealized_pnl": -72.84,
       "open_positions": 3,
       "total_fills": 3,
       "closed_trades": 0,
@@ -358,8 +358,8 @@
       "avg": 7.64,
       "mark": 7.41,
       "peak_pct": 0.0,
-      "pnl": -23.52,
-      "pnl_pct": -3.1
+      "pnl": -23.08,
+      "pnl_pct": -3.0
     },
     {
       "bot_id": "bot-any-options",
@@ -394,8 +394,8 @@
       "avg": 7.64,
       "mark": 7.41,
       "peak_pct": 0.0,
-      "pnl": -23.52,
-      "pnl_pct": -3.1
+      "pnl": -23.08,
+      "pnl_pct": -3.0
     },
     {
       "bot_id": "bot-bullish-options",
@@ -430,8 +430,8 @@
       "avg": 7.64,
       "mark": 7.41,
       "peak_pct": 0.0,
-      "pnl": -23.52,
-      "pnl_pct": -3.1
+      "pnl": -23.08,
+      "pnl_pct": -3.0
     },
     {
       "bot_id": "bot-omni",
@@ -736,6 +736,61 @@
         "bot-bullish-options": 9926.72,
         "bot-bearish-options": 10000.0,
         "bot-omni": 9975.16
+      }
+    },
+    {
+      "timestamp": "2026-12-24T19:14:48.268393+00:00",
+      "cycle": 6,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.6
+      }
+    },
+    {
+      "timestamp": "2026-12-24T19:16:48.926083+00:00",
+      "cycle": 7,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.6
+      }
+    },
+    {
+      "timestamp": "2026-12-24T19:18:49.602521+00:00",
+      "cycle": 8,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.6
+      }
+    },
+    {
+      "timestamp": "2026-12-24T19:20:50.325235+00:00",
+      "cycle": 9,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.6
+      }
+    },
+    {
+      "timestamp": "2026-12-24T19:22:51.008421+00:00",
+      "cycle": 10,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.6
       }
     }
   ]
