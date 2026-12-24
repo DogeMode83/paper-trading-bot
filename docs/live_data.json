@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T20:34:00.093355+00:00",
-  "updated_at_et": "2026-12-24 03:34:00 PM ET",
-  "market_open": true,
+  "updated_at": "2026-12-24T21:01:37.120262+00:00",
+  "updated_at_et": "2026-12-24 04:01:37 PM ET",
+  "market_open": false,
   "timeframe": "15m (V2 Trailing Stops + SPY Regime Filter)",
   "regime": {
     "regime": "BULLISH",
@@ -10,7 +10,7 @@
     "detail": "SPY $739.30 | EMA21 $737.62 vs EMA50 $734.22"
   },
   "price_source": "Yahoo Finance Real-Time 15m Quotes \u2022 Honest Slippage (0.03% stocks / 1.5% options)",
-  "broker_mode": "V2 LIVE 15m \u2022 SPY BULLISH",
+  "broker_mode": "US MARKET CLOSED \u2022 V2 15m (SPY BULLISH)",
   "quotes": [
     {
       "symbol": "SPY",
