@@ -1,9 +1,9 @@
-name: Live 1m US Market Trading Fleet
+name: V2 Live 15m US Market Trading Fleet
 
 on:
   schedule:
     # Wakes up frequently Mon-Fri during US market hours (13:00-21:59 UTC covers EST & EDT)
-    # Inside each run, loops every 60 seconds (10 live 1-minute checks per run!)
+    # Checks real live spot prices every 2 minutes (5 live trailing-stop checks per run!)
     - cron: "*/5 13-21 * * 1-5"
   workflow_dispatch:
 
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: live-1m-fleet
+  group: live-v2-fleet
   cancel-in-progress: false
 
 jobs:
@@ -25,10 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install yfinance for fast 18-stock batch quotes
+      - name: Install yfinance for fast 18-stock batch 15m quotes
         run: pip install -q yfinance || true
 
-      - name: Run 5-Bot Fleet on 18 Live US Stocks (10x 1-minute checks)
+      - name: Run V2 5-Bot Fleet (15m Signals + Trailing Stops + SPY Regime Filter)
         env:
           BROKER_MODE: ${{ secrets.BROKER_MODE }}
           LIVE_TRADING_ENABLED: ${{ secrets.LIVE_TRADING_ENABLED }}
@@ -36,9 +36,9 @@ jobs:
           ROBINHOOD_ACCOUNT_NUMBER: ${{ secrets.ROBINHOOD_ACCOUNT_NUMBER }}
           ACTIVE_LIVE_BOT: ${{ secrets.ACTIVE_LIVE_BOT }}
           MAX_LIVE_ORDER_USD: ${{ secrets.MAX_LIVE_ORDER_USD }}
-        run: python3 run_cloud_fleet.py --loop-minutes 9 --interval-sec 60 --cash 10000 --mcp-long-only
+        run: python3 run_cloud_fleet.py --loop-minutes 8 --interval-sec 120 --cash 10000 --mcp-long-only
 
-      - name: Publish updated live prices, balances & trades
+      - name: Publish updated V2 live prices, balances & trades
         run: |
           git config user.name "tradebot-fleet[bot]"
           git config user.email "tradebot-fleet@users.noreply.github.com"
@@ -46,6 +46,6 @@ jobs:
           if [ -d logs ]; then git add -A logs/; fi
           git status --short
           if ! git diff --cached --quiet; then
-            git commit -m "chore(fleet): live 1m US market update"
+            git commit -m "chore(fleet): V2 live 15m market update"
             git push || (git pull --rebase origin main && git push)
           fi

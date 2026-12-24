@@ -1,25 +1,20 @@
 #!/usr/bin/env python3
 """
-Live 1-Minute US Market 5-Bot Paper Fleet + Robinhood MCP Bridge (Zero Dependencies)
-====================================================================================
-Runs all 5 specialized $10,000 paper-trading bots on REAL live 1-minute US stock
-prices (Yahoo Finance 1m intraday candles + real-time regularMarketPrice) during
-real US market hours (9:30 AM - 4:00 PM ET, Mon-Fri) with ZERO fake/simulated prices.
-
-Automated 1-minute execution on GitHub Actions:
-  - GitHub Actions wakes up every 5 minutes during US market hours.
-  - Each run loops internally every 60 seconds (5 live 1-minute checks per run),
-    then publishes updated balances, trades, and live stock quotes to GitHub Pages.
-
-Ready for real Robinhood Agentic Trading MCP graduation after your 1-week test:
-  - Set env vars in GitHub Secrets:
-      BROKER_MODE=robinhood_mcp
-      LIVE_TRADING_ENABLED=true
-      ROBINHOOD_MCP_TOKEN=<oauth_access_token>
-      ROBINHOOD_ACCOUNT_NUMBER=<agentic_account_number>
-      ACTIVE_LIVE_BOT=bot-day-momentum   # pick ONLY the 1 winning bot after 1 week!
-      MAX_LIVE_ORDER_USD=100             # hard per-order safety cap
-  - Enforces Robinhood MCP's long-only equities & single-leg options constraint.
+V2 Multi-Timeframe US Market 5-Bot Paper Fleet + Robinhood MCP Bridge (Zero Dependencies)
+=========================================================================================
+Data-driven V2 upgrade based on 9-day live 1-minute empirical trade analysis:
+  1. Real 15-Minute Candles + Live Real-Time Spot Price (Yahoo Finance — ZERO fake prices).
+     Eliminates noisy <60m 1-minute whipsaws while still monitoring live prices every 2 min
+     during US market hours (9:30 AM - 4:00 PM ET, Mon-Fri) for fast trailing-stop protection.
+  2. Strict SPY Macro Market Regime Filter (SPY price & EMA 21 vs EMA 50):
+     Bots trade WITH the broader US market trend and sit patiently in cash during chop.
+  3. Per-Position Breakeven & Trailing Stops (tracked via peak_price in SQLite):
+     - Stocks:  -2.0% hard stop, breakeven at +1.5%, trail -1.5% below peak once up +3.0% (+10% cap).
+     - Options: -28% hard stop, breakeven at +25%, trail -15% below peak once up +40% (+120% cap).
+  4. Anti-Overtrading & Cash-Account Friendly Discipline:
+     - 60-minute per-symbol cooldown + max 6 new entries/day per bot + permanent 15% cash reserve.
+     - Realistic slippage (0.03% stocks, 1.5% options) for honest Robinhood MCP readiness.
+  5. Robinhood Agentic Trading MCP Graduation Bridge (hard-locked OFF until Week-2 Secrets).
 """
 
 from __future__ import annotations
@@ -29,6 +24,7 @@ import json
 import math
 import os
 import sqlite3
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -78,44 +74,51 @@ BOT_SPECS = [
         "name": "Day Momentum Bot",
         "strategy": "day_momentum",
         "mcp_ready": True,
-        "desc": "Fast 1m US stock momentum trader (EMA 5/13 breakout, -1.2% / +2.2% exits)",
-        "sl_stock": 0.012, "tp_stock": 0.022, "sl_opt": 0.20, "tp_opt": 0.35,
+        "desc": "V2 15m trend momentum stocks (SPY regime filter, volume surge, -2% SL / +3% trailing stop)",
+        "sl_stock": 0.020, "tp_stock": 0.100, "be_stock": 0.015, "tr_trig_stock": 0.030, "tr_dist_stock": 0.015,
+        "sl_opt": 0.28, "tp_opt": 1.20, "be_opt": 0.25, "tr_trig_opt": 0.40, "tr_dist_opt": 0.15,
     },
     {
         "bot_id": "bot-any-options",
         "name": "All-Options Bot",
         "strategy": "any_options",
         "mcp_ready": True,
-        "desc": "Trades any single-leg options on 1m chart (long calls & long puts, -20% / +35%)",
-        "sl_stock": 0.015, "tp_stock": 0.030, "sl_opt": 0.20, "tp_opt": 0.35,
+        "desc": "V2 15m regime-adaptive calls & puts (SPY trend aligned, 30-DTE, -28% SL / +40% trailing stop)",
+        "sl_stock": 0.020, "tp_stock": 0.100, "be_stock": 0.015, "tr_trig_stock": 0.030, "tr_dist_stock": 0.015,
+        "sl_opt": 0.28, "tp_opt": 1.20, "be_opt": 0.25, "tr_trig_opt": 0.40, "tr_dist_opt": 0.15,
     },
     {
         "bot_id": "bot-bullish-options",
         "name": "Bullish Options Bot",
         "strategy": "bullish_options",
         "mcp_ready": True,
-        "desc": "Strictly bullish 1m long calls on upward breakouts (-20% / +40%)",
-        "sl_stock": 0.015, "tp_stock": 0.030, "sl_opt": 0.20, "tp_opt": 0.40,
+        "desc": "V2 15m strict bullish long calls (SPY uptrend + EMA50 + volume confirm, trailing stop)",
+        "sl_stock": 0.020, "tp_stock": 0.100, "be_stock": 0.015, "tr_trig_stock": 0.030, "tr_dist_stock": 0.015,
+        "sl_opt": 0.28, "tp_opt": 1.20, "be_opt": 0.25, "tr_trig_opt": 0.40, "tr_dist_opt": 0.15,
     },
     {
         "bot_id": "bot-bearish-options",
         "name": "Bearish Options Bot",
         "strategy": "bearish_options",
         "mcp_ready": True,
-        "desc": "Strictly bearish 1m long puts on breakdowns & overbought fades (-20% / +40%)",
-        "sl_stock": 0.015, "tp_stock": 0.030, "sl_opt": 0.20, "tp_opt": 0.40,
+        "desc": "V2 15m strict bearish long puts (only trades confirmed SPY/stock downtrends, trailing stop)",
+        "sl_stock": 0.020, "tp_stock": 0.100, "be_stock": 0.015, "tr_trig_stock": 0.030, "tr_dist_stock": 0.015,
+        "sl_opt": 0.28, "tp_opt": 1.20, "be_opt": 0.25, "tr_trig_opt": 0.40, "tr_dist_opt": 0.15,
     },
     {
         "bot_id": "bot-omni",
         "name": "Omni All-Trades Bot",
         "strategy": "omni",
         "mcp_ready": True,
-        "desc": "Adaptive 1m everything bot (stocks, long calls, long puts; MCP long-only)",
-        "sl_stock": 0.015, "tp_stock": 0.030, "sl_opt": 0.20, "tp_opt": 0.35,
+        "desc": "V2 15m adaptive stocks + calls + puts (SPY regime aligned, trailing stops, MCP long-only)",
+        "sl_stock": 0.020, "tp_stock": 0.100, "be_stock": 0.015, "tr_trig_stock": 0.030, "tr_dist_stock": 0.015,
+        "sl_opt": 0.28, "tp_opt": 1.20, "be_opt": 0.25, "tr_trig_opt": 0.40, "tr_dist_opt": 0.15,
     },
 ]
 
-COOLDOWN_SECONDS = 300  # 5-minute cooldown per symbol after a fill to prevent churning
+COOLDOWN_SECONDS = 3600  # 60-minute per-symbol cooldown to prevent whipsaw churn
+MAX_DAILY_ENTRIES = 6    # Max 6 new entries/day/bot (cash-account T+1 friendly)
+MAX_POSITIONS = 6
 SQRT_2PI = math.sqrt(2.0 * math.pi)
 
 
@@ -260,7 +263,7 @@ def next_friday(as_of: date, target_dte: int) -> date:
     return cand + timedelta(days=(4 - cand.weekday()) % 7)
 
 
-def build_option_chain(underlying: str, spot: float, as_of: date, vol: float, target_dte: int = 21) -> list[dict]:
+def build_option_chain(underlying: str, spot: float, as_of: date, vol: float, target_dte: int = 30) -> list[dict]:
     exp = next_friday(as_of, target_dte)
     t_years = max((exp - as_of).days, 1) / 365.0
     step = 0.5 if spot < 25 else (1.0 if spot < 100 else (2.5 if spot < 250 else 5.0))
@@ -274,7 +277,7 @@ def build_option_chain(underlying: str, spot: float, as_of: date, vol: float, ta
         iv = max(0.12, vol * (1.0 - 0.30 * m + 0.50 * m * m))
         for opt_type in ("call", "put"):
             theo, delta = black_scholes(spot, strike, t_years, 0.042, iv, opt_type)
-            half = max(0.02, round(theo * (0.015 + 0.04 * abs(m)), 2))
+            half = max(0.02, round(theo * (0.018 + 0.04 * abs(m)), 2))
             bid = max(0.01, round(theo - half, 2))
             ask = round(max(bid + 0.02, theo + half), 2)
             occ = f"{underlying.upper()}{exp.strftime('%y%m%d')}{'C' if opt_type == 'call' else 'P'}{int(round(strike * 1000)):08d}"
@@ -282,7 +285,7 @@ def build_option_chain(underlying: str, spot: float, as_of: date, vol: float, ta
     return chain
 
 
-def pick_option(chain: list[dict], opt_type: str, target_delta: float = 0.48) -> dict | None:
+def pick_option(chain: list[dict], opt_type: str, target_delta: float = 0.50) -> dict | None:
     cands = [c for c in chain if c["option_type"] == opt_type and c["ask"] > 0.05]
     return min(cands, key=lambda c: abs(abs(c["delta"]) - abs(target_delta))) if cands else None
 
@@ -314,8 +317,8 @@ def calc_bb(closes: list[float], period: int = 20) -> tuple[float, float, float]
     return mid - 2.0 * std, mid, mid + 2.0 * std
 
 
-def calc_intraday_vol(sym: str, closes: list[float]) -> float:
-    """Estimate annualized IV from real 1-minute returns (252 * 390 bars/year)."""
+def calc_15m_vol(sym: str, closes: list[float]) -> float:
+    """Estimate annualized IV from real 15-minute returns (252 * 26 bars/year)."""
     w = closes[-61:]
     rets = [math.log(w[i] / w[i - 1]) for i in range(1, len(w)) if w[i - 1] > 0 and w[i] > 0]
     base = DEFAULT_IV.get(sym.upper(), 0.30)
@@ -323,19 +326,18 @@ def calc_intraday_vol(sym: str, closes: list[float]) -> float:
         return base
     mu = sum(rets) / len(rets)
     var = sum((r - mu) ** 2 for r in rets) / (len(rets) - 1)
-    realized = math.sqrt(var) * math.sqrt(252.0 * 390.0)
+    realized = math.sqrt(var) * math.sqrt(252.0 * 26.0)
     blended = 0.5 * realized + 0.5 * base
     return max(0.14, min(0.95, blended))
 
 
 # ---------------------------------------------------------------------------
-# REAL LIVE 1-Minute US Stock Data Feed (Yahoo Finance — ZERO Fake Prices!)
+# REAL LIVE 15-Minute US Stock Data Feed (Yahoo Finance — ZERO Fake Prices!)
 # ---------------------------------------------------------------------------
-class LiveYahoo1mFeed:
-    """Fetches real 1-minute US intraday candles + real-time regularMarketPrice.
+class LiveYahoo15mFeed:
+    """Fetches real 15-minute US intraday candles (1 month history) + real-time spot price.
 
-    Never invents simulated prices: if a ticker cannot be fetched, it is omitted
-    from the current tick and skipped safely.
+    Never invents simulated prices: if a ticker cannot be fetched, it is skipped cleanly.
     """
 
     def __init__(self, cache_path: Path) -> None:
@@ -354,27 +356,24 @@ class LiveYahoo1mFeed:
         self.cache_path.write_text(json.dumps({"quotes": self.quotes}, indent=2), encoding="utf-8")
 
     def _fetch_json(self, sym: str, idx: int = 0) -> dict | None:
-        import subprocess
         hosts = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
         if idx % 2 == 1:
             hosts = (hosts[1], hosts[0])
         last_err = ""
         for host in hosts:
-            url = f"https://{host}/v8/finance/chart/{sym}?range=5d&interval=1m&includePrePost=false"
-            # Minimal User-Agent avoids Yahoo Finance's Oct 2026 HTTP 429 desktop-UA filter
+            url = f"https://{host}/v8/finance/chart/{sym}?range=1mo&interval=15m&includePrePost=false"
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             try:
-                with urllib.request.urlopen(req, timeout=8.0) as resp:
+                with urllib.request.urlopen(req, timeout=9.0) as resp:
                     payload = json.loads(resp.read().decode("utf-8"))
                 results = payload.get("chart", {}).get("result")
                 if results:
                     return results[0]
             except (urllib.error.URLError, TimeoutError, KeyError, ValueError, OSError) as exc:
                 last_err = str(exc)
-            # Fallback to system curl (avoids macOS python.org missing SSL cert errors)
             try:
                 out = subprocess.check_output(
-                    ["curl", "-fsSL", "--max-time", "8", "-A", "Mozilla/5.0", url],
+                    ["curl", "-fsSL", "--max-time", "9", "-A", "Mozilla/5.0", url],
                     stderr=subprocess.DEVNULL,
                     text=True,
                 )
@@ -388,18 +387,17 @@ class LiveYahoo1mFeed:
         if yf_res:
             return yf_res
         if last_err:
-            print(f"  [warn] Could not fetch live quote for {sym}: {last_err}")
+            print(f"  [warn] Could not fetch live 15m quote for {sym}: {last_err}")
         return None
 
     def _fetch_batch_yfinance(self, symbols: list[str]) -> dict[str, dict]:
-        """Batch-fetch all 18 tickers in one fast yfinance session (minimal rate-limit load)."""
         out: dict[str, dict] = {}
         try:
             import yfinance as yf  # type: ignore
             df = yf.download(
                 tickers=" ".join(symbols),
-                period="5d",
-                interval="1m",
+                period="1mo",
+                interval="15m",
                 group_by="ticker",
                 auto_adjust=False,
                 prepost=False,
@@ -421,7 +419,6 @@ class LiveYahoo1mFeed:
                     lows = [float(x) for x in sub["Low"].tolist()]
                     closes = [float(x) for x in sub["Close"].tolist()]
                     vols = [int(x) if x == x else 0 for x in sub["Volume"].tolist()]
-                    # Estimate previous day's close from last bar of prior NY trading date
                     last_day = sub.index[-1].tz_convert(NY_TZ).date() if sub.index[-1].tzinfo else sub.index[-1].date()
                     prev_bars = sub[[((ts.tz_convert(NY_TZ).date() if ts.tzinfo else ts.date()) < last_day) for ts in sub.index]]
                     prev_close = float(prev_bars["Close"].iloc[-1]) if not prev_bars.empty else opens[0]
@@ -444,7 +441,7 @@ class LiveYahoo1mFeed:
         try:
             import yfinance as yf  # type: ignore
             t = yf.Ticker(sym)
-            hist = t.history(period="5d", interval="1m", prepost=False)
+            hist = t.history(period="1mo", interval="15m", prepost=False)
             if hist is None or hist.empty:
                 return None
             timestamps = [int(ts.timestamp()) for ts in hist.index]
@@ -469,7 +466,6 @@ class LiveYahoo1mFeed:
             return None
 
     def refresh(self, symbols: list[str]) -> int:
-        """Fetch live 1m bars and exact current prices. Returns count of live symbols fetched."""
         ok = 0
         batch = self._fetch_batch_yfinance(symbols)
         for idx, raw in enumerate(symbols):
@@ -477,7 +473,7 @@ class LiveYahoo1mFeed:
             res = batch.get(sym)
             if not res:
                 if idx > 0 and not batch:
-                    time.sleep(0.12)  # Polite spacing to avoid rate limits
+                    time.sleep(0.12)
                 res = self._fetch_json(sym, idx=idx)
             if not res:
                 continue
@@ -528,11 +524,18 @@ class LiveYahoo1mFeed:
             else:
                 continue
 
+            # Compute accurate today's % change vs previous NY trading day close
             prev_val = float(prev_close) if prev_close else (bars[0][4] if bars else live_px)
+            if bars:
+                last_day = datetime.fromisoformat(bars[-1][0]).astimezone(NY_TZ).date()
+                prior = [b[4] for b in bars if datetime.fromisoformat(b[0]).astimezone(NY_TZ).date() < last_day]
+                if prior:
+                    prev_val = prior[-1]
+
             chg_pct = round(((live_px - prev_val) / prev_val) * 100.0, 2) if prev_val > 0 else 0.0
             ts_ny = datetime.fromisoformat(ts_iso).astimezone(NY_TZ).strftime("%Y-%m-%d %I:%M:%S %p ET")
 
-            self.bars_map[sym] = bars[-240:]
+            self.bars_map[sym] = bars[-260:]
             self.quotes[sym] = {
                 "symbol": sym,
                 "price": round(live_px, 2),
@@ -541,7 +544,7 @@ class LiveYahoo1mFeed:
                 "quote_time_utc": ts_iso,
                 "quote_time_et": ts_ny,
                 "bars_count": len(self.bars_map[sym]),
-                "source": "Yahoo Finance (Live 1m)",
+                "source": "Yahoo Finance (Live 15m + Real-Time Spot)",
             }
             ok += 1
 
@@ -558,7 +561,7 @@ class LiveYahoo1mFeed:
 
 
 # ---------------------------------------------------------------------------
-# SQLite Paper Broker
+# SQLite Paper Broker (V2 with per-position peak_price & opened_at tracking)
 # ---------------------------------------------------------------------------
 class CloudPaperDB:
     def __init__(self, db_path: Path, starting_cash: float = 10_000.0) -> None:
@@ -574,6 +577,7 @@ class CloudPaperDB:
             CREATE TABLE IF NOT EXISTS positions (
                 account_id TEXT, symbol TEXT, asset_type TEXT, quantity REAL, avg_price REAL, current_price REAL,
                 multiplier INTEGER, underlying TEXT, option_type TEXT, strike REAL, expiration TEXT,
+                peak_price REAL, opened_at TEXT,
                 PRIMARY KEY (account_id, symbol)
             );
             CREATE TABLE IF NOT EXISTS orders (
@@ -585,7 +589,15 @@ class CloudPaperDB:
             );
             """
         )
+        # Safe schema migration for existing V1 databases
+        cols = {r[1] for r in self.conn.execute("PRAGMA table_info(positions)").fetchall()}
         with self.conn:
+            if "peak_price" not in cols:
+                self.conn.execute("ALTER TABLE positions ADD COLUMN peak_price REAL")
+                self.conn.execute("UPDATE positions SET peak_price = MAX(avg_price, current_price)")
+            if "opened_at" not in cols:
+                self.conn.execute("ALTER TABLE positions ADD COLUMN opened_at TEXT")
+                self.conn.execute("UPDATE positions SET opened_at = ?", (datetime.now(timezone.utc).isoformat(),))
             for s in BOT_SPECS:
                 if not self.conn.execute("SELECT 1 FROM accounts WHERE account_id=?", (s["bot_id"],)).fetchone():
                     self.conn.execute("INSERT INTO accounts VALUES (?, ?, ?, ?, 0.0, ?)", (s["bot_id"], s["name"], starting_cash, starting_cash, starting_cash))
@@ -597,7 +609,6 @@ class CloudPaperDB:
         return [dict(r) for r in self.conn.execute("SELECT * FROM positions WHERE account_id=? ORDER BY symbol", (bot_id,)).fetchall()]
 
     def in_cooldown(self, bot_id: str, underlying: str, cooldown_sec: int = COOLDOWN_SECONDS) -> bool:
-        """Prevent churning the same underlying back-to-back within cooldown_sec."""
         row = self.conn.execute(
             "SELECT timestamp FROM orders WHERE account_id=? AND (symbol=? OR symbol LIKE ?) ORDER BY timestamp DESC LIMIT 1",
             (bot_id, underlying, f"{underlying}2%"),
@@ -609,6 +620,20 @@ class CloudPaperDB:
             return (datetime.now(timezone.utc) - last_dt).total_seconds() < cooldown_sec
         except ValueError:
             return False
+
+    def daily_entries(self, bot_id: str, today_ny: date) -> int:
+        rows = self.conn.execute(
+            "SELECT timestamp FROM orders WHERE account_id=? AND side='buy' AND status='filled' ORDER BY timestamp DESC LIMIT 50",
+            (bot_id,),
+        ).fetchall()
+        cnt = 0
+        for r in rows:
+            try:
+                if datetime.fromisoformat(r["timestamp"]).astimezone(NY_TZ).date() == today_ny:
+                    cnt += 1
+            except ValueError:
+                continue
+        return cnt
 
     def summary(self, bot_id: str) -> dict:
         row = self.conn.execute("SELECT * FROM accounts WHERE account_id=?", (bot_id,)).fetchone()
@@ -634,7 +659,8 @@ class CloudPaperDB:
 
     def submit(self, bot_id: str, symbol: str, asset_type: str, side: str, qty: float, market_price: float, reason: str, mcp: RobinhoodMCPAdapter, underlying: str | None = None, option_type: str | None = None, strike: float | None = None, expiration: str | None = None) -> dict | None:
         mult = 100 if asset_type == "option" else 1
-        slip = 0.004 if asset_type == "option" else 0.0003
+        # Realistic slippage: 0.03% equities, 1.5% options (honest Robinhood bid-ask realism!)
+        slip = 0.015 if asset_type == "option" else 0.0003
         fill = round(market_price * (1 + slip) if side == "buy" else max(0.0, market_price * (1 - slip)), 4)
         acct = self.summary(bot_id)
         existing = self.conn.execute("SELECT * FROM positions WHERE account_id=? AND symbol=?", (bot_id, symbol)).fetchone()
@@ -653,13 +679,17 @@ class CloudPaperDB:
         ts = datetime.now(timezone.utc).isoformat()
         with self.conn:
             if existing is None:
-                self.conn.execute("INSERT INTO positions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (bot_id, symbol, asset_type, signed, fill, fill, mult, underlying or symbol, option_type, strike, expiration))
+                self.conn.execute(
+                    "INSERT INTO positions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (bot_id, symbol, asset_type, signed, fill, fill, mult, underlying or symbol, option_type, strike, expiration, fill, ts),
+                )
             else:
                 old_q, old_avg = float(existing["quantity"]), float(existing["avg_price"])
+                old_peak = float(existing["peak_price"] or max(old_avg, fill))
                 new_q = old_q + signed
                 if (old_q > 0 and signed > 0) or (old_q < 0 and signed < 0):
                     new_avg = (abs(old_q) * old_avg + abs(signed) * fill) / (abs(old_q) + abs(signed))
-                    self.conn.execute("UPDATE positions SET quantity=?, avg_price=?, current_price=? WHERE account_id=? AND symbol=?", (new_q, round(new_avg, 4), fill, bot_id, symbol))
+                    self.conn.execute("UPDATE positions SET quantity=?, avg_price=?, current_price=?, peak_price=? WHERE account_id=? AND symbol=?", (new_q, round(new_avg, 4), fill, max(old_peak, fill), bot_id, symbol))
                 else:
                     closed = min(abs(old_q), abs(signed))
                     realized = ((fill - old_avg) if old_q > 0 else (old_avg - fill)) * closed * mult
@@ -667,7 +697,7 @@ class CloudPaperDB:
                         self.conn.execute("DELETE FROM positions WHERE account_id=? AND symbol=?", (bot_id, symbol))
                     else:
                         new_avg = old_avg if old_q * new_q > 0 else fill
-                        self.conn.execute("UPDATE positions SET quantity=?, avg_price=?, current_price=? WHERE account_id=? AND symbol=?", (new_q, round(new_avg, 4), fill, bot_id, symbol))
+                        self.conn.execute("UPDATE positions SET quantity=?, avg_price=?, current_price=?, peak_price=? WHERE account_id=? AND symbol=?", (new_q, round(new_avg, 4), fill, max(old_peak, fill), bot_id, symbol))
             self.conn.execute("UPDATE accounts SET cash=cash+?, realized_pnl=realized_pnl+? WHERE account_id=?", (round(cash_delta, 4), round(realized, 4), bot_id))
             self.conn.execute("INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'filled', ?)", (oid, bot_id, ts, symbol, asset_type, side, qty, fill, round(realized, 2), reason))
 
@@ -677,11 +707,13 @@ class CloudPaperDB:
 
     def mark(self, bot_id: str, spots: dict[str, float], vols: dict[str, float], as_of: date, mcp: RobinhoodMCPAdapter) -> None:
         for p in self.positions(bot_id):
+            old_peak = float(p.get("peak_price") or max(p["avg_price"], p["current_price"]))
             if p["asset_type"] == "stock":
                 px = spots.get(p["symbol"])
                 if px:
+                    new_peak = max(old_peak, px)
                     with self.conn:
-                        self.conn.execute("UPDATE positions SET current_price=? WHERE account_id=? AND symbol=?", (round(px, 4), bot_id, p["symbol"]))
+                        self.conn.execute("UPDATE positions SET current_price=?, peak_price=? WHERE account_id=? AND symbol=?", (round(px, 4), round(new_peak, 4), bot_id, p["symbol"]))
             else:
                 spot = spots.get(p["underlying"])
                 if not spot or not p["expiration"]:
@@ -692,20 +724,62 @@ class CloudPaperDB:
                     self.submit(bot_id, p["symbol"], "option", "sell" if p["quantity"] > 0 else "buy", abs(p["quantity"]), intr, "Option expiration settlement", mcp, p["underlying"], p["option_type"], p["strike"], p["expiration"])
                 else:
                     theo, _ = black_scholes(spot, p["strike"], dte / 365.0, 0.042, vols.get(p["underlying"], 0.30), p["option_type"])
+                    new_peak = max(old_peak, theo)
                     with self.conn:
-                        self.conn.execute("UPDATE positions SET current_price=? WHERE account_id=? AND symbol=?", (round(theo, 4), bot_id, p["symbol"]))
+                        self.conn.execute("UPDATE positions SET current_price=?, peak_price=? WHERE account_id=? AND symbol=?", (round(theo, 4), round(new_peak, 4), bot_id, p["symbol"]))
 
 
-def run_live_1m_tick(db: CloudPaperDB, feed: LiveYahoo1mFeed, mcp: RobinhoodMCPAdapter, long_only_mcp: bool = True, allow_trades: bool = True) -> int:
-    """Fetch real live 1m Yahoo quotes, mark positions, and (if market open) execute 1m signals."""
+def detect_market_regime(bars_map: dict[str, list[list]]) -> dict:
+    """Strict macro regime filter using SPY 15m EMA 21 vs EMA 50."""
+    spy_bars = bars_map.get("SPY") or []
+    if len(spy_bars) < 55:
+        return {"regime": "NEUTRAL", "spy_bull": False, "spy_bear": False, "detail": "Insufficient SPY 15m bars"}
+    cs = [b[4] for b in spy_bars]
+    e21, e50 = calc_ema(cs, 21)[-1], calc_ema(cs, 50)[-1]
+    px = cs[-1]
+    bull = bool(px > e50 and e21 > e50)
+    bear = bool(px < e50 and e21 < e50)
+    regime = "BULLISH" if bull else ("BEARISH" if bear else "CHOP / NEUTRAL")
+    return {
+        "regime": regime,
+        "spy_bull": bull,
+        "spy_bear": bear,
+        "detail": f"SPY ${px:.2f} | EMA21 ${e21:.2f} vs EMA50 ${e50:.2f}",
+    }
+
+
+def run_live_v2_tick(db: CloudPaperDB, feed: LiveYahoo15mFeed, mcp: RobinhoodMCPAdapter, long_only_mcp: bool = True, allow_trades: bool = True) -> tuple[int, dict]:
+    """Fetch real live 15m bars + spot quotes, manage trailing stops, and execute V2 setups."""
     fetched = feed.refresh(WATCHLIST)
     if fetched == 0:
-        return 0
+        return 0, {"regime": "OFFLINE", "spy_bull": False, "spy_bear": False, "detail": "No live quotes"}
 
+    now_utc = datetime.now(timezone.utc)
     as_of = ny_now().date()
     spots = {s: feed.last(s) for s in WATCHLIST if feed.last(s) is not None}
-    bars_map = {s: feed.bars(s) for s in WATCHLIST if len(feed.bars(s)) >= 25}
-    vols = {s: calc_intraday_vol(s, [b[4] for b in bars_map[s]]) for s in bars_map}
+    bars_map = {s: feed.bars(s) for s in WATCHLIST if len(feed.bars(s)) >= 55}
+    vols = {s: calc_15m_vol(s, [b[4] for b in bars_map[s]]) for s in bars_map}
+    regime = detect_market_regime(bars_map)
+
+    # Precompute 15m indicators per ticker
+    metrics: dict[str, dict] = {}
+    for sym, bars in bars_map.items():
+        cs = [b[4] for b in bars]
+        vs = [b[5] for b in bars]
+        e8 = calc_ema(cs, 8)[-1]
+        e21 = calc_ema(cs, 21)[-1]
+        e50 = calc_ema(cs, 50)[-1]
+        r14 = calc_rsi(cs, 14)
+        bbl, bbm, bbh = calc_bb(cs, 20)
+        avg_vol = sum(vs[-21:-1]) / max(1, len(vs[-21:-1]))
+        vol_ratio = vs[-1] / max(1.0, avg_vol)
+        trend_score = abs(e8 - e21) / max(0.01, e21) * 1000.0 + min(vol_ratio, 3.0) * 2.0
+        metrics[sym] = {
+            "px": spots[sym], "e8": e8, "e21": e21, "e50": e50, "rsi": r14,
+            "bbl": bbl, "bbm": bbm, "bbh": bbh, "vol_ratio": vol_ratio, "score": trend_score,
+        }
+
+    ranked_syms = sorted(metrics.keys(), key=lambda s: metrics[s]["score"], reverse=True)
 
     equities = {}
     for spec in BOT_SPECS:
@@ -715,119 +789,118 @@ def run_live_1m_tick(db: CloudPaperDB, feed: LiveYahoo1mFeed, mcp: RobinhoodMCPA
             equities[bid] = db.summary(bid)["equity"]
             continue
 
-        # 1. Risk exits (stop-loss / take-profit / 5-DTE)
+        # 1. V2 Risk & Trailing-Stop Exits (runs every live check — fast profit protection!)
         for p in db.positions(bid):
-            pnl_pct = ((p["current_price"] - p["avg_price"]) * (1 if p["quantity"] > 0 else -1)) / max(0.01, p["avg_price"])
+            avg = max(0.01, float(p["avg_price"]))
+            cur = float(p["current_price"])
+            peak = max(float(p.get("peak_price") or cur), cur, avg)
+            pnl_pct = ((cur - avg) * (1 if p["quantity"] > 0 else -1)) / avg
+            peak_pct = (peak - avg) / avg if p["quantity"] > 0 else 0.0
             dte = (date.fromisoformat(p["expiration"]) - as_of).days if p["expiration"] else 999
+            hold_min = 0.0
+            if p.get("opened_at"):
+                try:
+                    hold_min = (now_utc - datetime.fromisoformat(p["opened_at"])).total_seconds() / 60.0
+                except ValueError:
+                    hold_min = 0.0
+
             reason = ""
             if p["asset_type"] == "option":
-                if dte <= 5:
-                    reason = f"Option 5-DTE exit ({dte}d)"
+                if dte <= 7:
+                    reason = f"V2 Option 7-DTE exit ({dte}d)"
                 elif pnl_pct <= -spec["sl_opt"]:
-                    reason = f"1m Option stop-loss ({pnl_pct * 100:.1f}%)"
+                    reason = f"V2 Option stop-loss ({pnl_pct * 100:.1f}%)"
                 elif pnl_pct >= spec["tp_opt"]:
-                    reason = f"1m Option take-profit (+{pnl_pct * 100:.1f}%)"
+                    reason = f"V2 Option take-profit (+{pnl_pct * 100:.1f}%)"
+                elif peak_pct >= spec["tr_trig_opt"] and cur <= peak * (1.0 - spec["tr_dist_opt"]):
+                    reason = f"V2 Option trailing stop (locked {pnl_pct * 100:+.1f}% from +{peak_pct * 100:.1f}% peak)"
+                elif peak_pct >= spec["be_opt"] and cur <= avg * 1.02:
+                    reason = f"V2 Option breakeven stop ({pnl_pct * 100:+.1f}% after +{peak_pct * 100:.1f}% peak)"
             else:
                 if pnl_pct <= -spec["sl_stock"]:
-                    reason = f"1m Stock stop-loss ({pnl_pct * 100:.2f}%)"
+                    reason = f"V2 Stock stop-loss ({pnl_pct * 100:.2f}%)"
                 elif pnl_pct >= spec["tp_stock"]:
-                    reason = f"1m Stock take-profit (+{pnl_pct * 100:.2f}%)"
+                    reason = f"V2 Stock take-profit (+{pnl_pct * 100:.2f}%)"
+                elif peak_pct >= spec["tr_trig_stock"] and cur <= peak * (1.0 - spec["tr_dist_stock"]):
+                    reason = f"V2 Stock trailing stop (locked {pnl_pct * 100:+.2f}% from +{peak_pct * 100:.2f}% peak)"
+                elif peak_pct >= spec["be_stock"] and cur <= avg * 1.0015:
+                    reason = f"V2 Stock breakeven stop ({pnl_pct * 100:+.2f}% after +{peak_pct * 100:.2f}% peak)"
+                elif hold_min >= 90 and p["symbol"] in metrics:
+                    m = metrics[p["symbol"]]
+                    if m["e8"] < m["e21"] * 0.998 and m["rsi"] < 42:
+                        reason = f"V2 15m trend break (RSI={m['rsi']:.1f}, held {int(hold_min)}m)"
+
             if reason:
-                db.submit(bid, p["symbol"], p["asset_type"], "sell" if p["quantity"] > 0 else "buy", abs(p["quantity"]), p["current_price"], reason, mcp, p["underlying"], p["option_type"], p["strike"], p["expiration"])
+                db.submit(bid, p["symbol"], p["asset_type"], "sell" if p["quantity"] > 0 else "buy", abs(p["quantity"]), cur, reason, mcp, p["underlying"], p["option_type"], p["strike"], p["expiration"])
 
-        # 2. Rank live tickers by strongest 1m EMA trend spread so best setups win slots first
-        def _mom_rank(s: str) -> float:
-            if s not in bars_map:
-                return -1.0
-            cs = [b[4] for b in bars_map[s]]
-            f_ema = calc_ema(cs, 5)[-1]
-            s_ema = calc_ema(cs, 13)[-1]
-            return abs(f_ema - s_ema) / max(0.01, s_ema)
-
-        ranked_syms = sorted([s for s in WATCHLIST if s in bars_map and s in spots], key=_mom_rank, reverse=True)
-
-        # 3. Real 1-minute chart signals across all 18 ranked live tickers
+        # 2. High-Conviction V2 Entries (ranked by signal quality, capped at 6/day & 6 open)
+        entries_today = db.daily_entries(bid, as_of)
         for sym in ranked_syms:
+            if entries_today >= MAX_DAILY_ENTRIES:
+                break
             acct = db.summary(bid)
             pos = acct["positions"]
-            closes = [b[4] for b in bars_map[sym]]
-            fast = calc_ema(closes, 5 if strat == "day_momentum" else 8)
-            slow = calc_ema(closes, 13 if strat == "day_momentum" else 21)
-            cur_rsi = calc_rsi(closes, 7 if strat == "day_momentum" else 14)
-            bb_low, bb_mid, bb_high = calc_bb(closes, 20)
-            spot, vol = spots[sym], vols[sym]
+            if len(pos) >= MAX_POSITIONS:
+                break
+            if db.in_cooldown(bid, sym):
+                continue
+
+            m = metrics[sym]
+            spot, vol = m["px"], vols[sym]
             stock_p = next((p for p in pos if p["symbol"] == sym and p["asset_type"] == "stock"), None)
             opt_p = next((p for p in pos if p["underlying"] == sym and p["asset_type"] == "option"), None)
-            cooling = db.in_cooldown(bid, sym)
-            can_exit = not db.in_cooldown(bid, sym, cooldown_sec=180)
-            # Keep at least 15% cash reserve so bots never use everything up on the first few signals
+            # Permanent 15% cash reserve
             spendable = max(0.0, acct["buying_power"] - acct["equity"] * 0.15)
+            bull_setup = (m["px"] > m["e50"] and m["e8"] > m["e21"] and m["px"] > m["e8"] and 52 <= m["rsi"] <= 68 and m["vol_ratio"] >= 1.05)
+            bear_setup = (m["px"] < m["e50"] and m["e8"] < m["e21"] and m["px"] < m["e8"] and 32 <= m["rsi"] <= 48 and m["vol_ratio"] >= 1.05)
 
-            def buy_stock(why: str) -> None:
-                if cooling or len(pos) >= 8 or spendable < spot:
-                    return
-                sh = int(min(acct["equity"] * 0.11, spendable) // spot)
-                if sh >= 1:
-                    db.submit(bid, sym, "stock", "buy", sh, spot, f"{why} @ ${spot:.2f}", mcp)
+            def buy_stock(why: str) -> bool:
+                nonlocal entries_today
+                if stock_p or spendable < spot:
+                    return False
+                sh = int(min(acct["equity"] * 0.15, spendable) // spot)
+                if sh >= 1 and db.submit(bid, sym, "stock", "buy", sh, spot, f"{why} @ ${spot:.2f}", mcp):
+                    entries_today += 1
+                    return True
+                return False
 
-            def trade_opt(opt_type: str, side: str, delta: float, why: str, dte: int = 21) -> None:
-                if cooling:
-                    return
-                if side == "sell" and (long_only_mcp or mcp.is_live_armed):
-                    return  # Enforce Robinhood MCP long-only rule
-                if len(pos) >= 8:
-                    return
+            def buy_opt(opt_type: str, delta: float, why: str, dte: int = 30) -> bool:
+                nonlocal entries_today
+                if opt_p:
+                    return False
                 c = pick_option(build_option_chain(sym, spot, as_of, vol, dte), opt_type, delta)
                 if not c:
-                    return
-                if side == "buy":
-                    opt_mv = sum(max(0.0, p["quantity"] * p["current_price"] * 100) for p in pos if p["asset_type"] == "option")
-                    budget = min(acct["equity"] * 0.10, max(0.0, acct["equity"] * 0.48 - opt_mv), spendable)
-                    qty = int(budget // (c["ask"] * 100))
-                    if qty >= 1:
-                        db.submit(bid, c["symbol"], "option", "buy", qty, c["ask"], f"{why} ({sym}=${spot:.2f}, d={c['delta']:+.2f})", mcp, sym, opt_type, c["strike"], c["expiration"])
+                    return False
+                opt_mv = sum(max(0.0, p["quantity"] * p["current_price"] * 100) for p in pos if p["asset_type"] == "option")
+                budget = min(acct["equity"] * 0.11, max(0.0, acct["equity"] * 0.45 - opt_mv), spendable)
+                qty = int(budget // (c["ask"] * 100))
+                if qty >= 1 and db.submit(bid, c["symbol"], "option", "buy", qty, c["ask"], f"{why} ({sym}=${spot:.2f}, d={c['delta']:+.2f})", mcp, sym, opt_type, c["strike"], c["expiration"]):
+                    entries_today += 1
+                    return True
+                return False
 
             if strat == "day_momentum":
-                if stock_p:
-                    if can_exit and ((fast[-1] < slow[-1] and closes[-1] < fast[-1]) or cur_rsi >= 82):
-                        db.submit(bid, sym, "stock", "sell", stock_p["quantity"], spot, f"1m momentum exit (RSI7={cur_rsi:.1f}, ${spot:.2f})", mcp)
-                elif fast[-1] > slow[-1] and closes[-1] > fast[-1] and 52 <= cur_rsi <= 74:
-                    buy_stock(f"1m breakout (EMA5>13, RSI7={cur_rsi:.1f})")
-            elif strat == "any_options":
-                if opt_p and opt_p["quantity"] > 0 and can_exit and ((opt_p["option_type"] == "call" and fast[-1] < slow[-1] * 0.999) or (opt_p["option_type"] == "put" and fast[-1] > slow[-1] * 1.001)):
-                    db.submit(bid, opt_p["symbol"], "option", "sell", opt_p["quantity"], opt_p["current_price"], f"1m trend reversed (RSI={cur_rsi:.1f})", mcp, sym, opt_p["option_type"], opt_p["strike"], opt_p["expiration"])
-                elif not opt_p:
-                    if fast[-1] > slow[-1] and closes[-1] > bb_mid and 53 <= cur_rsi <= 70:
-                        trade_opt("call", "buy", 0.48, f"1m all-options call (RSI={cur_rsi:.1f})")
-                    elif fast[-1] < slow[-1] and closes[-1] < bb_mid and 30 <= cur_rsi <= 47:
-                        trade_opt("put", "buy", 0.48, f"1m all-options put (RSI={cur_rsi:.1f})")
+                if regime["spy_bull"] and bull_setup:
+                    buy_stock(f"V2 15m breakout (EMA8>21>50, RSI={m['rsi']:.1f}, Vol={m['vol_ratio']:.1f}x)")
             elif strat == "bullish_options":
-                if opt_p and opt_p["quantity"] > 0 and opt_p["option_type"] == "call" and can_exit and (fast[-1] < slow[-1] * 0.999 or cur_rsi >= 78):
-                    db.submit(bid, opt_p["symbol"], "option", "sell", opt_p["quantity"], opt_p["current_price"], f"1m close bullish call (RSI={cur_rsi:.1f})", mcp, sym, "call", opt_p["strike"], opt_p["expiration"])
-                elif not opt_p:
-                    if fast[-1] > slow[-1] and closes[-1] > bb_mid and 52 <= cur_rsi <= 69:
-                        trade_opt("call", "buy", 0.50, f"1m bullish breakout call (RSI={cur_rsi:.1f})", dte=21)
+                if regime["spy_bull"] and bull_setup and m["rsi"] <= 66:
+                    buy_opt("call", 0.50, f"V2 15m bullish call (SPY Bull, RSI={m['rsi']:.1f}, Vol={m['vol_ratio']:.1f}x)")
             elif strat == "bearish_options":
-                if opt_p and opt_p["quantity"] > 0 and opt_p["option_type"] == "put" and can_exit and ((fast[-1] > slow[-1] * 1.001 and cur_rsi < 68) or cur_rsi <= 26):
-                    db.submit(bid, opt_p["symbol"], "option", "sell", opt_p["quantity"], opt_p["current_price"], f"1m close bearish put (RSI={cur_rsi:.1f})", mcp, sym, "put", opt_p["strike"], opt_p["expiration"])
-                elif not opt_p:
-                    if fast[-1] < slow[-1] and closes[-1] < bb_mid and 31 <= cur_rsi <= 48:
-                        trade_opt("put", "buy", 0.48, f"1m bearish breakdown put (RSI={cur_rsi:.1f})", dte=21)
-                    elif closes[-1] >= bb_high and cur_rsi >= 72 and len(closes) >= 2 and closes[-1] < closes[-2]:
-                        trade_opt("put", "buy", 0.42, f"1m overbought reversal put (RSI={cur_rsi:.1f})", dte=21)
+                if regime["spy_bear"] and bear_setup:
+                    buy_opt("put", 0.48, f"V2 15m bearish put (SPY Bear, RSI={m['rsi']:.1f}, Vol={m['vol_ratio']:.1f}x)")
+            elif strat == "any_options":
+                if regime["spy_bull"] and bull_setup and m["rsi"] <= 66:
+                    buy_opt("call", 0.50, f"V2 15m regime call (SPY Bull, RSI={m['rsi']:.1f})")
+                elif regime["spy_bear"] and bear_setup:
+                    buy_opt("put", 0.48, f"V2 15m regime put (SPY Bear, RSI={m['rsi']:.1f})")
             elif strat == "omni":
-                if opt_p and opt_p["quantity"] > 0 and can_exit and ((opt_p["option_type"] == "call" and fast[-1] < slow[-1]) or (opt_p["option_type"] == "put" and fast[-1] > slow[-1])):
-                    db.submit(bid, opt_p["symbol"], "option", "sell", opt_p["quantity"], opt_p["current_price"], f"1m omni close option (RSI={cur_rsi:.1f})", mcp, sym, opt_p["option_type"], opt_p["strike"], opt_p["expiration"])
-                elif stock_p:
-                    if can_exit and fast[-1] < slow[-1] * 0.999 and cur_rsi < 45:
-                        db.submit(bid, sym, "stock", "sell", stock_p["quantity"], spot, f"1m omni exit stock (RSI={cur_rsi:.1f})", mcp)
-                elif not opt_p:
-                    if closes[-1] > bb_high * 0.999 and fast[-1] > slow[-1] and 58 <= cur_rsi <= 74:
-                        trade_opt("call", "buy", 0.46, f"1m omni breakout call (RSI={cur_rsi:.1f})")
-                    elif fast[-1] > slow[-1] and closes[-1] > bb_mid and 48 <= cur_rsi < 62:
-                        buy_stock(f"1m omni stock entry (RSI={cur_rsi:.1f})")
-                    elif fast[-1] < slow[-1] and closes[-1] < bb_mid and 32 <= cur_rsi <= 46:
-                        trade_opt("put", "buy", 0.46, f"1m omni bearish put (RSI={cur_rsi:.1f})")
+                if regime["spy_bull"] and bull_setup:
+                    if m["vol_ratio"] >= 1.25 and m["rsi"] >= 58 and not opt_p:
+                        buy_opt("call", 0.48, f"V2 15m omni surge call (Vol={m['vol_ratio']:.1f}x, RSI={m['rsi']:.1f})")
+                    elif not stock_p:
+                        buy_stock(f"V2 15m omni trend stock (EMA8>21>50, RSI={m['rsi']:.1f})")
+                elif regime["spy_bear"] and bear_setup and not opt_p:
+                    buy_opt("put", 0.48, f"V2 15m omni defensive put (SPY Bear, RSI={m['rsi']:.1f})")
 
         equities[bid] = db.summary(bid)["equity"]
 
@@ -835,10 +908,10 @@ def run_live_1m_tick(db: CloudPaperDB, feed: LiveYahoo1mFeed, mcp: RobinhoodMCPA
         prev_cyc = db.conn.execute("SELECT COALESCE(MAX(cycle), 0) FROM history").fetchone()[0]
         with db.conn:
             db.conn.execute("INSERT INTO history (timestamp, cycle, equities_json) VALUES (?, ?, ?)", (datetime.now(timezone.utc).isoformat(), prev_cyc + 1, json.dumps(equities)))
-    return fetched
+    return fetched, regime
 
 
-def export_dashboard(db: CloudPaperDB, feed: LiveYahoo1mFeed, mcp: RobinhoodMCPAdapter, docs_dir: Path, status_md: Path, market_open: bool) -> dict:
+def export_dashboard(db: CloudPaperDB, feed: LiveYahoo15mFeed, mcp: RobinhoodMCPAdapter, docs_dir: Path, status_md: Path, market_open: bool, regime: dict) -> dict:
     bots, positions = [], []
     tot_eq = tot_cash = tot_start = tot_real = tot_unreal = 0.0
     for spec in BOT_SPECS:
@@ -862,26 +935,33 @@ def export_dashboard(db: CloudPaperDB, feed: LiveYahoo1mFeed, mcp: RobinhoodMCPA
         for p in s["positions"]:
             unreal = (p["current_price"] - p["avg_price"]) * p["quantity"] * p["multiplier"]
             basis = abs(p["quantity"] * p["avg_price"] * p["multiplier"])
-            positions.append({"bot_id": spec["bot_id"], "bot_name": spec["name"], "symbol": p["symbol"], "asset_type": p["asset_type"], "quantity": p["quantity"], "avg": round(p["avg_price"], 2), "mark": round(p["current_price"], 2), "pnl": round(unreal, 2), "pnl_pct": round(100.0 * unreal / basis, 1) if basis > 0 else 0.0})
+            pk = float(p.get("peak_price") or p["current_price"])
+            pk_pct = round(((pk - p["avg_price"]) / max(0.01, p["avg_price"])) * 100.0, 1)
+            positions.append({
+                "bot_id": spec["bot_id"], "bot_name": spec["name"], "symbol": p["symbol"], "asset_type": p["asset_type"],
+                "quantity": p["quantity"], "avg": round(p["avg_price"], 2), "mark": round(p["current_price"], 2),
+                "peak_pct": pk_pct, "pnl": round(unreal, 2), "pnl_pct": round(100.0 * unreal / basis, 1) if basis > 0 else 0.0,
+            })
 
     names = {s["bot_id"]: s["name"] for s in BOT_SPECS}
     orders = [{**dict(r), "bot_id": r["account_id"], "bot_name": names.get(r["account_id"], r["account_id"])} for r in db.conn.execute("SELECT * FROM orders ORDER BY timestamp DESC LIMIT 120").fetchall()]
-    history = [{"timestamp": r["timestamp"], "cycle": r["cycle"], "equities": json.loads(r["equities_json"])} for r in db.conn.execute("SELECT * FROM history ORDER BY id DESC LIMIT 240").fetchall()][::-1]
+    history = [{"timestamp": r["timestamp"], "cycle": r["cycle"], "equities": json.loads(r["equities_json"])} for r in db.conn.execute("SELECT * FROM history ORDER BY id DESC LIMIT 260").fetchall()][::-1]
     quotes_list = [feed.quotes[s] for s in WATCHLIST if s in feed.quotes]
 
     if mcp.is_live_armed:
-        mode_lbl = "ROBINHOOD MCP LIVE (1m US MARKET)"
+        mode_lbl = "ROBINHOOD MCP LIVE (V2 15m)"
     elif market_open:
-        mode_lbl = "LIVE 1m US MARKET • PAPER (MCP-READY)"
+        mode_lbl = f"V2 LIVE 15m • SPY {regime.get('regime', 'NEUTRAL')}"
     else:
-        mode_lbl = "US MARKET CLOSED • PAUSED UNTIL 9:30 AM ET"
+        mode_lbl = f"US MARKET CLOSED • V2 15m (SPY {regime.get('regime', 'NEUTRAL')})"
 
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "updated_at_et": ny_now().strftime("%Y-%m-%d %I:%M:%S %p ET"),
         "market_open": market_open,
-        "timeframe": "1m",
-        "price_source": "Yahoo Finance Real-Time 1m Quotes (Options priced via Black-Scholes off real live spot)",
+        "timeframe": "15m (V2 Trailing Stops + SPY Regime Filter)",
+        "regime": regime,
+        "price_source": "Yahoo Finance Real-Time 15m Quotes • Honest Slippage (0.03% stocks / 1.5% options)",
         "broker_mode": mode_lbl,
         "quotes": quotes_list,
         "fleet": {
@@ -905,14 +985,16 @@ def export_dashboard(db: CloudPaperDB, feed: LiveYahoo1mFeed, mcp: RobinhoodMCPA
 
 def _render_md(d: dict) -> str:
     fl = d["fleet"]
+    reg = d.get("regime", {})
     lines = [
-        "# Live 1-Minute US Market Paper Trading Scoreboard",
+        "# V2 Live 15-Minute US Market Paper Trading Scoreboard",
         "",
         f"**Status:** `{d['broker_mode']}` | **Updated:** `{d['updated_at_et']}`  ",
+        f"**SPY Macro Regime:** `{reg.get('regime', 'NEUTRAL')}` (`{reg.get('detail', '')}`)  ",
         f"**Data Feed:** `{d['price_source']}`  ",
-        f"**Fleet Equity:** `${fl['equity']:,.2f}` (`{fl['return_pct']:+.2f}%`) | **1m Ticks:** `{fl['total_cycles']}` | **Open Positions:** `{fl['open_positions']}`",
+        f"**Fleet Equity:** `${fl['equity']:,.2f}` (`{fl['return_pct']:+.2f}%`) | **Live Ticks:** `{fl['total_cycles']}` | **Open Positions:** `{fl['open_positions']}`",
         "",
-        "## Live US Stock Prices (Yahoo Finance 1m)",
+        "## Live US Stock Prices (Yahoo Finance 15m + Real-Time Spot)",
         "",
         "| Symbol | Live Price | Today % | Quote Time (ET) |",
         "|---|---:|---:|---|",
@@ -921,7 +1003,7 @@ def _render_md(d: dict) -> str:
         lines.append(f"| **{q['symbol']}** | ${q['price']:,.2f} | {q['change_pct']:+.2f}% | `{q['quote_time_et']}` |")
     lines.extend([
         "",
-        "## 1-Week MCP Graduation Leaderboard ($10,000 Start Each)",
+        "## V2 MCP Graduation Leaderboard ($10,000 Start Each)",
         "",
         "| Rank | Bot | Equity | Return | Drawdown | Fills | Win Rate | Profit Factor |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
@@ -939,7 +1021,7 @@ def _render_html(d: dict) -> str:
     emb = json.dumps(d).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Live 1m US Market — 5-Bot Paper Tracker</title>
+<title>V2 Live 15m US Market — 5-Bot Paper Tracker</title>
 <style>
 :root{{--bg:#0a0e17;--card:#121826;--border:#233047;--text:#e6edf7;--muted:#8ea0b8;--accent:#3b82f6;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;}}
 *{{box-sizing:border-box;}}body{{margin:0;padding:18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);}}
@@ -956,12 +1038,12 @@ th,td{{padding:8px;border-bottom:1px solid rgba(35,48,71,.75);text-align:left;wh
 .qcard{{background:#0f1522;border:1px solid var(--border);border-radius:10px;padding:8px 10px;}}
 </style></head><body><div class="wrap">
 <header class="row" style="border-bottom:1px solid var(--border);padding-bottom:12px;">
-  <div><div class="row" style="justify-content:flex-start;gap:10px;"><h1 style="margin:0;font-size:20px;">Live 1-Minute US Market — 5-Bot Tracker</h1><span id="mode-pill" class="pill"></span></div>
+  <div><div class="row" style="justify-content:flex-start;gap:10px;"><h1 style="margin:0;font-size:20px;">V2 Live 15m US Market — 5-Bot Tracker</h1><span id="mode-pill" class="pill"></span></div>
   <div id="sub" class="muted" style="margin-top:4px;"></div></div>
   <div class="row"><button id="b-all" class="btn">All 5 Bots</button><button id="b-ref" class="btn">Refresh</button></div>
 </header>
 <section class="card">
-  <div class="row" style="margin-bottom:8px;"><strong style="font-size:13.5px;">Live US Stock Quotes (Real-Time 1m Yahoo Finance)</strong><span id="feed-note" class="muted"></span></div>
+  <div class="row" style="margin-bottom:8px;"><strong style="font-size:13.5px;">Live US Stock Quotes (Real-Time Spot + 15m Trend Signals)</strong><span id="feed-note" class="muted"></span></div>
   <div id="quotes" class="g6"></div>
 </section>
 <section class="g4">
@@ -971,8 +1053,8 @@ th,td{{padding:8px;border-bottom:1px solid rgba(35,48,71,.75);text-align:left;wh
   <div class="card"><div class="muted">Realized P&amp;L</div><div id="k-re" class="kpi mono"></div><div id="k-ord" class="muted"></div></div>
 </section>
 <section id="bots" class="g5"></section>
-<section class="card"><div class="row" style="margin-bottom:8px;"><strong style="font-size:14px;">Live Equity History (Real 1-Minute US Market Ticks)</strong><div id="leg" class="row muted" style="gap:10px;"></div></div><canvas id="cv"></canvas></section>
-<section class="card"><div class="row" style="margin-bottom:8px;"><strong id="ph" style="font-size:14px;">Open Positions</strong><span id="pc" class="muted mono"></span></div><div class="tw"><table><thead><tr><th>Bot</th><th>Symbol</th><th>Type</th><th class="num">Qty</th><th class="num">Avg</th><th class="num">Mark</th><th class="num">P&amp;L</th></tr></thead><tbody id="pb"></tbody></table></div></section>
+<section class="card"><div class="row" style="margin-bottom:8px;"><strong style="font-size:14px;">Live Equity History (V2 Trailing Stops + SPY Regime Filter)</strong><div id="leg" class="row muted" style="gap:10px;"></div></div><canvas id="cv"></canvas></section>
+<section class="card"><div class="row" style="margin-bottom:8px;"><strong id="ph" style="font-size:14px;">Open Positions</strong><span id="pc" class="muted mono"></span></div><div class="tw"><table><thead><tr><th>Bot</th><th>Symbol</th><th>Type</th><th class="num">Qty</th><th class="num">Avg</th><th class="num">Mark</th><th class="num">Peak</th><th class="num">P&amp;L</th></tr></thead><tbody id="pb"></tbody></table></div></section>
 <section class="card"><div class="row" style="margin-bottom:8px;"><strong id="oh" style="font-size:14px;">Live Trade Feed</strong><span id="oc" class="muted mono"></span></div><div class="tw"><table><thead><tr><th>Time (UTC)</th><th>Bot</th><th>Side</th><th class="num">Qty</th><th>Symbol</th><th class="num">Fill</th><th class="num">Realized</th><th>Why the Bot Traded</th></tr></thead><tbody id="ob"></tbody></table></div></section>
 </div><script>
 const COLS={{"bot-day-momentum":"#f59e0b","bot-any-options":"#3b82f6","bot-bullish-options":"#22c55e","bot-bearish-options":"#ef4444","bot-omni":"#a855f7"}};
@@ -980,25 +1062,25 @@ let d={emb}, sel=null;
 const fU=v=>(v<0?"-":"")+"$"+Math.abs(v).toLocaleString("en-US",{{minimumFractionDigits:2,maximumFractionDigits:2}});
 const fS=v=>(v>=0?"+":"-")+"$"+Math.abs(v).toLocaleString("en-US",{{minimumFractionDigits:2,maximumFractionDigits:2}});
 function render(){{
-  const f=d.fleet;
+  const f=d.fleet, reg=d.regime||{{}};
   const mp=document.getElementById("mode-pill"); mp.textContent=d.broker_mode; mp.className="pill"+(d.market_open?"":" closed");
-  document.getElementById("sub").textContent="Updated: "+(d.updated_at_et||d.updated_at)+" • Auto-refreshes every 30s • Click any bot card to filter";
+  document.getElementById("sub").textContent="Updated: "+(d.updated_at_et||d.updated_at)+(reg.detail?" • "+reg.detail:"")+" • Auto-refreshes every 30s";
   document.getElementById("feed-note").textContent=d.price_source||"";
   const qs=d.quotes||[];
-  document.getElementById("quotes").innerHTML=qs.length?qs.map(q=>`<div class="qcard"><div class="row" style="gap:4px;"><strong class="mono">${{q.symbol}}</strong><span class="mono ${{q.change_pct>=0?"pos":"neg"}}" style="font-size:12px;">${{q.change_pct>=0?"+":""}}${{q.change_pct.toFixed(2)}}%</span></div><div class="mono" style="font-size:18px;font-weight:700;margin-top:3px;">${{fU(q.price)}}</div><div class="muted" style="font-size:11px;margin-top:2px;">${{q.quote_time_et||""}}</div></div>`).join(""):'<div class="muted">Waiting for first live US market quote pull...</div>';
+  document.getElementById("quotes").innerHTML=qs.length?qs.map(q=>`<div class="qcard"><div class="row" style="gap:4px;"><strong class="mono">${{q.symbol}}</strong><span class="mono ${{q.change_pct>=0?"pos":"neg"}}" style="font-size:12px;">${{q.change_pct>=0?"+":""}}${{q.change_pct.toFixed(2)}}%</span></div><div class="mono" style="font-size:17px;font-weight:700;margin-top:3px;">${{fU(q.price)}}</div><div class="muted" style="font-size:10.5px;margin-top:2px;">${{(q.quote_time_et||"").slice(11)}}</div></div>`).join(""):'<div class="muted">Waiting for live US market quotes...</div>';
   document.getElementById("k-eq").textContent=fU(f.equity);
   const kr=document.getElementById("k-ret"); kr.textContent=(f.return_pct>=0?"+":"")+f.return_pct.toFixed(2)+"% vs $"+f.starting_cash.toLocaleString(); kr.className="mono "+(f.return_pct>=0?"pos":"neg");
-  document.getElementById("k-cash").textContent=fU(f.cash); document.getElementById("k-cyc").textContent=f.total_cycles+" live 1m ticks";
+  document.getElementById("k-cash").textContent=fU(f.cash); document.getElementById("k-cyc").textContent=f.total_cycles+" V2 live ticks";
   const ku=document.getElementById("k-un"); ku.textContent=fS(f.unrealized_pnl); ku.className="kpi mono "+(f.unrealized_pnl>=0?"pos":"neg"); document.getElementById("k-op").textContent=f.open_positions+" open positions";
   const kre=document.getElementById("k-re"); kre.textContent=fS(f.realized_pnl); kre.className="kpi mono "+(f.realized_pnl>=0?"pos":"neg"); document.getElementById("k-ord").textContent=d.orders.length+" recent fills";
   document.getElementById("bots").innerHTML=d.bots.map((b,i)=>`<div class="card bot ${{sel===b.bot_id?"active":""}}" onclick="pick('${{b.bot_id}}')"><div class="row" style="gap:6px;"><strong style="font-size:13px;">#${{i+1}} ${{b.name}}</strong><span style="width:10px;height:10px;border-radius:50%;background:${{COLS[b.bot_id]}};display:inline-block;"></span></div><div class="muted">Win ${{b.win_rate_pct}}% • PF ${{b.profit_factor}} • DD ${{b.drawdown_pct}}%</div><div class="mono" style="font-size:19px;font-weight:700;margin-top:6px;">${{fU(b.equity)}}</div><div class="row mono" style="font-size:12px;margin-top:3px;"><span class="${{b.return_pct>=0?"pos":"neg"}}">${{b.return_pct>=0?"+":""}}${{b.return_pct.toFixed(2)}}%</span><span class="muted">${{b.open_positions}} open • ${{b.total_fills}} fills</span></div></div>`).join("");
   const lbl=sel?(d.bots.find(b=>b.bot_id===sel)?.name||sel):"All 5 Bots";
   const ps=sel?d.positions.filter(p=>p.bot_id===sel):d.positions;
   document.getElementById("ph").textContent="Open Positions — "+lbl; document.getElementById("pc").textContent=ps.length+" open";
-  document.getElementById("pb").innerHTML=ps.length?ps.map(p=>`<tr><td>${{p.bot_name}}</td><td class="mono" style="font-weight:600;">${{p.symbol}}</td><td class="muted">${{p.asset_type.toUpperCase()}}</td><td class="num mono">${{p.quantity}}</td><td class="num mono">${{fU(p.avg)}}</td><td class="num mono">${{fU(p.mark)}}</td><td class="num mono ${{p.pnl>=0?"pos":"neg"}}">${{fS(p.pnl)}} (${{p.pnl_pct>=0?"+":""}}${{p.pnl_pct}}%)</td></tr>`).join(""):'<tr><td colspan="7" class="muted" style="text-align:center;padding:16px;">No open positions yet.</td></tr>';
+  document.getElementById("pb").innerHTML=ps.length?ps.map(p=>`<tr><td>${{p.bot_name}}</td><td class="mono" style="font-weight:600;">${{p.symbol}}</td><td class="muted">${{p.asset_type.toUpperCase()}}</td><td class="num mono">${{p.quantity}}</td><td class="num mono">${{fU(p.avg)}}</td><td class="num mono">${{fU(p.mark)}}</td><td class="num mono muted">${{p.peak_pct>=0?"+":""}}${{p.peak_pct??0}}%</td><td class="num mono ${{p.pnl>=0?"pos":"neg"}}">${{fS(p.pnl)}} (${{p.pnl_pct>=0?"+":""}}${{p.pnl_pct}}%)</td></tr>`).join(""):'<tr><td colspan="8" class="muted" style="text-align:center;padding:16px;">No open positions yet.</td></tr>';
   const os=sel?d.orders.filter(o=>o.bot_id===sel):d.orders;
   document.getElementById("oh").textContent="Live Trade Feed — "+lbl; document.getElementById("oc").textContent=os.length+" fills";
-  document.getElementById("ob").innerHTML=os.length?os.slice(0,80).map(o=>`<tr><td class="mono muted">${{o.timestamp.replace("T"," ").slice(0,19)}}</td><td>${{o.bot_name}}</td><td class="mono ${{o.side==="buy"?"pos":"warn"}}" style="font-weight:700;">${{o.side.toUpperCase()}}</td><td class="num mono">${{o.quantity}}</td><td class="mono">${{o.symbol}}</td><td class="num mono">${{fU(o.filled_price)}}</td><td class="num mono ${{o.realized_pnl>0?"pos":(o.realized_pnl<0?"neg":"muted")}}">${{Math.abs(o.realized_pnl)>0.001?fS(o.realized_pnl):"—"}}</td><td class="wrap muted">${{o.reason}}</td></tr>`).join(""):'<tr><td colspan="8" class="muted" style="text-align:center;padding:16px;">No trades yet — waiting for live 1-minute market signals.</td></tr>';
+  document.getElementById("ob").innerHTML=os.length?os.slice(0,80).map(o=>`<tr><td class="mono muted">${{o.timestamp.replace("T"," ").slice(0,19)}}</td><td>${{o.bot_name}}</td><td class="mono ${{o.side==="buy"?"pos":"warn"}}" style="font-weight:700;">${{o.side.toUpperCase()}}</td><td class="num mono">${{o.quantity}}</td><td class="mono">${{o.symbol}}</td><td class="num mono">${{fU(o.filled_price)}}</td><td class="num mono ${{o.realized_pnl>0?"pos":(o.realized_pnl<0?"neg":"muted")}}">${{Math.abs(o.realized_pnl)>0.001?fS(o.realized_pnl):"—"}}</td><td class="wrap muted">${{o.reason}}</td></tr>`).join(""):'<tr><td colspan="8" class="muted" style="text-align:center;padding:16px;">No trades yet — waiting for V2 15-minute setups.</td></tr>';
   draw();
 }}
 function draw(){{
@@ -1022,9 +1104,9 @@ document.getElementById("b-ref").onclick=refresh; window.addEventListener("resiz
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Live 1-Minute US Market 5-Bot Paper Fleet + Robinhood MCP Bridge")
-    parser.add_argument("--loop-minutes", type=int, default=4, help="Extra 1-minute sleeps per run (4 = 5 live 1m checks: 0m,1m,2m,3m,4m)")
-    parser.add_argument("--interval-sec", type=int, default=60, help="Seconds between live 1-minute checks (default 60)")
+    parser = argparse.ArgumentParser(description="V2 Live 15-Minute US Market 5-Bot Paper Fleet + Robinhood MCP Bridge")
+    parser.add_argument("--loop-minutes", type=int, default=8, help="Extra minutes to keep checking live prices per cloud run (default 8)")
+    parser.add_argument("--interval-sec", type=int, default=120, help="Seconds between live checks inside loop (default 120s = 5 checks over 8m)")
     parser.add_argument("--cash", type=float, default=10_000.0, help="Starting cash per bot")
     parser.add_argument("--mcp-long-only", action="store_true", help="Disable short options so all 5 bots match Robinhood MCP rules")
     parser.add_argument("--snapshot-only", action="store_true", help="Fetch real quotes & update dashboard without looping or trading")
@@ -1037,35 +1119,35 @@ def main() -> None:
         db_path.unlink()
 
     db = CloudPaperDB(db_path, starting_cash=args.cash)
-    feed = LiveYahoo1mFeed(root / "data" / "live_quotes.json")
+    feed = LiveYahoo15mFeed(root / "data" / "live_quotes.json")
     mcp = RobinhoodMCPAdapter(root / "logs" / "mcp_audit.jsonl")
     long_only = args.mcp_long_only or mcp.is_live_armed or True
 
     try:
         mkt_open = is_us_market_open()
         if args.snapshot_only or not mkt_open:
-            fetched = run_live_1m_tick(db, feed, mcp, long_only_mcp=long_only, allow_trades=False)
-            payload = export_dashboard(db, feed, mcp, root / "docs", root / "LIVE_STATUS.md", market_open=mkt_open)
-            print(f"[{payload['broker_mode']}] Snapshot only | Live quotes fetched={fetched}/{len(WATCHLIST)} | Equity=${payload['fleet']['equity']:,.2f}")
+            fetched, regime = run_live_v2_tick(db, feed, mcp, long_only_mcp=long_only, allow_trades=False)
+            payload = export_dashboard(db, feed, mcp, root / "docs", root / "LIVE_STATUS.md", market_open=mkt_open, regime=regime)
+            print(f"[{payload['broker_mode']}] Snapshot only | Live quotes={fetched}/{len(WATCHLIST)} | Regime={regime['regime']} | Equity=${payload['fleet']['equity']:,.2f}")
             for q in payload["quotes"]:
                 print(f"  LIVE {q['symbol']:<5} ${q['price']:>8.2f} ({q['change_pct']:>+5.2f}%) @ {q['quote_time_et']}")
             return
 
-        total_ticks = max(1, args.loop_minutes + 1)
+        step_sec = max(15, args.interval_sec)
+        total_ticks = max(1, int((args.loop_minutes * 60) // step_sec) + 1) if args.loop_minutes > 0 else 1
+        regime = {"regime": "NEUTRAL", "spy_bull": False, "spy_bear": False, "detail": ""}
         for tick in range(total_ticks):
             if tick > 0:
-                time.sleep(max(1, args.interval_sec))
+                time.sleep(step_sec)
                 if not is_us_market_open():
                     print("US market closed mid-loop; stopping cleanly.")
                     break
-            fetched = run_live_1m_tick(db, feed, mcp, long_only_mcp=long_only, allow_trades=True)
-            print(f"  Tick {tick + 1}/{total_ticks} ({ny_now().strftime('%I:%M:%S %p ET')}) | Live quotes={fetched}/{len(WATCHLIST)}")
+            fetched, regime = run_live_v2_tick(db, feed, mcp, long_only_mcp=long_only, allow_trades=True)
+            print(f"  Tick {tick + 1}/{total_ticks} ({ny_now().strftime('%I:%M:%S %p ET')}) | Live quotes={fetched}/{len(WATCHLIST)} | SPY={regime['regime']}")
 
-        payload = export_dashboard(db, feed, mcp, root / "docs", root / "LIVE_STATUS.md", market_open=is_us_market_open())
+        payload = export_dashboard(db, feed, mcp, root / "docs", root / "LIVE_STATUS.md", market_open=is_us_market_open(), regime=regime)
         fl = payload["fleet"]
         print(f"[{payload['broker_mode']}] Tick #{fl['total_cycles']} | Fleet Equity=${fl['equity']:,.2f} ({fl['return_pct']:+.2f}%) | Open={fl['open_positions']}")
-        for q in payload["quotes"]:
-            print(f"  QUOTE {q['symbol']:<5} ${q['price']:>8.2f} ({q['change_pct']:>+5.2f}%) @ {q['quote_time_et']}")
         for b in payload["bots"]:
             print(f"  {b['name']:<22} ${b['equity']:>10,.2f} ({b['return_pct']:>+6.2f}%) | Win={b['win_rate_pct']:>5.1f}% | PF={b['profit_factor']:.2f} | Fills={b['total_fills']}")
     finally:
