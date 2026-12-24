@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24T20:00:01.482066+00:00",
-  "updated_at_et": "2026-12-24 03:00:01 PM ET",
+  "updated_at": "2026-12-24T20:34:00.093355+00:00",
+  "updated_at_et": "2026-12-24 03:34:00 PM ET",
   "market_open": true,
   "timeframe": "15m (V2 Trailing Stops + SPY Regime Filter)",
   "regime": {
@@ -201,7 +201,7 @@
     "realized_pnl": 0.0,
     "unrealized_pnl": -172.22,
     "open_positions": 15,
-    "total_cycles": 15
+    "total_cycles": 20
   },
   "bots": [
     {
@@ -867,6 +867,61 @@
     {
       "timestamp": "2026-12-24T20:00:01.480432+00:00",
       "cycle": 15,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.19
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:25:56.970195+00:00",
+      "cycle": 16,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.19
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:27:57.719667+00:00",
+      "cycle": 17,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.19
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:29:58.519978+00:00",
+      "cycle": 18,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.19
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:31:59.306077+00:00",
+      "cycle": 19,
+      "equities": {
+        "bot-day-momentum": 9998.27,
+        "bot-any-options": 9927.16,
+        "bot-bullish-options": 9927.16,
+        "bot-bearish-options": 10000.0,
+        "bot-omni": 9975.19
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:34:00.090805+00:00",
+      "cycle": 20,
       "equities": {
         "bot-day-momentum": 9998.27,
         "bot-any-options": 9927.16,

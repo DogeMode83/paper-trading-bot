@@ -1,9 +1,9 @@
 # V2 Live 15-Minute US Market Paper Trading Scoreboard
 
-**Status:** `V2 LIVE 15m • SPY BULLISH` | **Updated:** `2026-12-24 03:00:01 PM ET`  
+**Status:** `V2 LIVE 15m • SPY BULLISH` | **Updated:** `2026-12-24 03:34:00 PM ET`  
 **SPY Macro Regime:** `BULLISH` (`SPY $739.30 | EMA21 $737.62 vs EMA50 $734.22`)  
 **Data Feed:** `Yahoo Finance Real-Time 15m Quotes • Honest Slippage (0.03% stocks / 1.5% options)`  
-**Fleet Equity:** `$49,827.78` (`-0.34%`) | **Live Ticks:** `15` | **Open Positions:** `15`
+**Fleet Equity:** `$49,827.78` (`-0.34%`) | **Live Ticks:** `20` | **Open Positions:** `15`
 
 ## Live US Stock Prices (Yahoo Finance 15m + Real-Time Spot)
 
