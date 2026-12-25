@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25T18:00:12.448441+00:00",
-  "updated_at_et": "2026-12-25 01:00:12 PM ET",
+  "updated_at": "2026-12-25T18:36:53.988585+00:00",
+  "updated_at_et": "2026-12-25 01:36:53 PM ET",
   "market_open": false,
   "timeframe": "15m (V2 Trailing Stops + SPY Regime Filter)",
   "regime": {
@@ -85,7 +85,7 @@
     {
       "symbol": "META",
       "price": 737.74,
-      "prev_close": 730.2,
+      "prev_close": 730.23,
       "change_pct": 1.03,
       "quote_time_utc": "2026-12-24T17:45:00+00:00",
       "quote_time_et": "2026-12-24 12:45:00 PM ET",
@@ -195,11 +195,11 @@
   ],
   "fleet": {
     "starting_cash": 50000.0,
-    "equity": 49738.15,
+    "equity": 49736.86,
     "cash": 32722.97,
-    "return_pct": -0.52,
+    "return_pct": -0.53,
     "realized_pnl": 0.0,
-    "unrealized_pnl": -261.85,
+    "unrealized_pnl": -263.14,
     "open_positions": 15,
     "total_cycles": 20
   },
@@ -250,11 +250,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 3474.19,
-      "equity": 9963.58,
-      "return_pct": -0.36,
-      "drawdown_pct": -0.36,
+      "equity": 9963.15,
+      "return_pct": -0.37,
+      "drawdown_pct": -0.37,
       "realized_pnl": 0.0,
-      "unrealized_pnl": -36.42,
+      "unrealized_pnl": -36.85,
       "open_positions": 5,
       "total_fills": 5,
       "closed_trades": 0,
@@ -269,11 +269,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 7505.15,
-      "equity": 9888.15,
+      "equity": 9887.72,
       "return_pct": -1.12,
       "drawdown_pct": -1.12,
       "realized_pnl": 0.0,
-      "unrealized_pnl": -111.85,
+      "unrealized_pnl": -112.28,
       "open_positions": 3,
       "total_fills": 3,
       "closed_trades": 0,
@@ -288,11 +288,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 7505.15,
-      "equity": 9888.15,
+      "equity": 9887.72,
       "return_pct": -1.12,
       "drawdown_pct": -1.12,
       "realized_pnl": 0.0,
-      "unrealized_pnl": -111.85,
+      "unrealized_pnl": -112.28,
       "open_positions": 3,
       "total_fills": 3,
       "closed_trades": 0,
@@ -356,10 +356,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.64,
-      "mark": 7.3,
+      "mark": 7.29,
       "peak_pct": 0.0,
-      "pnl": -34.69,
-      "pnl_pct": -4.5
+      "pnl": -35.12,
+      "pnl_pct": -4.6
     },
     {
       "bot_id": "bot-any-options",
@@ -392,10 +392,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.64,
-      "mark": 7.3,
+      "mark": 7.29,
       "peak_pct": 0.0,
-      "pnl": -34.69,
-      "pnl_pct": -4.5
+      "pnl": -35.12,
+      "pnl_pct": -4.6
     },
     {
       "bot_id": "bot-bullish-options",
@@ -440,10 +440,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.64,
-      "mark": 7.3,
+      "mark": 7.29,
       "peak_pct": 0.0,
-      "pnl": -34.69,
-      "pnl_pct": -4.5
+      "pnl": -35.12,
+      "pnl_pct": -4.6
     },
     {
       "bot_id": "bot-omni",
