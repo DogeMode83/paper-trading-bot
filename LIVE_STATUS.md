@@ -1,6 +1,6 @@
 # V2 Live 15-Minute US Market Paper Trading Scoreboard
 
-**Status:** `US MARKET CLOSED • V2 15m (SPY CHOP / NEUTRAL)` | **Updated:** `2026-12-29 04:31:58 PM ET`  
+**Status:** `US MARKET CLOSED • V2 15m (SPY CHOP / NEUTRAL)` | **Updated:** `2026-12-29 05:07:35 PM ET`  
 **SPY Macro Regime:** `CHOP / NEUTRAL` (`SPY $736.25 | EMA21 $736.09 vs EMA50 $736.20`)  
 **Data Feed:** `Yahoo Finance Real-Time 15m Quotes • Honest Slippage (0.03% stocks / 1.5% options)`  
 **Fleet Equity:** `$48,442.68` (`-3.11%`) | **Live Ticks:** `111` | **Open Positions:** `16`
