@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T21:57:32.238352+00:00",
-  "updated_at_et": "2026-12-28 04:57:32 PM ET",
+  "updated_at": "2026-12-29T13:47:45.903572+00:00",
+  "updated_at_et": "2026-12-29 08:47:45 AM ET",
   "market_open": false,
   "timeframe": "15m (V2 Trailing Stops + SPY Regime Filter)",
   "regime": {
@@ -195,11 +195,11 @@
   ],
   "fleet": {
     "starting_cash": 50000.0,
-    "equity": 49297.76,
+    "equity": 49188.37,
     "cash": 34907.79,
-    "return_pct": -1.4,
+    "return_pct": -1.62,
     "realized_pnl": -662.14,
-    "unrealized_pnl": -40.08,
+    "unrealized_pnl": -149.47,
     "open_positions": 13,
     "total_cycles": 70
   },
@@ -250,11 +250,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 4956.4,
-      "equity": 9856.98,
-      "return_pct": -1.43,
-      "drawdown_pct": -1.43,
+      "equity": 9844.23,
+      "return_pct": -1.56,
+      "drawdown_pct": -1.56,
       "realized_pnl": -97.57,
-      "unrealized_pnl": -45.44,
+      "unrealized_pnl": -58.19,
       "open_positions": 4,
       "total_fills": 10,
       "closed_trades": 3,
@@ -269,11 +269,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 7115.35,
-      "equity": 9765.77,
-      "return_pct": -2.34,
-      "drawdown_pct": -2.34,
+      "equity": 9717.45,
+      "return_pct": -2.83,
+      "drawdown_pct": -2.83,
       "realized_pnl": -233.5,
-      "unrealized_pnl": -0.73,
+      "unrealized_pnl": -49.05,
       "open_positions": 3,
       "total_fills": 5,
       "closed_trades": 1,
@@ -288,11 +288,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 7115.35,
-      "equity": 9765.77,
-      "return_pct": -2.34,
-      "drawdown_pct": -2.34,
+      "equity": 9717.45,
+      "return_pct": -2.83,
+      "drawdown_pct": -2.83,
       "realized_pnl": -233.5,
-      "unrealized_pnl": -0.73,
+      "unrealized_pnl": -49.05,
       "open_positions": 3,
       "total_fills": 5,
       "closed_trades": 1,
@@ -344,10 +344,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.64,
-      "mark": 7.12,
+      "mark": 6.99,
       "peak_pct": 0.0,
-      "pnl": -52.26,
-      "pnl_pct": -6.8
+      "pnl": -65.01,
+      "pnl_pct": -8.5
     },
     {
       "bot_id": "bot-any-options",
@@ -356,10 +356,10 @@
       "asset_type": "option",
       "quantity": 4.0,
       "avg": 2.36,
-      "mark": 2.53,
+      "mark": 2.48,
       "peak_pct": 6.8,
-      "pnl": 64.72,
-      "pnl_pct": 6.8
+      "pnl": 46.56,
+      "pnl_pct": 4.9
     },
     {
       "bot_id": "bot-any-options",
@@ -368,10 +368,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 9.41,
-      "mark": 9.28,
+      "mark": 9.1,
       "peak_pct": 4.0,
-      "pnl": -13.19,
-      "pnl_pct": -1.4
+      "pnl": -30.6,
+      "pnl_pct": -3.3
     },
     {
       "bot_id": "bot-bullish-options",
@@ -380,10 +380,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.64,
-      "mark": 7.12,
+      "mark": 6.99,
       "peak_pct": 0.0,
-      "pnl": -52.26,
-      "pnl_pct": -6.8
+      "pnl": -65.01,
+      "pnl_pct": -8.5
     },
     {
       "bot_id": "bot-bullish-options",
@@ -392,10 +392,10 @@
       "asset_type": "option",
       "quantity": 4.0,
       "avg": 2.36,
-      "mark": 2.53,
+      "mark": 2.48,
       "peak_pct": 6.8,
-      "pnl": 64.72,
-      "pnl_pct": 6.8
+      "pnl": 46.56,
+      "pnl_pct": 4.9
     },
     {
       "bot_id": "bot-bullish-options",
@@ -404,10 +404,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 9.41,
-      "mark": 9.28,
+      "mark": 9.1,
       "peak_pct": 4.0,
-      "pnl": -13.19,
-      "pnl_pct": -1.4
+      "pnl": -30.6,
+      "pnl_pct": -3.3
     },
     {
       "bot_id": "bot-omni",
@@ -428,10 +428,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.64,
-      "mark": 7.12,
+      "mark": 6.99,
       "peak_pct": 0.0,
-      "pnl": -52.26,
-      "pnl_pct": -6.8
+      "pnl": -65.01,
+      "pnl_pct": -8.5
     },
     {
       "bot_id": "bot-omni",

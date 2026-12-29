@@ -1,9 +1,9 @@
 # V2 Live 15-Minute US Market Paper Trading Scoreboard
 
-**Status:** `US MARKET CLOSED • V2 15m (SPY BULLISH)` | **Updated:** `2026-12-28 04:57:32 PM ET`  
+**Status:** `US MARKET CLOSED • V2 15m (SPY BULLISH)` | **Updated:** `2026-12-29 08:47:45 AM ET`  
 **SPY Macro Regime:** `BULLISH` (`SPY $738.65 | EMA21 $737.98 vs EMA50 $736.48`)  
 **Data Feed:** `Yahoo Finance Real-Time 15m Quotes • Honest Slippage (0.03% stocks / 1.5% options)`  
-**Fleet Equity:** `$49,297.76` (`-1.40%`) | **Live Ticks:** `70` | **Open Positions:** `13`
+**Fleet Equity:** `$49,188.37` (`-1.62%`) | **Live Ticks:** `70` | **Open Positions:** `13`
 
 ## Live US Stock Prices (Yahoo Finance 15m + Real-Time Spot)
 
@@ -34,9 +34,9 @@
 |---|---|---:|---:|---:|---:|---:|---:|
 | #1 | **Bearish Options Bot** | $10,000.00 | +0.00% | 0.00% | 0 | 0.0% | 0.00 |
 | #2 | **Day Momentum Bot** | $9,909.24 | -0.91% | -0.91% | 9 | 0.0% | 0.00 |
-| #3 | **Omni All-Trades Bot** | $9,856.98 | -1.43% | -1.43% | 10 | 0.0% | 0.00 |
-| #4 | **All-Options Bot** | $9,765.77 | -2.34% | -2.34% | 5 | 0.0% | 0.00 |
-| #5 | **Bullish Options Bot** | $9,765.77 | -2.34% | -2.34% | 5 | 0.0% | 0.00 |
+| #3 | **Omni All-Trades Bot** | $9,844.23 | -1.56% | -1.56% | 10 | 0.0% | 0.00 |
+| #4 | **All-Options Bot** | $9,717.45 | -2.83% | -2.83% | 5 | 0.0% | 0.00 |
+| #5 | **Bullish Options Bot** | $9,717.45 | -2.83% | -2.83% | 5 | 0.0% | 0.00 |
 
 ## Latest 20 Live-Price Trades
 
