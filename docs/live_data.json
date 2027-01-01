@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T22:21:27.794699+00:00",
-  "updated_at_et": "2026-12-31 05:21:27 PM ET",
+  "updated_at": "2027-01-01T13:45:13.334924+00:00",
+  "updated_at_et": "2027-01-01 08:45:13 AM ET",
   "market_open": false,
   "timeframe": "15m (V2 Trailing Stops + SPY Regime Filter)",
   "regime": {
@@ -195,11 +195,11 @@
   ],
   "fleet": {
     "starting_cash": 50000.0,
-    "equity": 49366.77,
+    "equity": 49191.69,
     "cash": 35518.24,
-    "return_pct": -1.27,
+    "return_pct": -1.62,
     "realized_pnl": -2158.71,
-    "unrealized_pnl": 1525.48,
+    "unrealized_pnl": 1350.4,
     "open_positions": 16,
     "total_cycles": 208
   },
@@ -212,11 +212,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 5687.29,
-      "equity": 10554.53,
-      "return_pct": 5.55,
-      "drawdown_pct": -3.51,
+      "equity": 10494.77,
+      "return_pct": 4.95,
+      "drawdown_pct": -4.06,
       "realized_pnl": 0.0,
-      "unrealized_pnl": 554.53,
+      "unrealized_pnl": 494.77,
       "open_positions": 6,
       "total_fills": 6,
       "closed_trades": 0,
@@ -231,11 +231,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 5375.67,
-      "equity": 9889.87,
-      "return_pct": -1.1,
-      "drawdown_pct": -4.24,
+      "equity": 9831.85,
+      "return_pct": -1.68,
+      "drawdown_pct": -4.8,
       "realized_pnl": -594.8,
-      "unrealized_pnl": 484.67,
+      "unrealized_pnl": 426.65,
       "open_positions": 5,
       "total_fills": 21,
       "closed_trades": 8,
@@ -269,11 +269,11 @@
       "mcp_ready": true,
       "starting_cash": 10000.0,
       "cash": 5329.38,
-      "equity": 9796.47,
-      "return_pct": -2.04,
-      "drawdown_pct": -4.2,
+      "equity": 9739.17,
+      "return_pct": -2.61,
+      "drawdown_pct": -4.76,
       "realized_pnl": -689.81,
-      "unrealized_pnl": 486.28,
+      "unrealized_pnl": 428.98,
       "open_positions": 5,
       "total_fills": 15,
       "closed_trades": 5,
@@ -308,10 +308,10 @@
       "asset_type": "option",
       "quantity": 11.0,
       "avg": 0.93,
-      "mark": 1.16,
+      "mark": 1.14,
       "peak_pct": 41.0,
-      "pnl": 243.65,
-      "pnl_pct": 23.7
+      "pnl": 228.69,
+      "pnl_pct": 22.3
     },
     {
       "bot_id": "bot-any-options",
@@ -320,10 +320,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 5.63,
-      "mark": 5.81,
+      "mark": 5.71,
       "peak_pct": 12.3,
-      "pnl": 17.98,
-      "pnl_pct": 3.2
+      "pnl": 7.86,
+      "pnl_pct": 1.4
     },
     {
       "bot_id": "bot-any-options",
@@ -334,8 +334,8 @@
       "avg": 0.35,
       "mark": 0.38,
       "peak_pct": 24.1,
-      "pnl": 113.1,
-      "pnl_pct": 10.9
+      "pnl": 97.8,
+      "pnl_pct": 9.4
     },
     {
       "bot_id": "bot-any-options",
@@ -344,10 +344,10 @@
       "asset_type": "option",
       "quantity": 3.0,
       "avg": 2.89,
-      "mark": 3.32,
+      "mark": 3.29,
       "peak_pct": 24.6,
-      "pnl": 127.65,
-      "pnl_pct": 14.7
+      "pnl": 117.93,
+      "pnl_pct": 13.6
     },
     {
       "bot_id": "bot-any-options",
@@ -356,10 +356,10 @@
       "asset_type": "option",
       "quantity": 10.0,
       "avg": 0.49,
-      "mark": 0.47,
+      "mark": 0.46,
       "peak_pct": 15.1,
-      "pnl": -16.1,
-      "pnl_pct": -3.3
+      "pnl": -23.3,
+      "pnl_pct": -4.8
     },
     {
       "bot_id": "bot-bearish-options",
@@ -368,10 +368,10 @@
       "asset_type": "option",
       "quantity": 11.0,
       "avg": 0.93,
-      "mark": 1.16,
+      "mark": 1.14,
       "peak_pct": 41.0,
-      "pnl": 243.65,
-      "pnl_pct": 23.7
+      "pnl": 228.69,
+      "pnl_pct": 22.3
     },
     {
       "bot_id": "bot-bearish-options",
@@ -380,10 +380,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 5.63,
-      "mark": 5.81,
+      "mark": 5.71,
       "peak_pct": 12.3,
-      "pnl": 17.98,
-      "pnl_pct": 3.2
+      "pnl": 7.86,
+      "pnl_pct": 1.4
     },
     {
       "bot_id": "bot-bearish-options",
@@ -394,8 +394,8 @@
       "avg": 0.35,
       "mark": 0.38,
       "peak_pct": 24.1,
-      "pnl": 120.64,
-      "pnl_pct": 10.9
+      "pnl": 104.32,
+      "pnl_pct": 9.4
     },
     {
       "bot_id": "bot-bearish-options",
@@ -404,10 +404,10 @@
       "asset_type": "option",
       "quantity": 3.0,
       "avg": 2.89,
-      "mark": 3.32,
+      "mark": 3.29,
       "peak_pct": 24.6,
-      "pnl": 127.65,
-      "pnl_pct": 14.7
+      "pnl": 117.93,
+      "pnl_pct": 13.6
     },
     {
       "bot_id": "bot-bearish-options",
@@ -416,10 +416,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 7.01,
-      "mark": 7.48,
+      "mark": 7.4,
       "peak_pct": 12.2,
-      "pnl": 46.22,
-      "pnl_pct": 6.6
+      "pnl": 38.3,
+      "pnl_pct": 5.5
     },
     {
       "bot_id": "bot-bearish-options",
@@ -428,10 +428,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 0.49,
-      "mark": 0.47,
+      "mark": 0.46,
       "peak_pct": 15.1,
-      "pnl": -1.61,
-      "pnl_pct": -3.3
+      "pnl": -2.33,
+      "pnl_pct": -4.8
     },
     {
       "bot_id": "bot-omni",
@@ -440,10 +440,10 @@
       "asset_type": "option",
       "quantity": 11.0,
       "avg": 0.93,
-      "mark": 1.16,
+      "mark": 1.14,
       "peak_pct": 41.0,
-      "pnl": 243.65,
-      "pnl_pct": 23.7
+      "pnl": 228.69,
+      "pnl_pct": 22.3
     },
     {
       "bot_id": "bot-omni",
@@ -452,10 +452,10 @@
       "asset_type": "option",
       "quantity": 1.0,
       "avg": 5.63,
-      "mark": 5.81,
+      "mark": 5.71,
       "peak_pct": 12.3,
-      "pnl": 17.98,
-      "pnl_pct": 3.2
+      "pnl": 7.86,
+      "pnl_pct": 1.4
     },
     {
       "bot_id": "bot-omni",
@@ -466,8 +466,8 @@
       "avg": 0.35,
       "mark": 0.38,
       "peak_pct": 24.1,
-      "pnl": 113.1,
-      "pnl_pct": 10.9
+      "pnl": 97.8,
+      "pnl_pct": 9.4
     },
     {
       "bot_id": "bot-omni",
@@ -476,10 +476,10 @@
       "asset_type": "option",
       "quantity": 3.0,
       "avg": 2.89,
-      "mark": 3.32,
+      "mark": 3.29,
       "peak_pct": 24.6,
-      "pnl": 127.65,
-      "pnl_pct": 14.7
+      "pnl": 117.93,
+      "pnl_pct": 13.6
     },
     {
       "bot_id": "bot-omni",
@@ -488,10 +488,10 @@
       "asset_type": "option",
       "quantity": 11.0,
       "avg": 0.49,
-      "mark": 0.47,
+      "mark": 0.46,
       "peak_pct": 15.1,
-      "pnl": -17.71,
-      "pnl_pct": -3.3
+      "pnl": -25.63,
+      "pnl_pct": -4.8
     }
   ],
   "orders": [
