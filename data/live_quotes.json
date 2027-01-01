@@ -12,11 +12,11 @@
     },
     "QQQ": {
       "symbol": "QQQ",
-      "price": 662.47,
+      "price": 662.52,
       "prev_close": 669.55,
-      "change_pct": -1.06,
-      "quote_time_utc": "2026-12-31T20:45:00+00:00",
-      "quote_time_et": "2026-12-31 03:45:00 PM ET",
+      "change_pct": -1.05,
+      "quote_time_utc": "2026-12-31T21:00:00+00:00",
+      "quote_time_et": "2026-12-31 04:00:00 PM ET",
       "bars_count": 260,
       "source": "Yahoo Finance (Live 15m + Real-Time Spot)"
     },
