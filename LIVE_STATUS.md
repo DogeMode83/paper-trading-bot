@@ -1,6 +1,6 @@
 # V2 Live 15-Minute US Market Paper Trading Scoreboard
 
-**Status:** `US MARKET CLOSED • V2 15m (SPY BEARISH)` | **Updated:** `2027-01-01 03:57:59 PM ET`  
+**Status:** `US MARKET CLOSED • V2 15m (SPY BEARISH)` | **Updated:** `2027-01-01 04:25:31 PM ET`  
 **SPY Macro Regime:** `BEARISH` (`SPY $723.09 | EMA21 $722.56 vs EMA50 $725.65`)  
 **Data Feed:** `Yahoo Finance Real-Time 15m Quotes • Honest Slippage (0.03% stocks / 1.5% options)`  
 **Fleet Equity:** `$49,191.69` (`-1.62%`) | **Live Ticks:** `208` | **Open Positions:** `16`
@@ -10,7 +10,7 @@
 | Symbol | Live Price | Today % | Quote Time (ET) |
 |---|---:|---:|---|
 | **SPY** | $723.09 | -0.89% | `2026-12-31 03:45:00 PM ET` |
-| **QQQ** | $662.52 | -1.05% | `2026-12-31 04:00:00 PM ET` |
+| **QQQ** | $662.47 | -1.06% | `2026-12-31 03:45:00 PM ET` |
 | **IWM** | $259.96 | -0.94% | `2026-12-31 03:45:00 PM ET` |
 | **AAPL** | $336.84 | -0.87% | `2026-12-31 03:45:00 PM ET` |
 | **NVDA** | $134.84 | -1.27% | `2026-12-31 03:45:00 PM ET` |
